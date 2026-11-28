@@ -35,7 +35,7 @@ const positions = [
   { id: "chica", camera: null },
   { id: "freddy", camera: null },
   { id: "funtimefoxy", camera: null },
-  { id: "funtimefreddy", camera: null },
+  { id: "marionette", camera: null },
   { id: "witheredfoxy", camera: null }
 ];
 
@@ -45,7 +45,7 @@ const characters = [
   { id: "freddie", ai: 0 },
   { id: "chica", ai: 0 },
   { id: "funtimefoxy", ai: 0 },
-  { id: "funtimefreddy", ai: 0 },
+  { id: "marionette", ai: 0 },
   { id: "witheredfoxy", ai: 0 },
   { id: "lolbit", ai: 0 },
   { id: "mangle", ai: 0 },
@@ -80,6 +80,33 @@ let challenges = {
 
 document.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
+      // do thing
+    }
+    if (e.key === "1") {
+      // do thing
+    }
+    if (e.key === "2") {
+      // do thing
+    }
+    if (e.key === "3") {
+      // do thing
+    }
+    if (e.key === "q") {
+      // do thing
+    }
+    if (e.key === "e") {
+      // do thing
+    }
+    if (e.key === "w") {
+      // do thing
+    }
+    if (e.key === "a") {
+      // do thing
+    }
+    if (e.key === "s") {
+      // do thing
+    }
+    if (e.key === "d") {
       // do thing
     }
     handleLolbit(e.key);
