@@ -11,8 +11,8 @@
         }
         #resize {
             position: absolute;
-            height: 1099px;
-            width: 1595px;
+            height: 768px;
+            width: 1366px;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
@@ -37,7 +37,7 @@
         
         function resizeHTML() {
             const container = document.getElementById("resize");
-            const scale = Math.min(window.innerWidth / 1595, window.innerHeight / 1099);
+            const scale = Math.min(window.innerWidth / 1366, window.innerHeight / 768);
             container.style.transform = `translate(-50%, -50%) scale(${scale})`;
         }
         
