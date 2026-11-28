@@ -1,6 +1,7 @@
 let currentCamera = null;
 
 let OMC = false;
+let lolbit = false;
 
 const positions = [
   { id: "foxy", camera: null },
@@ -9,8 +10,7 @@ const positions = [
   { id: "freddy", camera: null },
   { id: "funtimefoxy", camera: null },
   { id: "funtimefreddy", camera: null },
-  { id: "witheredfoxy", camera: null },
-  { id: "lolbit", camera: null }
+  { id: "witheredfoxy", camera: null }
 ];
 
 const characters = [
@@ -31,14 +31,14 @@ let funfoxyStage = 0;
 
 let inGame = false;
 
-const state = [
-  { flashlight: false },
-  { mask: false },
-  { camera: false },
-  { leftdoor: false },
-  { rightdoor: false },
-  { middledoor: false }
-];
+const state = {
+  flashlight: false,
+  mask: false,
+  camera: false,
+  leftdoor: false,
+  rightdoor: false,
+  middledoor: false
+};
 
 let musicBox = 100;
 let power = 100;
@@ -47,16 +47,44 @@ let powerDrain = 0;
 let musicBoxDrain = 0;
 
 let hardmode = false;
-let challenges = [
-  { aggressive: false },
-  { longnights: false }
-];
+let challenges = {
+  aggressive: false,
+  longnights: false
+};
 
 document.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       // do thing
     }
+    handleLolbit(e.key);
 });
+
+
+const keysLOL = [
+  { k1: false },
+  { k2: false },
+  { k3: false }
+];
+
+function handleLolbit(key) {
+  if (key === "l" && !keysLOL.k1) {
+    keysLOL.k1 = true;
+  }
+  if (key === "o" && !keysLOL.k2) {
+    keysLOL.k2 = true;
+  }
+  if (key === "l" && !keysLOL.k3 && keysLOL.k1) {
+    keysLOL.k3 = true;
+    lolbit = false;
+    resetKeys();
+  }
+}
+
+function resetKeys() {
+  for (const key in keysLOL) {
+        keysLOL[key] = false;
+    }
+}
 
 
 // bonnie goes left chica goes right freddy should do the hor hor hor foxy should
