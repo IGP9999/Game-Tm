@@ -67,13 +67,14 @@ const keysLOL = [
 ];
 
 function handleLolbit(key) {
+  if (!lolbit) return;
   if (key === "l" && !keysLOL.k1) {
     keysLOL.k1 = true;
   }
-  if (key === "o" && !keysLOL.k2) {
+  if (key === "o" && !keysLOL.k2 && keysLOL.k1) {
     keysLOL.k2 = true;
   }
-  if (key === "l" && !keysLOL.k3 && keysLOL.k1) {
+  if (key === "l" && !keysLOL.k3 && keysLOL.k1 && keysLOL.key2) {
     keysLOL.k3 = true;
     lolbit = false;
     resetKeys();
