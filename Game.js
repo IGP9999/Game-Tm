@@ -83,31 +83,31 @@ document.addEventListener("keydown", (e) => {
       // do thing
     }
     if (e.key === "1") {
-      // do thing
+      changeCamera(key);
     }
     if (e.key === "2") {
-      // do thing
+      changeCamera(key);
     }
     if (e.key === "3") {
-      // do thing
+      changeCamera(key);
     }
     if (e.key === "q") {
-      // do thing
+      // do thing MASK
     }
     if (e.key === "e") {
-      // do thing
+      // do thing FLASH
     }
     if (e.key === "w") {
-      // do thing
+      // do thing FRONT
     }
     if (e.key === "a") {
-      // do thing
+      // do thing LEFT
     }
     if (e.key === "s") {
-      // do thing
+      // do thing CAMERA
     }
     if (e.key === "d") {
-      // do thing
+      // do thing RIGHT
     }
     handleLolbit(e.key);
 });
@@ -142,3 +142,4 @@ function resetKeys() {
 
 
 // bonnie goes left chica goes right freddy should do the hor hor hor foxy should
+// office = 0 left = 1 middle = 2 right = 3
