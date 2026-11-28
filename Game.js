@@ -1,3 +1,29 @@
+import kaplay from "https://unpkg.com/kaplay@4000.0.0-alpha.27.1/dist/kaplay.mjs"
+
+const kap = kaplay({
+    canvas: document.getElementById("screen"),
+    width: 1595,
+    height: 1099,
+    loadingScreen: false
+});
+
+let assets = [];
+
+async function addAssets() {
+    const r = await fetch("data/assets.json");
+    assets = await r.json();
+
+    await Promise.all(
+    assets.map((a) => {
+        if (a.type === "sprite") return kap.loadSprite(a.name, a.src, a.options);
+        if (a.type === "music") return kap.loadMusic(a.name, a.src);
+        if (a.type === "sound") return kap.loadSound(a.name, a.src);
+        if (a.type === "shader") return kap.loadShaderURL(a.name, null, a.src);
+        if (a.type === "sheet") return kap.loadSpriteAtlas(a.src, a.data);
+    })
+  );
+}
+
 let currentCamera = null;
 
 let OMC = false;
