@@ -29,6 +29,8 @@ const characters = [
 let foxyStage = 0;
 let funfoxyStage = 0;
 
+let inGame = false;
+
 const state = [
   { flashlight: false },
   { mask: false },
@@ -43,6 +45,18 @@ let power = 100;
 
 let powerDrain = 0;
 let musicBoxDrain = 0;
+
+let hardmode = false;
+let challenges = [
+  { aggressive: false },
+  { longnights: false }
+];
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      // do thing
+    }
+});
 
 
 // bonnie goes left chica goes right freddy should do the hor hor hor foxy should
