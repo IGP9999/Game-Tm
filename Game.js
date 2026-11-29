@@ -33,7 +33,7 @@ function getAsset(path) {
         alert("Missing asset:" + path);
     return;
 }
-
+kap.setBackground(0,0,0);
 let currentCamera = null;
 
 let OMC = false;
