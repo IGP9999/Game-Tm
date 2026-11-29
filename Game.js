@@ -123,11 +123,11 @@ document.addEventListener("keydown", (e) => {
 });
 
 
-const keysLOL = [
-  { k1: false },
-  { k2: false },
-  { k3: false }
-];
+const keysLOL = {
+    k1: false,
+    k2: false,
+    k3: false
+};
 
 function handleLolbit(key) {
   if (!lolbit) return;
@@ -137,7 +137,7 @@ function handleLolbit(key) {
   if (key === "o" && !keysLOL.k2 && keysLOL.k1) {
     keysLOL.k2 = true;
   }
-  if (key === "l" && !keysLOL.k3 && keysLOL.k1 && keysLOL.key2) {
+  if (key === "l" && !keysLOL.k3 && keysLOL.k1 && keysLOL.k2) {
     keysLOL.k3 = true;
     lolbit = false;
     resetKeys();
