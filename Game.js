@@ -24,6 +24,16 @@ async function addAssets() {
   );
 }
 
+function getAsset(path) {
+    for (let index = 0; index < assets.length; index++) {
+        if (assets[index].src === path) {
+            return assets[index].name;
+        }
+    }
+        alert("Missing asset:" + path);
+    return;
+}
+
 let currentCamera = null;
 
 let OMC = false;
