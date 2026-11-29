@@ -68,6 +68,8 @@ let funfoxyStage = 0;
 let inGame = false;
 
 const state = {
+  cam:0,
+  lastcam=0,
   flashlight: false,
   mask: false,
   camera: false,
