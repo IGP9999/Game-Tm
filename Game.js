@@ -50,11 +50,11 @@ const positions = [
 ];
 
 const characters = [
-  { id: "foxy", ai: 0 },
-  { id: "bonnie", ai: 0 },
-  { id: "freddie", ai: 0 },
-  { id: "chica", ai: 0 },
-  { id: "funtimefoxy", ai: 0 },
+  { id: "foxy", ai: 0 }, // Timer starts at 10s and goes down by 1s every second when at camera 2 goes up by 5-(Ai/10s)/second
+  { id: "bonnie", ai: 0 }, // has 3 positions moves and between them every 9-11-(Ai/5)S and when at the Door the Killtimer is 3+(20-Ai)/5 Seconds
+  { id: "freddie", ai: 0 }, // every  20-(Ai/2) seconds he does a laugh and depending on the pitch he goes to left,middle,right door
+  { id: "chica", ai: 0 }, // has 3 positions and moves between them every 11-13-(Ai/5)S and when at the Door the Killtimer is 2.5+(20-Ai)/5 Seconds
+  { id: "funtimefoxy", ai: 0 }, // has 4 positions and moves between them every 7-10-(Ai/10) seconds and depending on what eye she has open she goes to the respective door.
   { id: "marionette", ai: 0 },
   { id: "witheredfoxy", ai: 0 },
   { id: "lolbit", ai: 0 },
@@ -62,8 +62,10 @@ const characters = [
   { id: "omc", ai: 0 }
 ];
 
-let foxyStage = 0;
+let foxytimer = 100;
 let funfoxyStage = 0;
+let funfoxydoor=0
+let marionetteBox=100
 
 let inGame = false;
 
