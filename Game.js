@@ -154,6 +154,19 @@ function resetKeys() {
     }
 }
 
+let thing = null;
+
+function renderThing() {
+    const thingSrc = getAsset(`assets/thing.png`);
+    if (!thing) {
+        thing = kap.add([
+            kap.sprite(thingSrc),
+            kap.pos(0,0),
+            kap.fixed(),
+            kap.z(1),
+            ]);
+    }
+}
 
 // bonnie goes left chica goes right freddy should do the hor hor hor foxy should
 // office = 0 left = 1 middle = 2 right = 3
