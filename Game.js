@@ -66,7 +66,11 @@ let foxytimer = 100;
 let funfoxyStage = 0;
 let funfoxydoor=0
 let marionetteBox=100
-
+let musicBox = 100;
+let power = 100;
+let winding=false;
+let powerDrain = 0;
+let musicBoxDrain = 0;
 let inGame = false;
 
 const state = {
@@ -78,13 +82,6 @@ const state = {
   rightdoor: false,
   middledoor: false
 };
-
-let musicBox = 100;
-let power = 100;
-let winding=false;
-let powerDrain = 0;
-let musicBoxDrain = 0;
-
 let hardmode = false;
 let challenges = {
   aggressive: false,
