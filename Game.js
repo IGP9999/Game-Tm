@@ -110,7 +110,7 @@ document.addEventListener("keydown", (e) => {
     }
     if (e.key === "e") {
       flashlight=true;
-      if (!witheredfoxy){
+      if (witheredfoxy){
         flashCounter+=1;
       }
     }
