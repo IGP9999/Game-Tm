@@ -81,7 +81,7 @@ const state = {
 
 let musicBox = 100;
 let power = 100;
-
+let winding=false;
 let powerDrain = 0;
 let musicBoxDrain = 0;
 
@@ -95,6 +95,7 @@ let heldKeys = new Set();
 
 document.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
+        
     }
     if (e.key === "1") {
       changeCamera(key);
@@ -106,7 +107,7 @@ document.addEventListener("keydown", (e) => {
       changeCamera(key);
     }
     if (e.key === "q") {
-      mask=true;
+      mask=!mask;
     }
     if (e.key === "e") {
       flashlight=true;
