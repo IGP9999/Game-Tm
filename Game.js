@@ -95,7 +95,7 @@ let heldKeys = new Set();
 
 document.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
-        
+      winding=true;
     }
     if (e.key === "1") {
       changeCamera(key);
