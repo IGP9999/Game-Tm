@@ -123,12 +123,24 @@ document.addEventListener("keydown", (e) => {
     }
     if (e.key === "a") {
       leftdoor=!leftdoor;
+      if (leftdoor){
+        powerDrain++:
+      }
+      else {
+        powerDrain--;
+      } 
     }
     if (e.key === "s") {
       cam=lastcam;
     }
     if (e.key === "d") {
-      rightdoor=!rightdoor;
+     rightdoor=!rightdoor;
+     if (rightdoor){
+        powerDrain++:
+      }
+      else {
+        powerDrain--;
+      } 
     }
     handleLolbit(e.key);
 });
