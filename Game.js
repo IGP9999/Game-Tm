@@ -36,7 +36,7 @@ function getAsset(path) {
 kap.setBackground(0,0,0);
 let currentCamera = null;
 
-let OMC = false;
+let omc = false;
 let lolbit = false;
 
 const positions = [
