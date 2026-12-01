@@ -70,11 +70,10 @@ let marionetteBox=100
 let inGame = false;
 
 const state = {
-  cam:0,
-  lastcam=0,
+  cam: 0,
+  lastcam: 1,
   flashlight: false,
   mask: false,
-  camera: false,
   leftdoor: false,
   rightdoor: false,
   middledoor: false
@@ -92,9 +91,10 @@ let challenges = {
   longnights: false
 };
 
+let heldKeys = new Set();
+
 document.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
-      // do thing
     }
     if (e.key === "1") {
       changeCamera(key);
@@ -106,22 +106,22 @@ document.addEventListener("keydown", (e) => {
       changeCamera(key);
     }
     if (e.key === "q") {
-      // do thing MASK
+      mask=true;
     }
     if (e.key === "e") {
-      // do thing FLASH
+      flashlight=true;
     }
     if (e.key === "w") {
-      // do thing FRONT
+      frontdoor=!frontdoor;
     }
     if (e.key === "a") {
-      // do thing LEFT
+      leftdoor=!leftdoor;
     }
     if (e.key === "s") {
-      // do thing CAMERA
+      cam=lastcam;
     }
     if (e.key === "d") {
-      // do thing RIGHT
+      rightdoor=!rightdoor;
     }
     handleLolbit(e.key);
 });
