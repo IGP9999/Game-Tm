@@ -38,7 +38,8 @@ let currentCamera = null;
 
 let omc = false;
 let lolbit = false;
-
+let witheredfoxy=false;
+let mangle=false;
 const positions = [
   { id: "foxy", camera: null },
   { id: "bonnie", camera: null },
@@ -55,8 +56,8 @@ const characters = [
   { id: "freddie", ai: 0 }, // every  20-(Ai/2) seconds he does a laugh and depending on the pitch he goes to left,middle,right door
   { id: "chica", ai: 0 }, // has 3 positions and moves between them every 11-13-(Ai/5)S and when at the Door the Killtimer is 2.5+(20-Ai)/5 Seconds
   { id: "funtimefoxy", ai: 0 }, // has 4 positions and moves between them every 7-10-(Ai/10) seconds and depending on what eye she has open she goes to the respective door.
-  { id: "marionette", ai: 0 },
-  { id: "witheredfoxy", ai: 0 },
+  { id: "marionette", ai: 0 }, // has a music box that starts at 100 and drains one every 0.3-(Ai/200) seconds; and takes 2 seconds to wind up fully, and when wound up randomly teleports to one of the other two cameras
+  { id: "witheredfoxy", ai: 0 }, // every 5
   { id: "lolbit", ai: 0 },
   { id: "mangle", ai: 0 },
   { id: "omc", ai: 0 }
@@ -72,6 +73,7 @@ let winding=false;
 let powerDrain = 0;
 let musicBoxDrain = 0;
 let inGame = false;
+let flashCounter=0;
 
 const state = {
   cam: 0,
@@ -108,6 +110,9 @@ document.addEventListener("keydown", (e) => {
     }
     if (e.key === "e") {
       flashlight=true;
+      if (!witheredfoxy){
+        flashCounter+=1;
+      }
     }
     if (e.key === "w") {
       frontdoor=!frontdoor;
@@ -142,6 +147,14 @@ document.addEventListener("keydown", (e) => {
     handleLolbit(e.key);
 });
 
+document.addEventListener("keyup", (e) => {
+    if (e.key === "Enter") {
+    winding = false;
+}
+    if (e.key === "e") {
+    flashlight = false;
+}
+});
 
 const keysLOL = {
     k1: false,
