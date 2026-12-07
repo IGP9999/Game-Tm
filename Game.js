@@ -188,13 +188,33 @@ function resetKeys() {
     }
 }
 
-let thing = null;
+let leftdoor = null;
+let rightdoor = null;
+let middledoor = null;
 
 function renderThing() {
-    const thingSrc = getAsset(`assets/thing.png`);
-    if (!thing) {
-        thing = kap.add([
-            kap.sprite(thingSrc),
+    const doorL = getAsset(`assets/thing.png`); // i dont know what u named the file
+    if (!leftdoor) {
+        leftdoor = kap.add([
+            kap.sprite(doorL),
+            kap.pos(0,0),
+            kap.fixed(),
+            kap.z(1),
+            ]);
+    }
+    const doorR = getAsset(`assets/thing.png`);
+    if (!rightdoor) {
+        rightdoor = kap.add([
+            kap.sprite(doorR),
+            kap.pos(0,0),
+            kap.fixed(),
+            kap.z(1),
+            ]);
+    }
+    const doorM = getAsset(`assets/thing.png`);
+    if (!middledoor) {
+        middledoor = kap.add([
+            kap.sprite(doorM),
             kap.pos(0,0),
             kap.fixed(),
             kap.z(1),
