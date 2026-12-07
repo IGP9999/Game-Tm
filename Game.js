@@ -212,7 +212,7 @@ function renderThing() {
             kap.z(1),
             ]);
     }
-    const doorM = getAsset(`assets/middledoorOpen.png`);
+    const doorM = getAsset("assets/middledoorOpen.png");
     if (!middledoor) {
         middledoor = kap.add([
             kap.sprite(doorM),
