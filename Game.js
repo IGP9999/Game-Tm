@@ -191,6 +191,7 @@ function resetKeys() {
 let leftdoor = null;
 let rightdoor = null;
 let middledoor = null;
+let office = null;
 
 function renderThing() {
     const doorL = getAsset(`assets/leftdoorOpen.png`); // i dont know what u named the file
@@ -212,6 +213,15 @@ function renderThing() {
             ]);
     }
     const doorM = getAsset(`assets/middledoorOpen.png`);
+    if (!middledoor) {
+        middledoor = kap.add([
+            kap.sprite(doorM),
+            kap.pos(0,0),
+            kap.fixed(),
+            kap.z(1),
+            ]);
+    }
+     const office = getAsset(`assets/office.png`);
     if (!middledoor) {
         middledoor = kap.add([
             kap.sprite(doorM),
