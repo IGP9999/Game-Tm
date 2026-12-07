@@ -7,6 +7,7 @@ const kap = kaplay({
     loadingScreen: false
 });
 
+let assets = [];
 
 async function addAssets() {
     const r = await fetch("data/assets.json");
