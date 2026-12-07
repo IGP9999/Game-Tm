@@ -221,10 +221,10 @@ function renderThing() {
             kap.z(1),
             ]);
     }
-     const office = getAsset(`assets/office.png`);
-    if (!middledoor) {
-        middledoor = kap.add([
-            kap.sprite(doorM),
+     const officeSrc = getAsset(`assets/office.png`);
+    if (!office) {
+        office = kap.add([
+            kap.sprite(officeSrc),
             kap.pos(0,0),
             kap.fixed(),
             kap.z(1),
