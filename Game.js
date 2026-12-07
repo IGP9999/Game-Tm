@@ -194,7 +194,7 @@ let middledoor = null;
 let office = null;
 
 function renderThing() {
-    const doorL = getAsset(`assets/leftdoorOpen.png`); // i dont know what u named the file
+    const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
     if (!leftdoor) {
         leftdoor = kap.add([
             kap.sprite(doorL),
@@ -203,7 +203,7 @@ function renderThing() {
             kap.z(1),
             ]);
     }
-    const doorR = getAsset(`assets/rightdoorOpen.png`);
+    const doorR = getAsset("assets/rightdoorOpen.png");
     if (!rightdoor) {
         rightdoor = kap.add([
             kap.sprite(doorR),
@@ -221,7 +221,7 @@ function renderThing() {
             kap.z(1),
             ]);
     }
-     const officeSrc = getAsset(`assets/office.png`);
+     const officeSrc = getAsset("assets/office.png");
     if (!office) {
         office = kap.add([
             kap.sprite(officeSrc),
