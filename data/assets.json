@@ -1,0 +1,37 @@
+[
+  { 
+    "type": "sprite",
+    "name": "leftClosed",
+    "src": "assets/leftdoorClosed.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "rightClosed",
+    "src": "assets/rightdoorClosed.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "middleClosed",
+    "src": "assets/middledoorClosed.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "leftOpen",
+    "src": "assets/leftdoorOpen.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "middleOpen",
+    "src": "assets/middledoorOpen.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "rightOpen",
+    "src": "assets/rightdoorOpen.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "office",
+    "src": "assets/office.png"
+  }
+]
