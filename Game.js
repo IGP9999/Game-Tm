@@ -194,7 +194,7 @@ let middledoor = null;
 let office = null;
 
 function renderThing() {
-    const doorL = getAsset(`assets/leftdoorOpen.png`); // i dont know what u named the file
+    const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
     if (!leftdoor) {
         leftdoor = kap.add([
             kap.sprite(doorL),
