@@ -117,7 +117,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "w") {
       frontdoor=!frontdoor;
       if (frontdoor){
-        powerDrain++:
+        powerDrain++;
       }
       else {
         powerDrain--;
@@ -126,7 +126,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "a") {
       leftdoor=!leftdoor;
       if (leftdoor){
-        powerDrain++:
+        powerDrain++;
       }
       else {
         powerDrain--;
@@ -138,7 +138,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "d") {
      rightdoor=!rightdoor;
      if (rightdoor){
-        powerDrain++:
+        powerDrain++;
       }
       else {
         powerDrain--;
