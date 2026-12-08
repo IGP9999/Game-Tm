@@ -200,7 +200,7 @@ function renderThing() {
     if (!leftdoor) {
         leftdoor = kap.add([
             kap.sprite(doorL),
-            kap.pos(-24,-231),
+            kap.pos(24,231),
             kap.fixed(),
             kap.z(1.5),
             ]);
@@ -209,7 +209,7 @@ function renderThing() {
     if (!rightdoor) {
         rightdoor = kap.add([
             kap.sprite(doorR),
-            kap.pos(-999,-231),
+            kap.pos(999,231),
             kap.fixed(),
             kap.z(1.5),
             ]);
@@ -218,7 +218,7 @@ function renderThing() {
     if (!middledoor) {
         middledoor = kap.add([
             kap.sprite(doorM),
-            kap.pos(-429,-199),
+            kap.pos(429,199),
             kap.fixed(),
             kap.z(1.5),
             ]);
