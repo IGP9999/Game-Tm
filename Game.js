@@ -202,7 +202,7 @@ function renderThing() {
             kap.sprite(doorL),
             kap.pos(0,0),
             kap.fixed(),
-            kap.z(1),
+            kap.z(1.5),
             ]);
     }
     const doorR = getAsset("assets/rightdoorOpen.png");
@@ -211,7 +211,7 @@ function renderThing() {
             kap.sprite(doorR),
             kap.pos(0,0),
             kap.fixed(),
-            kap.z(1),
+            kap.z(1.5),
             ]);
     }
     const doorM = getAsset("assets/middledoorOpen.png");
@@ -220,7 +220,7 @@ function renderThing() {
             kap.sprite(doorM),
             kap.pos(0,0),
             kap.fixed(),
-            kap.z(1),
+            kap.z(1.5),
             ]);
     }
      const officeSrc = getAsset("assets/office.png");
