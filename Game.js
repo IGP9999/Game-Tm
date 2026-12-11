@@ -233,9 +233,6 @@ function renderThing() {
             ]);
     }
 }
-//-24 left -231 top
-//-429 left -199 top
-//-999 left -231 top
 document.addEventListener("keydown", (e) => {
     if (e.key === "7") {
         renderThing();
