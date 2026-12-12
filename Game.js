@@ -66,8 +66,8 @@ const characters = [
 
 let foxytimer = 100;
 let funfoxyStage = 0;
-let funfoxydoor=0
-let marionetteBox=100
+let funfoxydoor=0;
+let marionetteBox=100;
 let musicBox = 100;
 let power = 100;
 let winding=false;
@@ -240,3 +240,7 @@ document.addEventListener("keydown", (e) => {
 });
 // bonnie goes left chica goes right freddy should do the hor hor hor foxy should
 // office = 0 left = 1 middle = 2 right = 3
+
+kap.onUpdate(() => {
+    if (!inGame) return;
+});
