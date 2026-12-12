@@ -117,8 +117,8 @@ document.addEventListener("keydown", (e) => {
       }
     }
     if (e.key === "w") {
-      frontdoor=!frontdoor;
-      if (frontdoor){
+      middledoor=!middledoor;
+      if (middledoor){
         powerDrain++;
           const closed = getAsset("assets/middledoorClosed.png");
           middledoor.use(kap.sprite(closed));
