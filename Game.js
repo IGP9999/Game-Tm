@@ -130,25 +130,32 @@ document.addEventListener("keydown", (e) => {
       } 
     }
     if (e.key === "a") {
-      leftdoor=!leftdoor;
-     left
-      if (leftdoor){
+      state.leftdoor=!state.leftdoor;
+      if (state.leftdoor){
         powerDrain++;
+        const closed = getAsset("assets/leftdoorClosed.png");
+        leftdoor.use(kap.sprite(closed));
       }
       else {
         powerDrain--;
+        const open = getAsset("assets/leftdoorOpen.png");
+        leftdoor.use(kap.sprite(open));
       } 
     }
     if (e.key === "s") {
       cam=lastcam;
     }
     if (e.key === "d") {
-     rightdoor=!rightdoor;
-     if (rightdoor){
+      state.rightdoor=!state.rightdoor;
+      if (state.rightdoor){
         powerDrain++;
+        const closed = getAsset("assets/rightdoorClosed.png");
+        rightdoor.use(kap.sprite(closed));
       }
       else {
         powerDrain--;
+        const open = getAsset("assets/rightdoorOpen.png");
+        rightdoor.use(kap.sprite(open));
       } 
     }
     if (e.key === "c") {
