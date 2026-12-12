@@ -229,7 +229,7 @@ function renderThing() {
             ]);
     }
      const officeSrc = getAsset("assets/office.png");
-    if (!state.office) {
+    if (office) {
         office = kap.add([
             kap.sprite(officeSrc),
             kap.pos(0,0),
