@@ -120,13 +120,18 @@ document.addEventListener("keydown", (e) => {
       frontdoor=!frontdoor;
       if (frontdoor){
         powerDrain++;
+          const closed = getAsset("assets/middledoorClosed.png");
+          middledoor.use(kap.sprite(closed));
       }
       else {
         powerDrain--;
+          const open = getAsset("assets/middledoorOpen.png");
+          middledoor.use(kap.sprite(open));
       } 
     }
     if (e.key === "a") {
       leftdoor=!leftdoor;
+     left
       if (leftdoor){
         powerDrain++;
       }
