@@ -31,6 +31,11 @@
   },
   { 
     "type": "sprite",
+    "name": "table",
+    "src": "assets/table.png"
+  },
+  { 
+    "type": "sprite",
     "name": "office",
     "src": "assets/office.png"
   }
