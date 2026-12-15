@@ -143,7 +143,7 @@ document.addEventListener("keydown", (e) => {
       } 
     }
     if (e.key === "s") {
-      cam=lastcam;
+      state.cam=state.lastcam;
     }
     if (e.key === "d") {
       state.rightdoor=!state.rightdoor;
@@ -159,7 +159,7 @@ document.addEventListener("keydown", (e) => {
       } 
     }
     if (e.key === "c") {
-      if (fishPosition=2){
+      if (fishPosition===2){
         omc=false;
       }
     }
