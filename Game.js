@@ -242,7 +242,7 @@ function renderThing() {
             kap.sprite(officeSrc),
             kap.pos(0,0),
             kap.fixed(),
-            kap.z(1),
+            kap.z(1.5),
             ]);
     }
     const tableSrc = getAsset("assets/table.png");
@@ -251,7 +251,7 @@ function renderThing() {
             kap.sprite(tableSrc),
             kap.pos(330,400),
             kap.fixed(),
-            kap.z(1.5),
+            kap.z(1),
             ]);
     }
 }
