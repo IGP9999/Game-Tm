@@ -251,7 +251,7 @@ function renderThing() {
             kap.sprite(tableSrc),
             kap.pos(330,400),
             kap.fixed(),
-            kap.z(2),
+            kap.z(1.5),
             ]);
     }
 }
