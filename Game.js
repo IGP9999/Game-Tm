@@ -261,7 +261,7 @@ function renderThing() {
             kap.sprite(camSrc),
             kap.pos(0,0),
             kap.fixed(),
-            kap.z(2.5),
+            kap.z(0),
             ]);
     }
 }
