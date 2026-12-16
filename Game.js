@@ -99,13 +99,13 @@ document.addEventListener("keydown", (e) => {
       winding=true;
     }
     if (e.key === "1") {
-      changeCamera(key);
+      changeCamera(1);
     }
     if (e.key === "2") {
-      changeCamera(key);
+      changeCamera(2);
     }
     if (e.key === "3") {
-      changeCamera(key);
+      changeCamera(3);
     }
     if (e.key === "q") {
       mask=!mask;
@@ -196,7 +196,7 @@ function handleLolbit(key) {
   }
 }
 function changecamera (n) {
-return;
+state.cam=n;
 }
 function resetKeys() {
   for (const key in keysLOL) {
