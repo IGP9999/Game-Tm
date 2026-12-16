@@ -207,6 +207,7 @@ let rightdoor = null;
 let middledoor = null;
 let office = null;
 let ta = null;
+let cam=null;
 
 function renderThing() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
@@ -252,6 +253,15 @@ function renderThing() {
             kap.pos(330,400),
             kap.fixed(),
             kap.z(2),
+            ]);
+    }
+    const camSrc = getAsset("assets/office.png");
+    if (!cam) {
+        cam = kap.add([
+            kap.sprite(camSrc),
+            kap.pos(0,0),
+            kap.fixed(),
+            kap.z(3),
             ]);
     }
 }
