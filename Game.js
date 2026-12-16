@@ -255,7 +255,7 @@ function renderThing() {
             kap.z(2),
             ]);
     }
-    const camSrc = getAsset("assets/office.png");
+    const camSrc = getAsset("assets/cam1.png");
     if (!cam) {
         cam = kap.add([
             kap.sprite(camSrc),
