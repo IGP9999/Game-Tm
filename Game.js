@@ -195,7 +195,9 @@ function handleLolbit(key) {
     resetKeys();
   }
 }
-
+function changecamera (n) {
+return;
+}
 function resetKeys() {
   for (const key in keysLOL) {
         keysLOL[key] = false;
