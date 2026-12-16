@@ -36,6 +36,21 @@
   },
   { 
     "type": "sprite",
+    "name": "cam1",
+    "src": "assets/cam1.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "cam2",
+    "src": "assets/cam2.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "cam3",
+    "src": "assets/cam3.png"
+  },
+  { 
+    "type": "sprite",
     "name": "office",
     "src": "assets/office.png"
   }
