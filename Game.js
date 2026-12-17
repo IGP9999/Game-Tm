@@ -155,7 +155,8 @@ document.addEventListener("keydown", (e) => {
       changeCamera(state.lastcam);
      }
      else {
-      state.cam=0;   
+      state.cam=0; 
+      cam.z=0;
      }
     }
     if (e.key === "d") {
@@ -214,14 +215,17 @@ state.lastcam=n;
 if (state.cam===1){
    const camera = getAsset("assets/cam1.png");
           cam.use(kap.sprite(camera)); 
+          cam.z=2.5;
  }
 if (state.cam===2){
    const camera = getAsset("assets/cam2.png");
           cam.use(kap.sprite(camera)); 
+          cam.z=2.5;
  }
 if (state.cam===3){
    const camera = getAsset("assets/cam3.png");
           cam.use(kap.sprite(camera)); 
+          cam.z=2.5;
  }
 }
 function resetKeys() {
@@ -289,7 +293,7 @@ function renderThing() {
             kap.sprite(camSrc),
             kap.pos(0,0),
             kap.fixed(),
-            kap.z(2.5),
+            kap.z(0),
             ]);
     }
 }
