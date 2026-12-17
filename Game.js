@@ -114,7 +114,13 @@ document.addEventListener("keydown", (e) => {
      }
     }
     if (e.key === "q") {
-      mask=!mask;
+      state.mask=!state.mask;
+      if (state.mask){
+        mask.z=2.5;
+      }
+      else{
+        mask.z=0.5
+      }
     }
     if (e.key === "e") {
       flashlight=true;
@@ -152,6 +158,8 @@ document.addEventListener("keydown", (e) => {
      if (state.cam===0)
      {
       state.cam=state.lastcam;
+      state.mask=false
+      mask.z=0.5
       changeCamera(state.lastcam);
      }
      else {
@@ -215,17 +223,17 @@ state.lastcam=n;
 if (state.cam===1){
    const camera = getAsset("assets/cam1.png");
           cam.use(kap.sprite(camera)); 
-          cam.z=2.5;
+          cam.z=3;
  }
 if (state.cam===2){
    const camera = getAsset("assets/cam2.png");
           cam.use(kap.sprite(camera)); 
-          cam.z=2.5;
+          cam.z=3;
  }
 if (state.cam===3){
    const camera = getAsset("assets/cam3.png");
           cam.use(kap.sprite(camera)); 
-          cam.z=2.5;
+          cam.z=3;
  }
 }
 function resetKeys() {
@@ -240,6 +248,7 @@ let middledoor = null;
 let office = null;
 let ta = null;
 let cam=null;
+let mask=null;
 
 function renderThing() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
@@ -285,6 +294,16 @@ function renderThing() {
             kap.pos(330,400),
             kap.fixed(),
             kap.z(2),
+            ]);
+    }
+    }
+    const maskSrc = getAsset("assets/mask.png");
+    if (!mask) {
+        mask = kap.add([
+            kap.sprite(maskSrc),
+            kap.pos(0,0),
+            kap.fixed(),
+            kap.z(0.5),
             ]);
     }
     const camSrc = getAsset("assets/cam1.png");
