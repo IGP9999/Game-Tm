@@ -51,6 +51,16 @@
   },
   { 
     "type": "sprite",
+    "name": "mask",
+    "src": "assets/mask.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "flashlight",
+    "src": "assets/flashlight.png"
+  },
+  { 
+    "type": "sprite",
     "name": "office",
     "src": "assets/office.png"
   }
