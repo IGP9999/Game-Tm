@@ -156,7 +156,7 @@ document.addEventListener("keydown", (e) => {
      }
      else {
       state.cam=0; 
-      cam.z=0;
+      cam.z=0.5;
      }
     }
     if (e.key === "d") {
@@ -293,7 +293,7 @@ function renderThing() {
             kap.sprite(camSrc),
             kap.pos(0,0),
             kap.fixed(),
-            kap.z(0),
+            kap.z(0.5),
             ]);
     }
 }
