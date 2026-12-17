@@ -152,7 +152,7 @@ document.addEventListener("keydown", (e) => {
      if (state.cam===0)
      {
       state.cam=state.lastcam;
-      changecamera(state.lastcam);
+      changeCamera(state.lastcam);
      }
      else {
       state.cam=0;   
