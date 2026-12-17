@@ -99,13 +99,19 @@ document.addEventListener("keydown", (e) => {
       winding=true;
     }
     if (e.key === "1") {
+     if (state.cam>0){
       changeCamera(1);
+     }
     }
     if (e.key === "2") {
+      if (state.cam>0){
       changeCamera(2);
+     }
     }
     if (e.key === "3") {
+      if (state.cam>0){
       changeCamera(3);
+     }
     }
     if (e.key === "q") {
       mask=!mask;
@@ -143,7 +149,14 @@ document.addEventListener("keydown", (e) => {
       } 
     }
     if (e.key === "s") {
+     if (state.cam===0)
+     {
       state.cam=state.lastcam;
+      changecamera(state.lastcam);
+     }
+     else {
+      state.cam=0;   
+     }
     }
     if (e.key === "d") {
       state.rightdoor=!state.rightdoor;
@@ -197,6 +210,19 @@ function handleLolbit(key) {
 }
 function changecamera (n) {
 state.cam=n;
+state.lastcam=n;
+if (state.cam===1){
+   const camera = getAsset("assets/cam1.png");
+          cam.use(kap.sprite(camera)); 
+ }
+if (state.cam===2){
+   const camera = getAsset("assets/cam2.png");
+          cam.use(kap.sprite(camera)); 
+ }
+if (state.cam===3){
+   const camera = getAsset("assets/cam3.png");
+          cam.use(kap.sprite(camera)); 
+ }
 }
 function resetKeys() {
   for (const key in keysLOL) {
@@ -263,7 +289,7 @@ function renderThing() {
             kap.sprite(camSrc),
             kap.pos(0,0),
             kap.fixed(),
-            kap.z(0),
+            kap.z(2.5),
             ]);
     }
 }
