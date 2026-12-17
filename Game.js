@@ -208,7 +208,7 @@ function handleLolbit(key) {
     resetKeys();
   }
 }
-function changecamera (n) {
+function changeCamera (n) {
 state.cam=n;
 state.lastcam=n;
 if (state.cam===1){
