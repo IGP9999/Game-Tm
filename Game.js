@@ -122,7 +122,7 @@ document.addEventListener("keydown", (e) => {
         mask.z=0.5;
       }
     }
-    if (e.key === "e") {
+    if (e.key === "e" && state.cam===0) {
       state.flashlight=true;
       flashlight.z=2.5;
       if (witheredfoxy){
@@ -160,6 +160,8 @@ document.addEventListener("keydown", (e) => {
      {
       state.cam=state.lastcam;
       state.mask=false;
+      state.flashlight=false;
+      flashlight.z=0.5
       mask.z=0.5;
       changeCamera(state.lastcam);
      }
