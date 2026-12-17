@@ -123,7 +123,8 @@ document.addEventListener("keydown", (e) => {
       }
     }
     if (e.key === "e") {
-      flashlight=true;
+      state.flashlight=true;
+      flashlight.z=2.5;
       if (witheredfoxy){
         flashCounter+=1;
       }
@@ -193,7 +194,8 @@ document.addEventListener("keyup", (e) => {
     winding = false;
 }
     if (e.key === "e") {
-    flashlight = false;
+    state.flashlight = false;
+    flashlight.z=0.5;
 }
 });
 
@@ -249,6 +251,7 @@ let office = null;
 let ta = null;
 let cam=null;
 let mask=null;
+let flashlight=null;
 
 function renderThing() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
@@ -301,6 +304,15 @@ function renderThing() {
         mask = kap.add([
             kap.sprite(maskSrc),
             kap.pos(0,0),
+            kap.fixed(),
+            kap.z(0.5),
+            ]);
+    }
+    const flashlightSrc = getAsset("assets/flashlight.png");
+    if (!flashlight) {
+        flashlight = kap.add([
+            kap.sprite(flashlightSrc),
+            kap.pos(510,211),
             kap.fixed(),
             kap.z(0.5),
             ]);
