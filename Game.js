@@ -119,7 +119,7 @@ document.addEventListener("keydown", (e) => {
         mask.z=2.5;
       }
       else{
-        mask.z=0.5
+        mask.z=0.5;
       }
     }
     if (e.key === "e") {
@@ -158,8 +158,8 @@ document.addEventListener("keydown", (e) => {
      if (state.cam===0)
      {
       state.cam=state.lastcam;
-      state.mask=false
-      mask.z=0.5
+      state.mask=false;
+      mask.z=0.5;
       changeCamera(state.lastcam);
      }
      else {
