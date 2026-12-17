@@ -296,7 +296,6 @@ function renderThing() {
             kap.z(2),
             ]);
     }
-    }
     const maskSrc = getAsset("assets/mask.png");
     if (!mask) {
         mask = kap.add([
