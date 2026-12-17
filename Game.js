@@ -113,7 +113,7 @@ document.addEventListener("keydown", (e) => {
       changeCamera(3);
      }
     }
-    if (e.key === "q") {
+    if (e.key === "q" && state.cam===0) {
       state.mask=!state.mask;
       if (state.mask){
         mask.z=2.5;
