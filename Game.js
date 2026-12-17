@@ -116,7 +116,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "q" && state.cam===0) {
       state.mask=!state.mask;
       if (state.mask){
-        mask.z=2.5;
+        mask.z=2.75;
       }
       else{
         mask.z=0.5;
