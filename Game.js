@@ -260,6 +260,7 @@ let ta = null;
 let cam=null;
 let mask=null;
 let flashlight=null;
+let tablecam=null;
 
 function renderThing() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
@@ -289,7 +290,7 @@ function renderThing() {
             kap.z(1.5),
             ]);
     }
-     const officeSrc = getAsset("assets/office.png");
+     const officeSrc = getAsset("assets/cam2.png");
     if (!office) {
         office = kap.add([
             kap.sprite(officeSrc),
@@ -323,6 +324,15 @@ function renderThing() {
             kap.pos(510,211),
             kap.fixed(),
             kap.z(0.5),
+            ]);
+    }
+    const tablecamSrc = getAsset("assets/tablecam.png");
+    if (!tablecam) {
+        tablecam = kap.add([
+            kap.sprite(tablecamSrc),
+            kap.pos(555,488),
+            kap.fixed(),
+            kap.z(2.5),
             ]);
     }
     const camSrc = getAsset("assets/cam1.png");
