@@ -122,7 +122,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "q" && state.cam===0) {
       state.mask=!state.mask;
       if (state.mask){
-        mask.z=3;
+        mask.z=3.5;
       }
       else{
         mask.z=0.5;
@@ -130,7 +130,7 @@ document.addEventListener("keydown", (e) => {
     }
     if (e.key === "e" && state.cam===0) {
       state.flashlight=true;
-      flashlight.z=2.5;
+      flashlight.z=3;
       if (witheredfoxy){
         flashCounter+=1;
       }
