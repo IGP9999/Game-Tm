@@ -54,7 +54,7 @@ const positions = [
 const characters = [
   { id: "foxy", ai: 0 }, // Timer starts at 10s and goes down by 1s every second when at camera 2 goes up by 5-(Ai/10s)/second
   { id: "bonnie", ai: 0 }, // has 3 positions moves and between them every 9-11-(Ai/5)S and when at the Door the Killtimer is 3+(20-Ai)/5 Seconds
-  { id: "freddie", ai: 0 }, // every  20-(Ai/2) seconds he does a laugh and depending on the pitch he goes to left,middle,right door
+  { id: "freddy", ai: 0 }, // every  20-(Ai/2) seconds he does a laugh and depending on the pitch he goes to left,middle,right door
   { id: "chica", ai: 0 }, // has 3 positions and moves between them every 11-13-(Ai/5)S and when at the Door the Killtimer is 2.5+(20-Ai)/5 Seconds
   { id: "funtimefoxy", ai: 0 }, // has 4 positions and moves between them every 7-10-(Ai/10) seconds and depending on what eye she has open she goes to the respective door.
   { id: "marionette", ai: 0 }, // has a music box that starts at 100 and drains one every 0.3-(Ai/200) seconds; and takes 2 seconds to wind up fully, and when wound up randomly teleports to one of the other two cameras
@@ -63,13 +63,19 @@ const characters = [
   { id: "mangle", ai: 0 }, // appears every 20-22)-(Ai/10)seconds and plays radio garble, you have 2 seconds to put on the mask else she jumpscares you. once you put on the mask you have to wait until she leaves, pauses camera animatronics when she appears. 
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
 ];
-
-let foxytimer = 100;
+let foxyTimer = 100;
+let bonnieTimer=0;
+let chicaTimer=0;
+let freddyTimer=0;
+let funtimefoxyTimer=0;
 let funfoxyStage = 0;
-let funfoxydoor=0;
-let marionetteBox=100;
+let funfoxyDoor=0;
 let musicBox = 100;
 let power = 100;
+let witheredfoxyTimer=0;
+let lolbitTimer=0;
+let mangleTimer=0;
+let omcTimer=0;
 let winding=false;
 let powerDrain = 0;
 let musicBoxDrain = 0;
