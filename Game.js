@@ -134,6 +134,7 @@ document.addEventListener("keydown", (e) => {
       if (witheredfoxy){
         flashCounter+=1;
         if(flashCounter===7){
+            witheredfoxy=false;
             flashcounter=0;
         }
       }
