@@ -133,6 +133,9 @@ document.addEventListener("keydown", (e) => {
       flashlight.z=3;
       if (witheredfoxy){
         flashCounter+=1;
+        if(flashCounter===7){
+            flashcounter=0;
+        }
       }
     }
     if (e.key === "w") {
