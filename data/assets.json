@@ -63,10 +63,5 @@
     "type": "sprite",
     "name": "flashlight",
     "src": "assets/flashlight.png"
-  },
-  { 
-    "type": "sprite",
-    "name": "office",
-    "src": "assets/office.png"
   }
 ]
