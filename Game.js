@@ -79,7 +79,7 @@ let omcTimer=0;
 let winding=false;
 let powerDrain = 0;
 let musicBoxDrain = 0;
-let inGame = true;
+let inGame = false;
 let flashCounter=0;
 let fishPosition=1;
 const state = {
@@ -349,11 +349,9 @@ function renderThing() {
             ]);
     }
 }
-document.addEventListener("keydown", (e) => {
-    if (e.key === "7") {
-        renderThing();
-    }
-});
+    if (inGame) {
+    renderThing();   
+}
 // bonnie goes left chica goes right freddy should do the hor hor hor foxy should
 // office = 0 left = 1 middle = 2 right = 3
 
