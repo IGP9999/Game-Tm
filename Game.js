@@ -66,6 +66,7 @@ function addLines() {
         kap.color(80,80,80),
         kap.opacity(0.5),
         kap.z(2),
+        kap.timer(),
         kap.fixed(),
         "line",
         ]);
