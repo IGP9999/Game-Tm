@@ -52,11 +52,33 @@ function renderMenu() {
         kap.fixed(),
         kap.z(1),
         ]);
+    addLines();
 }
 
-kap.onUpdate(() => {
+function addLines() {
     if (!inMenu) return;
-});
+    let height = Math.floor(Math.random() * (360 - 120 + 1)) + 120;
+    let time = Math.floor(Math.random() * (500 - 120 + 1)) + 120;
+    const line = kap.add([
+        kap.rect(kap.width(), height),
+        kap.pos(0,0),
+        kap.color(80,80,80),
+        kap.opacity(0.5),
+        kap.z(2),
+        kap.fixed(),
+        "line",
+        )]
+    line.tween(
+        line.pos,
+        kap.vec2(0, 1500),
+        6,
+        (val) => line.pos = val,
+    );
+    setTimeout(() => {
+        addLines();
+    }, time);
+}
+        
 
 let currentCamera = null;
 let omc = false;
