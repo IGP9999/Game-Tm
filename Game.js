@@ -50,7 +50,7 @@ function renderMenu() {
         kap.pos(30, 30),
         kap.color("#ffffff"),
         kap.fixed(),
-        kap.z(1),
+        kap.z(2),
         ]);
     addLines();
 }
@@ -64,7 +64,7 @@ function addLines() {
         kap.pos(0,0),
         kap.color(80,80,80),
         kap.opacity(0.5),
-        kap.z(2),
+        kap.z(1),
         kap.timer(),
         kap.fixed(),
         "line",
