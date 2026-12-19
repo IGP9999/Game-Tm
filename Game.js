@@ -58,7 +58,7 @@ function renderMenu() {
 function addLines() {
     if (!inMenu) return;
     let height = Math.floor(Math.random() * (36 - 12 + 1)) + 12;
-    let time = Math.floor(Math.random() * (500 - 120 + 1)) + 120;
+    let time = Math.floor(Math.random() * (1500 - 480 + 1)) + 480;
     const line = kap.add([
         kap.rect(kap.width(), height),
         kap.pos(0,0),
