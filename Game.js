@@ -51,9 +51,6 @@ function renderMenu() {
         kap.fixed(),
         kap.z(1),
         ]);
-    usePostEffect("lines", () => ({
-        time: time(),
-    }));
 }
 
 let currentCamera = null;
