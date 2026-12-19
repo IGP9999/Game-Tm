@@ -49,7 +49,7 @@ async function drainPower(n){
     power--;
     }
     powerText.text=`Power:${power}%`;
-    drainPower(n);
+    drainPower(powerDrain);
 }
 function renderPower() {
     const powerText = kap.add([
@@ -110,7 +110,7 @@ function renderMenu() {
     inMenu = false;
     renderThing();
     renderPower();
-    drainPower();
+    drainPower(powerDrain);
     kap.destroyAll("menu");
 });
 
