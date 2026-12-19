@@ -48,7 +48,7 @@ async function drainPower(n){
     if (powerDrain>0){
     power--;
     }
-    powerText.text=`Power:${power}`;
+    powerText.text=`Power:${power}%`;
     drainPower(n);
 }
 function renderPower() {
