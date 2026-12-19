@@ -193,7 +193,7 @@ let challenges = {
   longnights: false
 };
 function renderPower() {
-    const power = kap.add([
+    const powerText = kap.add([
         kap.text(`Power:${power}%`, {size: 40, font: "VCR"}),
         kap.pos(30, 650),
         kap.color("#ffffff"),
