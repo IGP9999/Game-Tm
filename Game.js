@@ -40,8 +40,8 @@ kap.load(addAssets());
 kap.setBackground(0,0,0);
 let inMenu = false;
 kap.onLoad(() => {
-    renderMenu();
     inMenu = true;
+    renderMenu();
 });
 
 function renderMenu() {
