@@ -43,22 +43,7 @@ kap.onLoad(() => {
     inMenu = true;
     renderMenu();
 });
-function renderPower() {
-    const power = kap.add([
-        kap.text(`Power:${power}%`, {size: 40, font: "VCR"}),
-        kap.pos(30, 650),
-        kap.color("#ffffff"),
-        kap.fixed(),
-        kap.z(5),
-        ]);
-    const usage = kap.add([
-        kap.text(`Usage:`, {size: 40, font: "VCR"}),
-        kap.pos(30, 710),
-        kap.color("#ffffff"),
-        kap.fixed(),
-        kap.z(5),
-        ]);
-}
+
 function renderMenu() {
     const name = kap.add([
         kap.text(`FNAF CUSTOM NIGHT`, {size: 70, font: "VCR"}),
@@ -207,7 +192,22 @@ let challenges = {
   aggressive: false,
   longnights: false
 };
-
+function renderPower() {
+    const power = kap.add([
+        kap.text(`Power:${power}%`, {size: 40, font: "VCR"}),
+        kap.pos(30, 650),
+        kap.color("#ffffff"),
+        kap.fixed(),
+        kap.z(5),
+        ]);
+    const usage = kap.add([
+        kap.text(`Usage:`, {size: 40, font: "VCR"}),
+        kap.pos(30, 710),
+        kap.color("#ffffff"),
+        kap.fixed(),
+        kap.z(5),
+        ]);
+}
 let heldKeys = new Set();
 
 document.addEventListener("keydown", (e) => {
