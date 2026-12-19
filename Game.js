@@ -107,7 +107,8 @@ kap.onUpdate("line", (line) => {
         kap.destroy(line);
     }
 });
-        
+function jumpscare(s){
+}
 
 let currentCamera = null;
 let omc = false;
