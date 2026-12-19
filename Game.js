@@ -58,7 +58,7 @@ function renderMenu() {
         kap.pos(70, 140),
         kap.color("#ffffff"),
         kap.fixed(),
-        kap.z(2),
+        kap.z(5),
         kap.area(),
         "playbutton",
         "menu",
