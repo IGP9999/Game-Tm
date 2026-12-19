@@ -113,6 +113,7 @@ kap.onUpdate("line", (line) => {
 
 play.onClick(() => {
     inGame=true;
+    renderThing();
 });
 
 continuee.onClick(() => {
@@ -436,10 +437,7 @@ function renderThing() {
             kap.z(0.5),
             ]);
     }
-}
-    if (inGame) {
-    renderThing();   
-}
+}   
 // bonnie goes left chica goes right freddy should do the hor hor hor foxy should
 // office = 0 left = 1 middle = 2 right = 3
 
