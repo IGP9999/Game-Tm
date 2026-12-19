@@ -58,6 +58,7 @@ function renderMenu() {
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
+        "playbutton",
         ]);
     const continuee = kap.add([
         kap.text(`Continue`, {size: 40, font: "VCR"}),
