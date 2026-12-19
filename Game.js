@@ -58,6 +58,7 @@ function renderMenu() {
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
+        kap.area(),
         "playbutton",
         ]);
     const continuee = kap.add([
@@ -66,6 +67,7 @@ function renderMenu() {
         kap.color(40,40,40),
         kap.fixed(),
         kap.z(2),
+        kap.area(),
         ]);
     const custom = kap.add([
         kap.text(`Custom Night`, {size: 40, font: "VCR"}),
@@ -73,6 +75,7 @@ function renderMenu() {
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
+        kap.area(),
         ]);
     addLines();
 }
@@ -107,7 +110,17 @@ kap.onUpdate("line", (line) => {
         kap.destroy(line);
     }
 });
-function jumpscare(s){
+
+play.onClick(() => {
+});
+
+continuee.onClick(() => {
+});
+
+custom.onClick(() => {
+});
+
+function jumpscare(char){
 }
 
 let currentCamera = null;
