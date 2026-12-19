@@ -42,7 +42,6 @@ let inMenu = false;
 kap.onLoad(() => {
     inMenu = true;
     renderMenu();
-    renderPower();
 });
 function renderPower() {
     const power = kap.add([
@@ -102,6 +101,7 @@ function renderMenu() {
     inGame=true;
     inMenu = false;
     renderThing();
+    renderPower();
     kap.destroyAll("menu");
 });
 
