@@ -43,6 +43,13 @@ kap.onLoad(() => {
     inMenu = true;
     renderMenu();
 });
+async function drainPower(n){
+    await kap.wait(1/n);
+    if (powerDrain>0){
+    power--;
+    }
+    drainPower(n);
+}
 function renderPower() {
     const powerText = kap.add([
         kap.text(`Power:${power}%`, {size: 40, font: "VCR"}),
@@ -102,6 +109,7 @@ function renderMenu() {
     inMenu = false;
     renderThing();
     renderPower();
+    drainPower();
     kap.destroyAll("menu");
 });
 
