@@ -67,7 +67,7 @@ function addLines() {
         kap.z(2),
         kap.fixed(),
         "line",
-        )]
+        ]);
     line.tween(
         line.pos,
         kap.vec2(0, 1500),
