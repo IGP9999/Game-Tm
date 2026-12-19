@@ -52,15 +52,15 @@ async function drainPower(n){
 }
 function renderPower() {
     const powerText = kap.add([
-        kap.text(`Power:${power}%`, {size: 40, font: "VCR"}),
-        kap.pos(30, 650),
+        kap.text(`Power:${power}%`, {size: 25, font: "VCR"}),
+        kap.pos(40, 680),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
         ]);
     const usage = kap.add([
-        kap.text(`Usage:`, {size: 40, font: "VCR"}),
-        kap.pos(30, 710),
+        kap.text(`Usage:`, {size: 25, font: "VCR"}),
+        kap.pos(40, 720),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
