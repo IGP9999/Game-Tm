@@ -54,7 +54,7 @@ function renderMenu() {
         ]);
     const play = kap.add([
         kap.text(`Play`, {size: 40, font: "VCR"}),
-        kap.pos(70, 120),
+        kap.pos(70, 140),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
