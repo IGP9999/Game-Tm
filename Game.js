@@ -42,8 +42,24 @@ let inMenu = false;
 kap.onLoad(() => {
     inMenu = true;
     renderMenu();
+    renderPower();
 });
-
+function renderPower() {
+    const power = kap.add([
+        kap.text(`Power:${power}%`, {size: 40, font: "VCR"}),
+        kap.pos(30, 650),
+        kap.color("#ffffff"),
+        kap.fixed(),
+        kap.z(5),
+        ]);
+    const usage = kap.add([
+        kap.text(`Usage:`, {size: 40, font: "VCR"}),
+        kap.pos(30, 710),
+        kap.color("#ffffff"),
+        kap.fixed(),
+        kap.z(5),
+        ]);
+}
 function renderMenu() {
     const name = kap.add([
         kap.text(`FNAF CUSTOM NIGHT`, {size: 70, font: "VCR"}),
