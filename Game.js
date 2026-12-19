@@ -72,7 +72,7 @@ function addLines() {
     line.tween(
         line.pos,
         kap.vec2(0, 1500),
-        6,
+        15,
         (val) => line.pos = val,
     );
     setTimeout(() => {
