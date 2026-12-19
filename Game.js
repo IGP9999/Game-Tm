@@ -51,6 +51,7 @@ function renderMenu() {
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
+        "menu",
         ]);
     const play = kap.add([
         kap.text(`Play`, {size: 40, font: "VCR"}),
@@ -60,6 +61,7 @@ function renderMenu() {
         kap.z(2),
         kap.area(),
         "playbutton",
+        "menu",
         ]);
     const continuee = kap.add([
         kap.text(`Continue`, {size: 40, font: "VCR"}),
@@ -68,6 +70,7 @@ function renderMenu() {
         kap.fixed(),
         kap.z(2),
         kap.area(),
+        "menu",
         ]);
     const custom = kap.add([
         kap.text(`Custom Night`, {size: 40, font: "VCR"}),
@@ -76,6 +79,7 @@ function renderMenu() {
         kap.fixed(),
         kap.z(2),
         kap.area(),
+        "menu"
         ]);
     addLines();
 }
@@ -93,6 +97,7 @@ function addLines() {
         kap.timer(),
         kap.fixed(),
         "line",
+        "menu",
         ]);
     line.tween(
         line.pos,
@@ -114,6 +119,7 @@ kap.onUpdate("line", (line) => {
 play.onClick(() => {
     inGame=true;
     renderThing();
+    kap.destroyAll("menu");
 });
 
 continuee.onClick(() => {
