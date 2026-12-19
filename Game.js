@@ -123,6 +123,9 @@ play.onClick(() => {
     kap.destroyAll("menu");
     alert("hello, human");
 });
+play.onHover(() => {
+    alert("wassup bro");
+});
 
 continuee.onClick(() => {
 });
