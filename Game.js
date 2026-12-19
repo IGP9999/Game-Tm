@@ -64,7 +64,7 @@ function renderMenu() {
     const continuee = kap.add([
         kap.text(`Continue`, {size: 40, font: "VCR"}),
         kap.pos(70, 200),
-        kap.color(40,40,40),
+        kap.color(50,50,50),
         kap.fixed(),
         kap.z(2),
         kap.area(),
