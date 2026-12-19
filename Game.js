@@ -87,10 +87,6 @@ function renderMenu() {
     inMenu = false;
     renderThing();
     kap.destroyAll("menu");
-    alert("hello, human");
-});
-play.onHover(() => {
-    alert("wassup bro");
 });
 
 continuee.onClick(() => {
