@@ -59,9 +59,16 @@ function renderMenu() {
         kap.fixed(),
         kap.z(2),
         ]);
+    const continue = kap.add([
+        kap.text(`Continue`, {size: 40, font: "VCR"}),
+        kap.pos(70, 200),
+        kap.color("#ffffff"),
+        kap.fixed(),
+        kap.z(2),
+        ]);
     const custom = kap.add([
         kap.text(`Custom Night`, {size: 40, font: "VCR"}),
-        kap.pos(70, 160),
+        kap.pos(70, 260),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
