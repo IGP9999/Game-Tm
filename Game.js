@@ -79,7 +79,7 @@ function renderMenu() {
         kap.fixed(),
         kap.z(2),
         kap.area(),
-        "menu"
+        "menu",
         ]);
     addLines();
 }
@@ -120,6 +120,7 @@ play.onClick(() => {
     inGame=true;
     renderThing();
     kap.destroyAll("menu");
+    alert("hello, human");
 });
 
 continuee.onClick(() => {
