@@ -118,6 +118,7 @@ kap.onUpdate("line", (line) => {
 
 play.onClick(() => {
     inGame=true;
+    inMenu = false;
     renderThing();
     kap.destroyAll("menu");
     alert("hello, human");
