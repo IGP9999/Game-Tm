@@ -13,6 +13,7 @@ async function addAssets() {
     const r = await fetch("data/assets.json");
     assets = await r.json();
     kap.loadFont("VCR", "assets/VCR.ttf");
+    kap.loadShaderURL("lines", null, "assets/shaders/lines.frag");
 
     await Promise.all(
     assets.map((a) => {
@@ -50,6 +51,9 @@ function renderMenu() {
         kap.fixed(),
         kap.z(1),
         ]);
+    usePostEffect("lines", () => ({
+        time: time(),
+    }));
 }
 
 let currentCamera = null;
