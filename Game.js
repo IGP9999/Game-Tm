@@ -38,9 +38,10 @@ function getAsset(path) {
 
 kap.load(addAssets());
 kap.setBackground(0,0,0);
-
+let inMenu = false;
 kap.onLoad(() => {
     renderMenu();
+    inMenu = true;
 });
 
 function renderMenu() {
@@ -52,6 +53,10 @@ function renderMenu() {
         kap.z(1),
         ]);
 }
+
+kap.onUpdate(() => {
+    if (!inMenu) return;
+});
 
 let currentCamera = null;
 let omc = false;
