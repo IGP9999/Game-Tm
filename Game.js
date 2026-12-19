@@ -297,13 +297,13 @@ document.addEventListener("keydown", (e) => {
         omc=false;
       }
     }
+    if (e.key === "j") {
+        kap.debug.inspect = true;
+    }
     handleLolbit(e.key);
 });
 
 document.addEventListener("keyup", (e) => {
-    if (e.key === "0") {
-        kap.debug.inspect = true;
-    }
     if (e.key === "Enter") {
     winding = false;
 }
