@@ -241,6 +241,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "e" && state.cam===0) {
       state.flashlight=true;
       flashlight.z=3;
+      powerDrain--;
       if (witheredfoxy){
         flashCounter+=1;
         if(flashCounter===7){
@@ -321,6 +322,7 @@ document.addEventListener("keyup", (e) => {
     if (e.key === "e") {
     state.flashlight = false;
     flashlight.z=0.5;
+    powerDrain--;
 }
 });
 
