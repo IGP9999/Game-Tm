@@ -112,6 +112,7 @@ kap.onUpdate("line", (line) => {
 });
 
 play.onClick(() => {
+    inGame=true;
 });
 
 continuee.onClick(() => {
