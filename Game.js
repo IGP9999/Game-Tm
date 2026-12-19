@@ -82,6 +82,22 @@ function renderMenu() {
         "menu",
         ]);
     addLines();
+    play.onClick(() => {
+    inGame=true;
+    inMenu = false;
+    renderThing();
+    kap.destroyAll("menu");
+    alert("hello, human");
+});
+play.onHover(() => {
+    alert("wassup bro");
+});
+
+continuee.onClick(() => {
+});
+
+custom.onClick(() => {
+});
 }
 
 function addLines() {
@@ -114,23 +130,6 @@ kap.onUpdate("line", (line) => {
     if (line.pos.y > 1500) {
         kap.destroy(line);
     }
-});
-
-play.onClick(() => {
-    inGame=true;
-    inMenu = false;
-    renderThing();
-    kap.destroyAll("menu");
-    alert("hello, human");
-});
-play.onHover(() => {
-    alert("wassup bro");
-});
-
-continuee.onClick(() => {
-});
-
-custom.onClick(() => {
 });
 
 function jumpscare(char){
