@@ -200,7 +200,6 @@ let challenges = {
 let heldKeys = new Set();
 
 document.addEventListener("keydown", (e) => {
-    if (!inGame) return;
     if (e.key === "Enter") {
       winding=true;
     }
