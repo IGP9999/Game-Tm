@@ -100,6 +100,12 @@ function addLines() {
         addLines();
     }, time);
 }
+
+kap.onUpdate("line", (line) => {
+    if (line.pos.y > 1500) {
+        kap.destroy(line);
+    }
+});
         
 
 let currentCamera = null;
