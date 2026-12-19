@@ -12,6 +12,7 @@ let assets = [];
 async function addAssets() {
     const r = await fetch("data/assets.json");
     assets = await r.json();
+    kap.loadFont("VCR", "fonts/VCR.ttf");
 
     await Promise.all(
     assets.map((a) => {
@@ -36,6 +37,21 @@ function getAsset(path) {
 
 kap.load(addAssets());
 kap.setBackground(0,0,0);
+
+kap.onLoad(() => {
+    renderMenu();
+});
+
+function renderMenu() {
+    const name = kap.add([
+        kap.text(`FNAF CUSTOM NIGHT`, {size: 70, font: "VCR"}),
+        kap.pos(30, 30),
+        kap.color("#ffffff"),
+        kap.fixed(),
+        kap.z(1),
+        ]);
+}
+
 let currentCamera = null;
 let omc = false;
 let lolbit = false;
