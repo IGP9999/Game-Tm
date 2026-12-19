@@ -52,6 +52,20 @@ function renderMenu() {
         kap.fixed(),
         kap.z(2),
         ]);
+    const play = kap.add([
+        kap.text(`Play`, {size: 40, font: "VCR"}),
+        kap.pos(70, 120),
+        kap.color("#ffffff"),
+        kap.fixed(),
+        kap.z(2),
+        ]);
+    const custom = kap.add([
+        kap.text(`Custom Night`, {size: 40, font: "VCR"}),
+        kap.pos(70, 160),
+        kap.color("#ffffff"),
+        kap.fixed(),
+        kap.z(2),
+        ]);
     addLines();
 }
 
