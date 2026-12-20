@@ -124,15 +124,6 @@ continuee.onClick(() => {
 custom.onClick(() => {
 });
     
-retry.onClick(() => {
-    kap.destroyAll("jumpscare");
-    inGame=true;
-    renderGame();
-});
-mainMenu.onClick(() => {
-    kap.destroyAll("jumpscare");
-    renderMenu();
-});
 }
 
 function addLines() {
@@ -201,6 +192,15 @@ function renderJumpscare(){
         kap.area(),
         "jumpscare",
         ]);
+retry.onClick(() => {
+    kap.destroyAll("jumpscare");
+    inGame=true;
+    renderGame();
+});
+mainMenu.onClick(() => {
+    kap.destroyAll("jumpscare");
+    renderMenu();
+});
 }
 function jumpscare(char){
     killedCharacter=char;
