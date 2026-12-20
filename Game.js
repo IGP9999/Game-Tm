@@ -264,9 +264,6 @@ let challenges = {
   aggressive: false,
   longnights: false
 };
-while (inGame){
-    drainPower(powerDrain);
-}
 let heldKeys = new Set();
 
 document.addEventListener("keydown", (e) => {
