@@ -192,7 +192,7 @@ function renderJumpscare(){
 }
 function jumpscare(char){
     killedCharacter=char;
-    kap.destroyAll("jumpscare")
+    kap.destroyAll("power")
     let leftdoor = null;
     let rightdoor = null;
     let middledoor = null;
