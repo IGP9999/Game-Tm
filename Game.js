@@ -50,6 +50,8 @@ async function drainPower(n){
     power--;
     }
     powerText.text=`Power:${power}%`;
+}
+while (inGame){
     drainPower(powerDrain);
 }
 function renderPower() {
@@ -111,7 +113,6 @@ function renderMenu() {
     inMenu = false;
     renderThing();
     renderPower();
-    drainPower(powerDrain);
     kap.destroyAll("menu");
 });
 
