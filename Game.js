@@ -123,6 +123,16 @@ continuee.onClick(() => {
 
 custom.onClick(() => {
 });
+    
+retry.onClick(() => {
+    kap.destroyAll("jumpscare");
+    inGame=true;
+    renderGame();
+});
+mainMenu.onClick(() => {
+    kap.destroyAll("jumpscare");
+    renderMenu();
+});
 }
 
 function addLines() {
@@ -173,7 +183,7 @@ function renderJumpscare(){
         kap.z(2),
         "jumpscare",
         ]);
-    const retryText = kap.add([
+    const retry = kap.add([
         kap.text(`Retry?`, {size: 40, font: "VCR"}),
         kap.pos(620, 450),
         kap.color("#ffffff"),
@@ -182,7 +192,7 @@ function renderJumpscare(){
         kap.area(),
         "jumpscare",
         ]);
-    const menuText = kap.add([
+    const mainMenu = kap.add([
         kap.text(`Main Menu`, {size: 40, font: "VCR"}),
         kap.pos(570, 500),
         kap.color("#ffffff"),
@@ -195,6 +205,7 @@ function renderJumpscare(){
 function jumpscare(char){
     killedCharacter=char;
     kap.destroyAll("game");
+    let inGame=false;
     let leftdoor = null;
     let rightdoor = null;
     let middledoor = null;
