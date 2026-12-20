@@ -368,7 +368,7 @@ document.addEventListener("keydown", (e) => {
         omc=false;
       }
     }
-    if (e.key === "j") {
+    if (e.key === "i") {
         kap.debug.inspect = true;
     }
     handleLolbit(e.key);
