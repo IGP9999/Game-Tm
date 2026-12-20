@@ -205,7 +205,6 @@ mainMenu.onClick(() => {
 }
 function jumpscare(char){
     killedCharacter=char;
-    kap.destroyAll("game");
     let inGame=false;
     let leftdoor = null;
     let rightdoor = null;
@@ -216,6 +215,7 @@ function jumpscare(char){
     let mask=null;
     let flashlight=null;
     let tablecam=null;
+    kap.destroyAll("game");
     renderJumpscare();
 }
 let omc = false;
