@@ -156,7 +156,7 @@ kap.onUpdate("line", (line) => {
 });
 function renderJumpscare(){
    const die = kap.add([
-        kap.text(`You Died to :`, {size: 60, font: "VCR"}),
+        kap.text(`You Died to :${killedCharacter}`, {size: 60, font: "VCR"}),
         kap.pos(200, 100),
         kap.color(#ffffff),
         kap.fixed(),
@@ -191,12 +191,23 @@ function renderJumpscare(){
         ]);
 }
 function jumpscare(char){
+    killedCharacter=char;
+    let leftdoor = null;
+    let rightdoor = null;
+    let middledoor = null;
+    let office = null;
+    let ta = null;
+    let cam=null;
+    let mask=null;
+    let flashlight=null;
+    let tablecam=null;
     renderJumpscare();
 }
 let omc = false;
 let lolbit = false;
 let witheredfoxy=false;
 let mangle=false;
+let killedCharacter=null;
 const positions = [
   { id: "foxy", camera: null },
   { id: "bonnie", camera: null },
@@ -258,6 +269,9 @@ while (inGame){
 let heldKeys = new Set();
 
 document.addEventListener("keydown", (e) => {
+    if (e.key === j) {
+      jumpscare("WitheredFoxy");
+    }
     if (e.key === "Enter") {
       winding=true;
     }
