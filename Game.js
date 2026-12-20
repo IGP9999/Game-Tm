@@ -152,7 +152,8 @@ kap.onUpdate("line", (line) => {
         kap.destroy(line);
     }
 });
-
+function renderJumpscare{
+}
 function jumpscare(char){
 }
 let omc = false;
