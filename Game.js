@@ -313,6 +313,8 @@ document.addEventListener("keydown", (e) => {
       state.middledoor=!state.middledoor;
       if (state.middledoor){
         powerDrain++;
+        power--;
+        powerText.text=`Power:${power}%`;
           const closed = getAsset("assets/middledoorClosed.png");
           middledoor.use(kap.sprite(closed));
       }
