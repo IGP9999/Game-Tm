@@ -88,7 +88,6 @@ function renderMenu() {
         kap.fixed(),
         kap.z(5),
         kap.area(),
-        "playbutton",
         "menu",
         ]);
     const continuee = kap.add([
