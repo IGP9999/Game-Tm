@@ -60,6 +60,7 @@ function renderPower() {
         kap.fixed(),
         kap.z(5),
         "power",
+        "game",
         ]);
     const usage = kap.add([
         kap.text(`Usage:`, {size: 25, font: "VCR"}),
@@ -68,6 +69,7 @@ function renderPower() {
         kap.fixed(),
         kap.z(5),
         "power",
+        "game",
         ]);
 }
 function renderMenu() {
@@ -192,7 +194,7 @@ function renderJumpscare(){
 }
 function jumpscare(char){
     killedCharacter=char;
-    kap.destroyAll("power")
+    kap.destroyAll("game");
     let leftdoor = null;
     let rightdoor = null;
     let middledoor = null;
@@ -450,6 +452,7 @@ function renderGame() {
             kap.pos(24,231),
             kap.fixed(),
             kap.z(1.5),
+            "game",
             ]);
     }
     const doorR = getAsset("assets/rightdoorOpen.png");
@@ -459,6 +462,7 @@ function renderGame() {
             kap.pos(999,231),
             kap.fixed(),
             kap.z(1.5),
+            "game",
             ]);
     }
     const doorM = getAsset("assets/middledoorOpen.png");
@@ -468,6 +472,7 @@ function renderGame() {
             kap.pos(429,199),
             kap.fixed(),
             kap.z(1.5),
+            "game",
             ]);
     }
      const officeSrc = getAsset("assets/cam2.png");
@@ -477,6 +482,7 @@ function renderGame() {
             kap.pos(0,0),
             kap.fixed(),
             kap.z(1),
+            "game",
             ]);
     }
     const tableSrc = getAsset("assets/table.png");
@@ -486,6 +492,7 @@ function renderGame() {
             kap.pos(330,400),
             kap.fixed(),
             kap.z(2),
+            "game",
             ]);
     }
     const maskSrc = getAsset("assets/mask.png");
@@ -495,6 +502,7 @@ function renderGame() {
             kap.pos(0,0),
             kap.fixed(),
             kap.z(0.5),
+            "game",
             ]);
     }
     const flashlightSrc = getAsset("assets/flashlight.png");
@@ -504,6 +512,7 @@ function renderGame() {
             kap.pos(510,211),
             kap.fixed(),
             kap.z(0.5),
+            "game",
             ]);
     }
     const tablecamSrc = getAsset("assets/tablecam.png");
@@ -513,6 +522,7 @@ function renderGame() {
             kap.pos(555,488),
             kap.fixed(),
             kap.z(2.5),
+            "game",
             ]);
     }
     const camSrc = getAsset("assets/cam1.png");
@@ -522,6 +532,7 @@ function renderGame() {
             kap.pos(0,0),
             kap.fixed(),
             kap.z(0.5),
+            "game",
             ]);
     }
 }   
