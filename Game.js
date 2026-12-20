@@ -268,7 +268,7 @@ let heldKeys = new Set();
 
 document.addEventListener("keydown", (e) => {
     if (e.key === "j") {
-      jumpscare("WitheredFoxy");
+      jumpscare("Withered Foxy");
     }
     if (e.key === "Enter") {
       winding=true;
