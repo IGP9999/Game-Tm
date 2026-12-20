@@ -45,7 +45,7 @@ kap.onLoad(() => {
 });
 async function drainPower(n){
     await kap.wait(1/n);
-    if (powerDrain>0){
+    if (n>0){
     alert("Holy Shittttttttt");
     power--;
     }
