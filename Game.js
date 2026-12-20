@@ -267,7 +267,7 @@ let challenges = {
 let heldKeys = new Set();
 
 document.addEventListener("keydown", (e) => {
-    if (e.key === j) {
+    if (e.key === "j") {
       jumpscare("WitheredFoxy");
     }
     if (e.key === "Enter") {
