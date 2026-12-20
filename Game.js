@@ -155,8 +155,6 @@ kap.onUpdate("line", (line) => {
 
 function jumpscare(char){
 }
-
-let currentCamera = null;
 let omc = false;
 let lolbit = false;
 let witheredfoxy=false;
