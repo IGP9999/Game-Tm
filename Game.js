@@ -162,7 +162,7 @@ function renderJumpscare(){
         kap.pos(200, 100),
         kap.color("#ffffff"),
         kap.fixed(),
-        kap.z(2),
+        kap.z(5),
         "jumpscare",
         ]);
     const timeText = kap.add([
@@ -170,7 +170,7 @@ function renderJumpscare(){
         kap.pos(620, 170),
         kap.color("#ffffff"),
         kap.fixed(),
-        kap.z(2),
+        kap.z(5),
         "jumpscare",
         ]);
     const retry = kap.add([
@@ -178,7 +178,7 @@ function renderJumpscare(){
         kap.pos(620, 450),
         kap.color("#ffffff"),
         kap.fixed(),
-        kap.z(2),
+        kap.z(5),
         kap.area(),
         "jumpscare",
         ]);
@@ -187,7 +187,7 @@ function renderJumpscare(){
         kap.pos(570, 500),
         kap.color("#ffffff"),
         kap.fixed(),
-        kap.z(2),
+        kap.z(5),
         kap.area(),
         "jumpscare",
         ]);
