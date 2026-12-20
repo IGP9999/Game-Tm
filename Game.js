@@ -51,9 +51,7 @@ async function drainPower(n){
     }
     powerText.text=`Power:${power}%`;
 }
-while (inGame){
-    drainPower(powerDrain);
-}
+
 function renderPower() {
     const powerText = kap.add([
         kap.text(`Power:${power}%`, {size: 25, font: "VCR"}),
@@ -218,7 +216,9 @@ let challenges = {
   aggressive: false,
   longnights: false
 };
-
+while (inGame){
+    drainPower(powerDrain);
+}
 let heldKeys = new Set();
 
 document.addEventListener("keydown", (e) => {
