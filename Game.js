@@ -59,6 +59,7 @@ function renderPower() {
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
+        "power",
         ]);
     const usage = kap.add([
         kap.text(`Usage:`, {size: 25, font: "VCR"}),
@@ -66,6 +67,7 @@ function renderPower() {
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
+        "power",
         ]);
 }
 function renderMenu() {
@@ -153,8 +155,43 @@ kap.onUpdate("line", (line) => {
     }
 });
 function renderJumpscare(){
+   const die = kap.add([
+        kap.text(`You Died to :`, {size: 60, font: "VCR"}),
+        kap.pos(200, 100),
+        kap.color(#ffffff),
+        kap.fixed(),
+        kap.z(2),
+        "jumpscare",
+        ]);
+    const timeText = kap.add([
+        kap.text(`Time:`, {size: 25, font: "VCR"}),
+        kap.pos(600, 150),
+        kap.color(#ffffff),
+        kap.fixed(),
+        kap.z(2),
+        "jumpscare",
+        ]);
+    const retryText = kap.add([
+        kap.text(`Retry?`, {size: 40, font: "VCR"}),
+        kap.pos(620, 500),
+        kap.color(#ffffff),
+        kap.fixed(),
+        kap.z(2),
+        kap.area(),
+        "jumpscare",
+        ]);
+    const menuText = kap.add([
+        kap.text(`Main Menu`, {size: 40, font: "VCR"}),
+        kap.pos(570, 550),
+        kap.color(#ffffff),
+        kap.fixed(),
+        kap.z(2),
+        kap.area(),
+        "jumpscare",
+        ]);
 }
 function jumpscare(char){
+    renderJumpscare();
 }
 let omc = false;
 let lolbit = false;
