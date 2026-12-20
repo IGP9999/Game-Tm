@@ -156,7 +156,7 @@ kap.onUpdate("line", (line) => {
 });
 function renderJumpscare(){
    const die = kap.add([
-        kap.text(`You Died to :${killedCharacter}`, {size: 60, font: "VCR"}),
+        kap.text(`You Died to : ${killedCharacter}`, {size: 60, font: "VCR"}),
         kap.pos(200, 100),
         kap.color("#ffffff"),
         kap.fixed(),
@@ -164,8 +164,8 @@ function renderJumpscare(){
         "jumpscare",
         ]);
     const timeText = kap.add([
-        kap.text(`Time:`, {size: 25, font: "VCR"}),
-        kap.pos(600, 150),
+        kap.text(`Time:`, {size: 30, font: "VCR"}),
+        kap.pos(620, 170),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
@@ -173,7 +173,7 @@ function renderJumpscare(){
         ]);
     const retryText = kap.add([
         kap.text(`Retry?`, {size: 40, font: "VCR"}),
-        kap.pos(620, 500),
+        kap.pos(620, 450),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
@@ -182,7 +182,7 @@ function renderJumpscare(){
         ]);
     const menuText = kap.add([
         kap.text(`Main Menu`, {size: 40, font: "VCR"}),
-        kap.pos(570, 550),
+        kap.pos(570, 500),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
