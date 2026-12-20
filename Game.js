@@ -195,10 +195,12 @@ function renderJumpscare(){
 retry.onClick(() => {
     kap.destroyAll("jumpscare");
     inGame=true;
+    renderPower();
     renderGame();
 });
 mainMenu.onClick(() => {
     kap.destroyAll("jumpscare");
+    inMenu=true;
     renderMenu();
 });
 }
