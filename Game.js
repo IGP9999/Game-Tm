@@ -111,7 +111,7 @@ function renderMenu() {
     play.onClick(() => {
     inGame=true;
     inMenu = false;
-    renderThing();
+    renderGame();
     renderPower();
     kap.destroyAll("menu");
 });
@@ -440,7 +440,7 @@ let mask=null;
 let flashlight=null;
 let tablecam=null;
 
-function renderThing() {
+function renderGame() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
     if (!leftdoor) {
         leftdoor = kap.add([
