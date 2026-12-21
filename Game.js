@@ -454,7 +454,7 @@ document.addEventListener("keyup", (e) => {
     if (e.key === "Enter") {
     winding = false;
 }
-    if (e.key === "e" && cam===0) {
+    if (e.key === "e" && state.cam===0) {
     state.flashlight = false;
     flashlight.z=0.5;
     powerDrain--;
