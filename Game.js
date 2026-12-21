@@ -281,8 +281,21 @@ let challenges = {
 };
 let heldKeys = new Set();
 
-document.addEventListener("keydown", (e) => {
+    kap.onUpdate(() => { 
+    if (!inGame) return;
+    witheredfoxyTimer+=1000/60;
+    if (witheredfoxyTimer>3000 && !witheredfoxy){
+        witheredfoxyTimer=0;
+        witheredfoxy=true;
+        const stage2 = getAsset("assets/placeholder2.png");
+        placeholder.use(kap.sprite(stage2)); 
     }
+    if (witheredfoxyTimer>3000 && witheredfoxy){
+        jumpscare("Withered Foxy");
+    }    
+    });
+
+document.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       winding=true;
     }
@@ -544,6 +557,7 @@ function renderGame() {
             kap.z(0.5),
             "game",
             ]);
+    }
     const placeholderSrc = getAsset("assets/placeholder1.png");
     if (!placeholder) {
         placeholder = kap.add([
@@ -558,6 +572,4 @@ function renderGame() {
 // bonnie goes left chica goes right freddy should do the hor hor hor foxy should
 // office = 0 left = 1 middle = 2 right = 3
 
-kap.onUpdate(() => {
-    if (!inGame) return;
-});
+  
