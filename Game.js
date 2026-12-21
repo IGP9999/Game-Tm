@@ -44,7 +44,7 @@ kap.onLoad(() => {
     renderMenu();
 });
 async function drainPower(n){
-    await kap.wait(1/n);
+    await kap.wait(1000/n);
     if (n>0){
     alert("Holy Shittttttttt");
     power--;
@@ -116,6 +116,7 @@ function renderMenu() {
     inMenu = false;
     renderGame();
     renderPower();
+    drainPower(powerDrain);
     kap.destroyAll("menu");
 });
 
@@ -204,6 +205,9 @@ mainMenu.onClick(() => {
     inMenu=true;
     renderMenu();
 });
+}
+while(inGame){
+    drainPower(powerDrain);
 }
 function jumpscare(char){
     killedCharacter=char;
@@ -593,7 +597,7 @@ function renderGame() {
 function getAi(char) {
   for (let i = 0; i < characters.length; i++) {
    if (characters[i].id === char) {
-    const ai = characters[i].ai;
+    const ai = characters[i].ai
     return ai;
    }
   }   
