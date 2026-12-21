@@ -612,7 +612,7 @@ function renderGame() {
     if (!usageBars) {
         usageBars = kap.add([
             kap.sprite(placeholderSrc),
-            kap.pos(80,740),
+            kap.pos(80,700),
             kap.fixed(),
             kap.z(0.5),
             "game",
