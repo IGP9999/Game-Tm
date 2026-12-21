@@ -186,6 +186,7 @@ function renderJumpscare(){
 retry.onClick(() => {
     kap.destroyAll("jumpscare");
     inGame=true;
+    flashCounter=0;
     power=100;
     seconds=0;
     minutes=0;
@@ -193,6 +194,9 @@ retry.onClick(() => {
     state.leftdoor=false;
     state.middledoor=false;
     state.rightdoor=false;
+    witheredfoxyTimer=0;
+    bonnieTimer=0;
+    chicaTimer=0;
     setPosition("bonnie",1);
     setPosition("chica",1);
     renderPower();
@@ -201,6 +205,7 @@ retry.onClick(() => {
 mainMenu.onClick(() => {
     kap.destroyAll("jumpscare");
     inMenu=true;
+    flashCounter=0;
     power=100;
     seconds=0;
     minutes=0;
@@ -208,6 +213,9 @@ mainMenu.onClick(() => {
     state.leftdoor=false;
     state.middledoor=false;
     state.rightdoor=false;
+    witheredfoxyTimer=0;
+    bonnieTimer=0;
+    chicaTimer=0;
     setPosition("bonnie",1);
     setPosition("chica",1);
     renderMenu();
@@ -309,7 +317,6 @@ kap.onUpdate(() => {
         wf.use(kap.sprite(stage2)); 
     }
     if (witheredfoxyTimer>3000 && witheredfoxy){
-        witheredfoxyTimer=0;
         witheredfoxy=false;
         jumpscare("Withered Foxy");
     }    
@@ -339,7 +346,6 @@ kap.onUpdate(() => {
         setPosition("bonnie",3);   
     }
     if (bonnieTimer>2500+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3) {
-        bonnieTimer=0;
         jumpscare("Bonnie");
     }    
 });
@@ -360,7 +366,6 @@ kap.onUpdate(() => {
         setPosition("chica",2);
     }
     if (bonnieTimer>15000-getAi("chica")*250 && getPosition("chica")===2) {
-        chicaTimer=0;
         chica.pos=(1300,490)
         const stage1 = getAsset("assets/placeholder1.png");
         chica.use(kap.sprite(stage1));
