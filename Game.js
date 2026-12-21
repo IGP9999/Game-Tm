@@ -439,14 +439,14 @@ document.addEventListener("keydown", (e) => {
       }
     }
     if (e.key === "e" && state.cam===0) {
+      if (witheredfoxy &&!state.flashlight){
+        flashCounter+=1;
+      }
       if (!state.flashlight){
       state.flashlight=true;
       flashlight.z=3;
       powerDrain++;
        }
-      if (witheredfoxy){
-        flashCounter+=1;
-      }
       if(flashCounter>=7){
         const stage1 = getAsset("assets/placeholder1.png");
         wf.use(kap.sprite(stage1)); 
