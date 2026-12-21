@@ -50,6 +50,8 @@ async function drainPower(n){
     power--;
     }
     powerText.text=`Power:${power}%`;
+    kap.destroyAll("power");
+    renderPower();
 }
 
 function renderPower() {
