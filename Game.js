@@ -47,7 +47,7 @@ kap.onLoad(() => {
 function renderPower() {
     const powerText = kap.add([
         kap.text(`Power:${(power)}%`, {size: 25, font: "VCR"}),
-        kap.pos(60, 720),
+        kap.pos(60, 700),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
@@ -615,7 +615,7 @@ function renderGame() {
     if (!usageBars) {
         usageBars = kap.add([
             kap.sprite(placeholderSrc),
-            kap.pos(80,700),
+            kap.pos(140,700),
             kap.fixed(),
             kap.z(0.5),
             "game",
