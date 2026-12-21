@@ -48,7 +48,7 @@ function renderPower() {
     const powerText = kap.add([
         kap.text(`Power:${(power)}%`, {size: 25, font: "VCR"}),
         kap.pos(60, 700),
-        kap.color("#ffffff"),
+        kap.color(250,250,250),
         kap.fixed(),
         kap.z(5),
         "power",
@@ -186,6 +186,9 @@ function renderJumpscare(){
 retry.onClick(() => {
     kap.destroyAll("jumpscare");
     inGame=true;
+    power=100;
+    seconds=0;
+    minutes=0;
     renderPower();
     renderGame();
 });
