@@ -305,7 +305,6 @@ kap.onUpdate(() => {
     if (powerDrain>0){
     power-=powerDrain/60;
     }
-    powerText.text=`Power:${Math.floor(power)}%`;
 });
 
 document.addEventListener("keydown", (e) => {
