@@ -190,6 +190,9 @@ retry.onClick(() => {
     seconds=0;
     minutes=0;
     powerDrain=0;
+    state.leftdoor=false;
+    state.middledoor=false;
+    state.rightdoor=false;
     renderPower();
     renderGame();
 });
