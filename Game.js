@@ -291,6 +291,8 @@ let heldKeys = new Set();
         placeholder.use(kap.sprite(stage2)); 
     }
     if (witheredfoxyTimer>3000 && witheredfoxy){
+        witheredfoxyTimer=0;
+        witheredfoxy=false;
         jumpscare("Withered Foxy");
     }    
     });
