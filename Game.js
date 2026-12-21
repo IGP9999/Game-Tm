@@ -201,6 +201,15 @@ retry.onClick(() => {
 mainMenu.onClick(() => {
     kap.destroyAll("jumpscare");
     inMenu=true;
+    power=100;
+    seconds=0;
+    minutes=0;
+    powerDrain=0;
+    state.leftdoor=false;
+    state.middledoor=false;
+    state.rightdoor=false;
+    setPosition("bonnie",1);
+    setPosition("chica",1);
     renderMenu();
 });
 }
