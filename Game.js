@@ -592,9 +592,9 @@ function renderGame() {
 
 function getAi(char) {
   for (let i = 0; i < characters.length; i++) {
-   if (characters[i].id===char) {
-    const ai=characters[i].ai
-    return ai
+   if (characters[i].id === char) {
+    const ai = characters[i].ai;
+    return ai;
    }
   }   
 }
