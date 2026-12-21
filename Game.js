@@ -113,9 +113,9 @@ function renderMenu() {
     play.onClick(() => {
     inGame=true;
     inMenu = false;
+    kap.destroyAll("menu");
     renderGame();
     renderPower();    
-    kap.destroyAll("menu");
 });
 
 continuee.onClick(() => {
