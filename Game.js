@@ -546,7 +546,7 @@ function renderGame() {
             ]);
     const placeholderSrc = getAsset("assets/placeholder1.png");
     if (!placeholder) {
-        cam = kap.add([
+        placeholder = kap.add([
             kap.sprite(placeholderSrc),
             kap.pos(1100,500),
             kap.fixed(),
