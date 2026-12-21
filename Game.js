@@ -337,7 +337,7 @@ document.addEventListener("keydown", (e) => {
         placeholder.use(kap.sprite(stage1)); 
         witheredfoxyTimer=0
         witheredfoxy=false;
-        flashcounter=0;
+        flashCounter=0;
       }
     }
     if (e.key === "w") {
