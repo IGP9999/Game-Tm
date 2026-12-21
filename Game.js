@@ -48,7 +48,7 @@ function renderPower() {
     const powerText = kap.add([
         kap.text(`Power:${(power)}%`, {size: 25, font: "VCR"}),
         kap.pos(60, 700),
-        kap.color(250,250,250),
+        kap.color(200,200,200),
         kap.fixed(),
         kap.z(5),
         "power",
