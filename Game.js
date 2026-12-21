@@ -439,11 +439,12 @@ document.addEventListener("keydown", (e) => {
       }
     }
     if (e.key === "e" && state.cam===0) {
-       if (!state.flashlight) 
+       if (!state.flashlight){
       state.flashlight=true;
       flashlight.z=3;
       powerDrain++;
-      if (state.flashlight) {
+       }
+      else if (state.flashlight) {
        state.flashlight = false;
        flashlight.z=0.5;
        powerDrain--;
