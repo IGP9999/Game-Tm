@@ -214,7 +214,7 @@ function jumpscare(char){
     mask=null;
     flashlight=null;
     tablecam=null;
-    placeholder=null;
+    wf=null;
     usageBars=null;
     kap.destroyAll("game");
     renderJumpscare();
@@ -288,12 +288,12 @@ kap.onUpdate(() => {
     if (!inGame || getAi("witheredfoxy")===0 ) return;
     witheredfoxyTimer+=1000/60;
     witheredfoxyWaitTime=Math.floor(Math.random()*8000)+17000-(getAi("witheredfoxy")*500);
-    placeholder.z=2;
+    wf.z=2;
     if (witheredfoxyTimer>witheredfoxyWaitTime && !witheredfoxy) {
         witheredfoxyTimer=0;
         witheredfoxy=true;
         const stage2 = getAsset("assets/placeholder2.png");
-        placeholder.use(kap.sprite(stage2)); 
+        wf.use(kap.sprite(stage2)); 
     }
     if (witheredfoxyTimer>3000 && witheredfoxy){
         witheredfoxyTimer=0;
@@ -387,7 +387,7 @@ document.addEventListener("keydown", (e) => {
       }
       if(flashCounter>=7){
         const stage1 = getAsset("assets/placeholder1.png");
-        placeholder.use(kap.sprite(stage1)); 
+        wf.use(kap.sprite(stage1)); 
         witheredfoxyTimer=0
         witheredfoxy=false;
         flashCounter=0;
@@ -526,7 +526,7 @@ let cam=null;
 let mask=null;
 let flashlight=null;
 let tablecam=null;
-let placeholder=null;
+let wf=null;
 let usageBars=null;
 
 function renderGame() {
@@ -620,10 +620,10 @@ function renderGame() {
             "game",
             ]);
     }
-    const placeholderSrc = getAsset("assets/placeholder1.png");
-    if (!placeholder) {
-        placeholder = kap.add([
-            kap.sprite(placeholderSrc),
+    const wfSrc = getAsset("assets/placeholder1.png");
+    if (!wf) {
+        wf = kap.add([
+            kap.sprite(wfSrc),
             kap.pos(1100,500),
             kap.fixed(),
             kap.z(0.5),
@@ -633,7 +633,7 @@ function renderGame() {
      const usageBarsSrc = getAsset("assets/usage1.png");
     if (!usageBars) {
         usageBars = kap.add([
-            kap.sprite(placeholderSrc),
+            kap.sprite(Src),
             kap.pos(130,690),
             kap.fixed(),
             kap.z(0.5),
