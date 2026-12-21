@@ -208,6 +208,7 @@ function jumpscare(char){
     flashlight=null;
     tablecam=null;
     placeholder=null;
+    usageBars=null;
     kap.destroyAll("game");
     renderJumpscare();
 }
