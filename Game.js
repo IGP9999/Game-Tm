@@ -608,7 +608,7 @@ function renderGame() {
             "game",
             ]);
     }
-     const usageBarsSrc = getAsset("assets/placeholder1.png");
+     const usageBarsSrc = getAsset("assets/usage1.png");
     if (!usageBars) {
         usageBars = kap.add([
             kap.sprite(placeholderSrc),
