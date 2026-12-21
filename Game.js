@@ -330,6 +330,8 @@ document.addEventListener("keydown", (e) => {
       if (witheredfoxy){
         flashCounter+=1;
         if(flashCounter===7){
+            const stage1 = getAsset("assets/placeholder1.png");
+            placeholder.use(kap.sprite(stage1)); 
             witheredfoxy=false;
             flashcounter=0;
         }
