@@ -439,6 +439,7 @@ document.addEventListener("keydown", (e) => {
      }
     }
     if (e.key === "q" && state.cam===0) {
+      if (e.repeat) return;
       state.mask=!state.mask;
       if (state.mask){
         mask.z=3.5;
@@ -465,6 +466,7 @@ document.addEventListener("keydown", (e) => {
       }
     }
     if (e.key === "w") {
+      if (e.repeat) return;
       state.middledoor=!state.middledoor;
       if (state.middledoor){
         powerDrain++;
@@ -478,6 +480,7 @@ document.addEventListener("keydown", (e) => {
       } 
     }
     if (e.key === "a") {
+      if (e.repeat) return;
       state.leftdoor=!state.leftdoor;
       if (state.leftdoor){
         powerDrain++;
@@ -492,6 +495,7 @@ document.addEventListener("keydown", (e) => {
       } 
     }
     if (e.key === "s") {
+     if (e.repeat) return;
      if (state.cam===0)
      {
       state.cam=state.lastcam;
@@ -510,6 +514,7 @@ document.addEventListener("keydown", (e) => {
      }
     }
     if (e.key === "d") {
+      if (e.repeat) return;
       state.rightdoor=!state.rightdoor;
       if (state.rightdoor){
         powerDrain++;
