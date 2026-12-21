@@ -307,7 +307,6 @@ kap.onUpdate(() => {
     }
     powerText.text=`Power:${Math.floor(power)}%`;
     kap.destroyAll("power");;
-    }
 });
 
 document.addEventListener("keydown", (e) => {
