@@ -341,7 +341,15 @@ kap.onUpdate(() => {
     usageBars.use(kap.sprite(usage4)); 
     }
 });
-
+kap.onUpdate(() => { 
+    if (!inGame) return;
+    if (powerDrain<0){
+    powerDrain=0;
+    }
+    if (powerDrain>4){
+     powerdrain=4;
+    }
+});
 document.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       winding=true;
