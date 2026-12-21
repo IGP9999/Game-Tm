@@ -578,8 +578,8 @@ function renderGame() {
 
 
 function getAi(char) {
-    characters.find((character) => character.id === char);
-    const ai = character.ai;
+    characters.find((char) => char.id === char);
+    const ai = char.ai;
     return ai;
 }
 
