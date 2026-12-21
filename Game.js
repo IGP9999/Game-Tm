@@ -46,7 +46,7 @@ kap.onLoad(() => {
 function drainPower(n){
     if (n>0){
     alert("Holy Shittttttttt");
-    power-=powerDrain/60;
+    power-=n/60;
     }
     powerText.text=`Power:${Math.floor(power)}%`;
     kap.destroyAll("power");
