@@ -205,6 +205,7 @@ mainMenu.onClick(() => {
 }
 function jumpscare(char){
     killedCharacter=char;
+    inGame=false;
     leftdoor = null;
     rightdoor = null;
     middledoor = null;
