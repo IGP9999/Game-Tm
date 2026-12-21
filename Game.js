@@ -318,6 +318,7 @@ kap.onUpdate(() => {
     if (!inGame || getAi("bonnie")===0 ) return;
     bonnieTimer+=1000/60;
     if (state.cam===1 && getPosition("bonnie"!==3)){
+        alert("bonnie here");
      bonnie.z=5;   
     }
     if(state.cam!==1){
