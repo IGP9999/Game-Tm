@@ -318,14 +318,17 @@ kap.onUpdate(() => {
     usageBars.use(kap.sprite(usage1)); 
     }
     if (powerDrain===2){
+    usageBars.z=5;
     const usage2 = getAsset("assets/usage2.png");
     usageBars.use(kap.sprite(usage2)); 
     }
     if (powerDrain===3){
+    usageBars.z=5;
     const usage3 = getAsset("assets/usage3.png");
     usageBars.use(kap.sprite(usage3)); 
     }
     if (powerDrain===4){
+    usageBars.z=5;
     const usage4 = getAsset("assets/usage4.png");
     usageBars.use(kap.sprite(usage4)); 
     }
