@@ -43,20 +43,19 @@ kap.onLoad(() => {
     inMenu = true;
     renderMenu();
 });
-async function drainPower(n){
-    await kap.wait(1000/n);
+function drainPower(n){
     if (n>0){
     alert("Holy Shittttttttt");
-    power--;
+    power-=powerDrain/60;
     }
-    powerText.text=`Power:${power}%`;
+    powerText.text=`Power:${Math.floor(power)}%`;
     kap.destroyAll("power");
     renderPower();
 }
 
 function renderPower() {
     const powerText = kap.add([
-        kap.text(`Power:${power}%`, {size: 25, font: "VCR"}),
+        kap.text(`Power:${Math.floor(power)}%`, {size: 25, font: "VCR"}),
         kap.pos(60, 720),
         kap.color("#ffffff"),
         kap.fixed(),
@@ -115,10 +114,7 @@ function renderMenu() {
     inGame=true;
     inMenu = false;
     renderGame();
-    renderPower();
-    while(inGame){
-    drainPower(powerDrain);
-    }    
+    renderPower();    
     kap.destroyAll("menu");
 });
 
@@ -311,6 +307,11 @@ kap.onUpdate(() => {
     if (seconds>=60){
     seconds=0;
     minutes++;
+    }
+});
+kap.onUpdate(() => { 
+    if (!inGame) return;
+    drainPower(powerDrain);
     }
 });
 
