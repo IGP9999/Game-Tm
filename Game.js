@@ -344,7 +344,7 @@ kap.onUpdate(() => {
         bonnie.use(kap.sprite(stage1));
         setPosition("bonnie",3);   
     }
-    if (bonnieTimer>2500+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3) {
+    if (bonnieTimer>2500+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3 && !state.leftdoor) {
         jumpscare("Bonnie");
     }    
 });
@@ -370,8 +370,7 @@ kap.onUpdate(() => {
         chica.use(kap.sprite(stage1));
         setPosition("chica",3);   
     }
-    if (chicaTimer>3000+(20-getAi("chica")*250) && getPosition("chica")===3) {
-        chicaTimer=0;
+    if (chicaTimer>3000+(20-getAi("chica")*250) && getPosition("chica")===3 && !state.rightdoor) {
         jumpscare("Chica");
     }     
 });
