@@ -175,7 +175,7 @@ function renderJumpscare(){
         ]);
     const retry = kap.add([
         kap.text(`Retry?`, {size: 40, font: "VCR"}),
-        kap.pos(620, 450),
+        kap.pos(610, 450),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
@@ -281,8 +281,6 @@ let challenges = {
 let heldKeys = new Set();
 
 document.addEventListener("keydown", (e) => {
-    if (e.key === "j") {
-      jumpscare("Withered Foxy");
     }
     if (e.key === "Enter") {
       winding=true;
