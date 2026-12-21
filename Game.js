@@ -285,7 +285,7 @@ let heldKeys = new Set();
     if (!inGame || getAi("witheredfoxy")===0 ) return;
     witheredfoxyTimer+=1000/60;
     placeholder.z=2;
-    if (witheredfoxyTimer>((Math.floor(Math.random()*(10)))*1000+12000-getAi("witheredfoxy")*500))) && !witheredfoxy){
+    if (witheredfoxyTimer>((Math.floor(Math.random()*(10)))*1000+17000-getAi("witheredfoxy")*500))) && !witheredfoxy){
         witheredfoxyTimer=0;
         witheredfoxy=true;
         const stage2 = getAsset("assets/placeholder2.png");
