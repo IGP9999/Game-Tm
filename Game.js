@@ -193,6 +193,8 @@ retry.onClick(() => {
     state.leftdoor=false;
     state.middledoor=false;
     state.rightdoor=false;
+    setPosition("bonnie",1);
+    setPosition("chica",1);
     renderPower();
     renderGame();
 });
