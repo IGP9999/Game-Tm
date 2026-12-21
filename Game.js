@@ -328,16 +328,16 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "e" && state.cam===0) {
       state.flashlight=true;
       flashlight.z=3;
-      powerDrain--;
+      powerDrain++;
       if (witheredfoxy){
         flashCounter+=1;
-        if(flashCounter===7){
-            const stage1 = getAsset("assets/placeholder1.png");
-            placeholder.use(kap.sprite(stage1)); 
-            witheredfoxyTimer=0
-            witheredfoxy=false;
-            flashcounter=0;
-        }
+      }
+      if(flashCounter>=7){
+        const stage1 = getAsset("assets/placeholder1.png");
+        placeholder.use(kap.sprite(stage1)); 
+        witheredfoxyTimer=0
+        witheredfoxy=false;
+        flashcounter=0;
       }
     }
     if (e.key === "w") {
