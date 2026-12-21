@@ -579,9 +579,12 @@ function renderGame() {
 
 
 function getAi(char) {
-    characters.find((char) => char.id === char);
-    const ai = char.ai;
-    return ai;
+  for (let i = 0; i < characters.length; i++) {
+   if (characters[i].id===char) {
+    const ai=characters[i].ai
+    return ai
+   }
+  }   
 }
 
 // syntax: let number = getAI(foxy);
