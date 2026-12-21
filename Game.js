@@ -215,6 +215,7 @@ function jumpscare(char){
     mask=null;
     flashlight=null;
     tablecam=null;
+    placeholder=null;
     kap.destroyAll("game");
     renderJumpscare();
 }
@@ -451,6 +452,7 @@ let cam=null;
 let mask=null;
 let flashlight=null;
 let tablecam=null;
+let placeholder=null;
 
 function renderGame() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
@@ -540,6 +542,15 @@ function renderGame() {
             kap.pos(0,0),
             kap.fixed(),
             kap.z(0.5),
+            "game",
+            ]);
+    const placeholderSrc = getAsset("assets/placeholder1.png");
+    if (!placeholder) {
+        cam = kap.add([
+            kap.sprite(placeholderSrc),
+            kap.pos(1100,500),
+            kap.fixed(),
+            kap.z(2),
             "game",
             ]);
     }
