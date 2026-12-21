@@ -416,8 +416,11 @@ document.addEventListener("keydown", (e) => {
      {
       state.cam=state.lastcam;
       state.mask=false;
+      if (state.flashlight){
       state.flashlight=false;
       flashlight.z=0.5
+      powerDrain--;
+      }
       mask.z=0.5;
       changeCamera(state.lastcam);
      }
