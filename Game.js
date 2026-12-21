@@ -189,6 +189,7 @@ retry.onClick(() => {
     power=100;
     seconds=0;
     minutes=0;
+    powerDrain=0;
     renderPower();
     renderGame();
 });
