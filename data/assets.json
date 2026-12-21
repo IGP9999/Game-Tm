@@ -66,6 +66,26 @@
   },
   { 
     "type": "sprite",
+    "name": "usage1",
+    "src": "assets/usage1.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "usage2",
+    "src": "assets/usage2.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "usage3",
+    "src": "assets/usage3.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "usage4",
+    "src": "assets/usage4.png"
+  },
+  { 
+    "type": "sprite",
     "name": "tablecam",
     "src": "assets/tablecam.png"
   },
