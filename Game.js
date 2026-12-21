@@ -324,8 +324,7 @@ kap.onUpdate(() => {
 kap.onUpdate(() => { 
     if (!inGame || getAi("bonnie")===0 ) return;
     bonnieTimer+=1000/60;
-    if (state.cam===1 && getPosition("bonnie"!==3)){
-        alert("bonnie here");
+    if (state.cam===1 && getPosition("bonnie")!==3){
      bonnie.z=5;   
     }
     if(state.cam!==1){
@@ -352,7 +351,7 @@ kap.onUpdate(() => {
 kap.onUpdate(() => { 
     if (!inGame || getAi("chica")===0 ) return;
     chicaTimer+=1000/60;
-    if (state.cam===3 && getPosition("chica"!==3)){
+    if (state.cam===3 && getPosition("chica")!==3){
      chica.z=5;   
     }  
     if(state.cam!==3){
