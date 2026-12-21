@@ -607,6 +607,7 @@ function renderGame() {
             kap.z(0.5),
             "game",
             ]);
+    }
      const usageBarsSrc = getAsset("assets/placeholder1.png");
     if (!usageBars) {
         usageBars = kap.add([
@@ -617,7 +618,7 @@ function renderGame() {
             "game",
             ]);
     }
-}   
+}
 
 
 function getAi(char) {
