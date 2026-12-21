@@ -215,6 +215,8 @@ function jumpscare(char){
     flashlight=null;
     tablecam=null;
     wf=null;
+    bonnie=null;
+    chica=null;
     usageBars=null;
     kap.destroyAll("game");
     renderJumpscare();
@@ -225,13 +227,13 @@ let witheredfoxy=false;
 let mangle=false;
 let killedCharacter=null;
 const positions = [
-  { id: "foxy", camera: null },
-  { id: "bonnie", camera: null },
-  { id: "chica", camera: null },
-  { id: "freddy", camera: null },
-  { id: "funtimefoxy", camera: null },
-  { id: "marionette", camera: null },
-  { id: "witheredfoxy", camera: null }
+  { id: "foxy", position: 0},
+  { id: "bonnie", position: 0 },
+  { id: "chica", position: 0 },
+  { id: "freddy", position: 0 },
+  { id: "funtimefoxy", position: 0 },
+  { id: "marionette", position: 0 },
+  { id: "witheredfoxy", position: 0 }
 ];
 
 const characters = [
@@ -528,6 +530,8 @@ let flashlight=null;
 let tablecam=null;
 let wf=null;
 let usageBars=null;
+let bonnie=null;
+let chica=null;
 
 function renderGame() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
@@ -633,8 +637,28 @@ function renderGame() {
      const usageBarsSrc = getAsset("assets/usage1.png");
     if (!usageBars) {
         usageBars = kap.add([
-            kap.sprite(Src),
+            kap.sprite(usageBarsSrc),
             kap.pos(130,690),
+            kap.fixed(),
+            kap.z(0.5),
+            "game",
+            ]);
+    }
+    const bonnieSrc = getAsset("assets/placeholder1.png");
+    if (!bonnie) {
+        bonnie = kap.add([
+            kap.sprite(bonnieSrc),
+            kap.pos(100,490),
+            kap.fixed(),
+            kap.z(0.5),
+            "game",
+            ]);
+    }
+    const chicaSrc = getAsset("assets/placeholder1.png");
+    if (!chica) {
+        chica = kap.add([
+            kap.sprite(chicaSrc),
+            kap.pos(1300,490),
             kap.fixed(),
             kap.z(0.5),
             "game",
@@ -648,6 +672,22 @@ function getAi(char) {
    if (characters[i].id === char) {
     const ai = characters[i].ai
     return ai;
+   }
+  }   
+}
+function getPosition(char) {
+  for (let i = 0; i < positions.length; i++) {
+   if (positions[i].id === char) {
+    const position = positions[i].position
+    return position;
+   }
+  }   
+}
+function setPosition(char,x) {
+  for (let i = 0; i < positions.length; i++) {
+   if (positions[i].id === char) {
+    positions[i].position=x;
+    return;
    }
   }   
 }
