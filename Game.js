@@ -50,7 +50,6 @@ function drainPower(n){
     }
     powerText.text=`Power:${Math.floor(power)}%`;
     kap.destroyAll("power");
-    renderPower();
 }
 
 function renderPower() {
