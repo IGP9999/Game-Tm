@@ -43,14 +43,6 @@ kap.onLoad(() => {
     inMenu = true;
     renderMenu();
 });
-function drainPower(n){
-    if (n>0){
-    alert("Holy Shittttttttt");
-    power-=n/60;
-    }
-    powerText.text=`Power:${Math.floor(power)}%`;
-    kap.destroyAll("power");
-}
 
 function renderPower() {
     const powerText = kap.add([
@@ -310,7 +302,11 @@ kap.onUpdate(() => {
 });
 kap.onUpdate(() => { 
     if (!inGame) return;
-    drainPower(powerDrain);
+    if (powerDrain>0){
+    power-=powerDrain/60;
+    }
+    powerText.text=`Power:${Math.floor(power)}%`;
+    kap.destroyAll("power");;
     }
 });
 
