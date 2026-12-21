@@ -166,8 +166,8 @@ function renderJumpscare(){
         "jumpscare",
         ]);
     const timeText = kap.add([
-        kap.text(`${minutes}:(${Math.floor(seconds)}`, {size: 30, font: "VCR"}),
-        kap.pos(590, 170),
+        kap.text(`${minutes}:${Math.floor(seconds)}`, {size: 30, font: "VCR"}),
+        kap.pos(600, 170),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
