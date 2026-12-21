@@ -54,7 +54,7 @@ function drainPower(n){
 
 function renderPower() {
     const powerText = kap.add([
-        kap.text(`Power:${Math.floor(power)}%`, {size: 25, font: "VCR"}),
+        kap.text(`Power:${(power)}%`, {size: 25, font: "VCR"}),
         kap.pos(60, 720),
         kap.color("#ffffff"),
         kap.fixed(),
