@@ -254,6 +254,7 @@ let funfoxyTimer=0;
 let funfoxyStage = 0;
 let funfoxyDoor=0;
 let musicBox = 100;
+let musicBoxTimer=0;
 let power = 100;
 let witheredfoxyTimer=0;
 let lolbitTimer=0;
