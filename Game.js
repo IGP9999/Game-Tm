@@ -306,6 +306,29 @@ kap.onUpdate(() => {
     power-=powerDrain/60;
     }
 });
+kap.onUpdate(() => { 
+    if (!inGame) return;
+    if (powerDrain===0){
+    usageBars.z=0.5;
+    }
+    if (powerDrain===1){
+    usageBars.z=5;
+    const usage1 = getAsset("assets/usage1.png");
+    usageBars.use(kap.sprite(usage1)); 
+    }
+    if (powerDrain===2){
+    const usage2 = getAsset("assets/usage2.png");
+    usageBars.use(kap.sprite(usage2)); 
+    }
+    if (powerDrain===3){
+    const usage3 = getAsset("assets/usage3.png");
+    usageBars.use(kap.sprite(usage3)); 
+    }
+    if (powerDrain===4){
+    const usage4 = getAsset("assets/usage4.png");
+    usageBars.use(kap.sprite(usage4)); 
+    }
+});
 
 document.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
@@ -481,6 +504,7 @@ let mask=null;
 let flashlight=null;
 let tablecam=null;
 let placeholder=null;
+let usageBars=null;
 
 function renderGame() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
@@ -578,6 +602,15 @@ function renderGame() {
         placeholder = kap.add([
             kap.sprite(placeholderSrc),
             kap.pos(1100,500),
+            kap.fixed(),
+            kap.z(0.5),
+            "game",
+            ]);
+     const usageBarsSrc = getAsset("assets/placeholder1.png");
+    if (!usageBars) {
+        usageBars = kap.add([
+            kap.sprite(placeholderSrc),
+            kap.pos(80,740),
             kap.fixed(),
             kap.z(0.5),
             "game",
