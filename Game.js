@@ -329,6 +329,7 @@ kap.onUpdate(() => {
         setPosition("bonnie",3);   
     }
     if (bonnieTimer>2500+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3) {
+        bonnieTimer=0;
         jumpscare("Bonnie");
     }    
 });
@@ -356,6 +357,7 @@ kap.onUpdate(() => {
         setPosition("chica",3);   
     }
     if (chicaTimer>3000+(20-getAi("chica")*250) && getPosition("chica")===3) {
+        chicaTimer=0;
         jumpscare("Chica");
     }     
 });
