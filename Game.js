@@ -116,7 +116,9 @@ function renderMenu() {
     inMenu = false;
     renderGame();
     renderPower();
+    while(inGame){
     drainPower(powerDrain);
+    }    
     kap.destroyAll("menu");
 });
 
@@ -205,9 +207,6 @@ mainMenu.onClick(() => {
     inMenu=true;
     renderMenu();
 });
-}
-while(inGame){
-    drainPower(powerDrain);
 }
 function jumpscare(char){
     killedCharacter=char;
