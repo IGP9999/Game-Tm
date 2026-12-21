@@ -175,7 +175,7 @@ function renderJumpscare(){
         ]);
     const retry = kap.add([
         kap.text(`Retry?`, {size: 40, font: "VCR"}),
-        kap.pos(610, 450),
+        kap.pos(600, 450),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
