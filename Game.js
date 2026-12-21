@@ -738,7 +738,7 @@ function renderGame() {
     if (!chica) {
         chica = kap.add([
             kap.sprite(chicaSrc),
-            kap.pos(1300,490),
+            kap.pos(1100,490),
             kap.fixed(),
             kap.z(0.5),
             "game",
