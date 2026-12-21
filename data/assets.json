@@ -51,6 +51,16 @@
   },
   { 
     "type": "sprite",
+    "name": "placeholder1",
+    "src": "assets/placeholder1.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "placeholder2",
+    "src": "assets/placeholder2.png"
+  },
+  { 
+    "type": "sprite",
     "name": "mask",
     "src": "assets/mask.png"
   },
