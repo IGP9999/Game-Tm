@@ -184,7 +184,7 @@ function renderJumpscare(){
         ]);
     const mainMenu = kap.add([
         kap.text(`Main Menu`, {size: 40, font: "VCR"}),
-        kap.pos(570, 500),
+        kap.pos(560, 500),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
