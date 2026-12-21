@@ -407,7 +407,7 @@ kap.onUpdate(() => {
     powerDrain=0;
     }
     if (powerDrain>4){
-     powerdrain=4;
+     powerDrain=4;
     }
 });
 document.addEventListener("keydown", (e) => {
