@@ -309,7 +309,7 @@ kap.onUpdate(() => {
     if (state.cam===1 && getPosition("bonnie"!==3)){
      bonnie.z=5;   
     }
-    else{
+    if(state.cam!==1){
      bonnie.z=0.5;   
     }
     if (bonnieTimer>13000-getAi("bonnie")*250 && getPosition("bonnie")===1) {
@@ -336,7 +336,7 @@ kap.onUpdate(() => {
     if (state.cam===3 && getPosition("chica"!==3)){
      chica.z=5;   
     }  
-    else{
+    if(state.cam!==3){
      chica.z=0.5;   
     }
     if (chicaTimer>15000-getAi("chica")*250 && getPosition("chica")===1) {
