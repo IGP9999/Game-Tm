@@ -228,8 +228,8 @@ let mangle=false;
 let killedCharacter=null;
 const positions = [
   { id: "foxy", position: 0},
-  { id: "bonnie", position: 0 },
-  { id: "chica", position: 0 },
+  { id: "bonnie", position: 1 },
+  { id: "chica", position: 1 },
   { id: "freddy", position: 0 },
   { id: "funtimefoxy", position: 0 },
   { id: "marionette", position: 0 },
@@ -238,9 +238,9 @@ const positions = [
 
 const characters = [
   { id: "foxy", ai: 0 }, // Timer starts at 10s and goes down by 1s every second when at camera 2 goes up by 5-(Ai/10s)/second
-  { id: "bonnie", ai: 0 }, // has 3 positions moves and between them every 9-11-(Ai/5)S and when at the Door the Killtimer is 3+(20-Ai)/5 Seconds
+  { id: "bonnie", ai: 20 }, // has 3 positions moves and between them every 11-13-(Ai/4)S and when at the Door the Killtimer is 3+(20-Ai)/5 Seconds
   { id: "freddy", ai: 0 }, // every  20-(Ai/2) seconds he does a laugh and depending on the pitch he goes to left,middle,right door
-  { id: "chica", ai: 0 }, // has 3 positions and moves between them every 11-13-(Ai/5)S and when at the Door the Killtimer is 2.5+(20-Ai)/5 Seconds
+  { id: "chica", ai: 20 }, // has 3 positions and moves between them every 11-13-(Ai/4)S and when at the Door the Killtimer is 2.5+(20-Ai)/5 Seconds
   { id: "funtimefoxy", ai: 0 }, // has 4 positions and moves between them every 7-10-(Ai/10) seconds and depending on what eye she has open she goes to the respective door.
   { id: "marionette", ai: 0 }, // has a music box that starts at 100 and drains one every 0.3-(Ai/200) seconds; and takes 2 seconds to wind up fully, and when wound up randomly teleports to one of the other two cameras
   { id: "witheredfoxy", ai: 20 }, // every 17-25-(Ai/2) seconds he stands up and you have to flash him 7 times and the Kill timer is 3 seconds
@@ -302,6 +302,60 @@ kap.onUpdate(() => {
         witheredfoxy=false;
         jumpscare("Withered Foxy");
     }    
+});
+kap.onUpdate(() => { 
+    if (!inGame || getAi("bonnie")===0 ) return;
+    bonnieTimer+=1000/60;
+    if (state.cam===0 && getPosition("bonnie"!==3)){
+     bonnie.z=5;   
+    }
+    else{
+     bonnie.z=0.5;   
+    }
+    if (bonnieTimer>13000-getAi("bonnie")*250 && getPosition("bonnie")===1) {
+        bonnieTimer=0;
+        const stage2 = getAsset("assets/placeholder2.png");
+        bonnie.use(kap.sprite(stage2));
+        bonnie.pos=(1300,490);
+        setPosition("bonnie",2);
+    }
+    if (bonnieTimer>13000-getAi("bonnie")*250 && getPosition("bonnie")===2) {
+        bonnieTimer=0;
+        bonnie.pos=(100,490)
+        const stage1 = getAsset("assets/placeholder1.png");
+        bonnie.use(kap.sprite(stage1));
+        setPosition("bonnie",3);   
+    }
+    if (bonnieTimer>2500+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3) {
+        jumpscare("Bonnie");
+    }    
+});
+kap.onUpdate(() => { 
+    if (!inGame || getAi("chica")===0 ) return;
+    chicaTime+=1000/60;
+    if (state.cam===0 && getPosition("chica"!==3)){
+     chica.z=5;   
+    }  
+    else{
+     chica.z=0.5;   
+    }
+    if (chicaTimer>15000-getAi("chica")*250 && getPosition("chica")===1) {
+        bonnieTimer=0;
+        const stage2 = getAsset("assets/placeholder2.png");
+        chica.use(kap.sprite(stage2));
+        chica.pos=(100,490);
+        setPosition("chica",2);
+    }
+    if (bonnieTimer>15000-getAi("chica")*250 && getPosition("chica")===2) {
+        chicaTimer=0;
+        chica.pos=(1300,490)
+        const stage1 = getAsset("assets/placeholder1.png");
+        chica.use(kap.sprite(stage1));
+        setPosition("chica",3);   
+    }
+    if (chicaTimer>3000+(20-getAi("chica")*250) && getPosition("chica")===3) {
+        jumpscare("Chica");
+    }     
 });
 kap.onUpdate(() => { 
     if (!inGame) return;
@@ -414,6 +468,7 @@ document.addEventListener("keydown", (e) => {
         powerDrain++;
         const closed = getAsset("assets/leftdoorClosed.png");
         leftdoor.use(kap.sprite(closed));
+        setPosition("bonnie",1)
       }
       else {
         powerDrain--;
@@ -445,6 +500,7 @@ document.addEventListener("keydown", (e) => {
         powerDrain++;
         const closed = getAsset("assets/rightdoorClosed.png");
         rightdoor.use(kap.sprite(closed));
+        setPosition("chica",1)
       }
       else {
         powerDrain--;
