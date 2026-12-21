@@ -581,6 +581,9 @@ function getAI(char) {
     const ai = character.ai;
     return ai;
 }
+
+// syntax: let number = getAI(foxy);
+
 // bonnie goes left chica goes right freddy should do the hor hor hor foxy should
 // office = 0 left = 1 middle = 2 right = 3
 
