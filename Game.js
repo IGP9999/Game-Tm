@@ -364,14 +364,14 @@ kap.onUpdate(() => {
      chica.z=0.5;   
     }
     if (chicaTimer>15000-getAi("chica")*250 && getPosition("chica")===1) {
-        bonnieTimer=0;
+        chicaTimer=0;
         const stage2 = getAsset("assets/placeholder2.png");
         chica.use(kap.sprite(stage2));
         chica.pos=(100,490);
         setPosition("chica",2);
     }
-    if (bonnieTimer>15000-getAi("chica")*250 && getPosition("chica")===2) {
-        chica.pos=(1300,490)
+    if (chicaTimer>15000-getAi("chica")*250 && getPosition("chica")===2) {
+        chica.pos=(1100,490)
         const stage1 = getAsset("assets/placeholder1.png");
         chica.use(kap.sprite(stage1));
         setPosition("chica",3);   
