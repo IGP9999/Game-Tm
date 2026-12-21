@@ -241,7 +241,7 @@ const characters = [
   { id: "chica", ai: 0 }, // has 3 positions and moves between them every 11-13-(Ai/5)S and when at the Door the Killtimer is 2.5+(20-Ai)/5 Seconds
   { id: "funtimefoxy", ai: 0 }, // has 4 positions and moves between them every 7-10-(Ai/10) seconds and depending on what eye she has open she goes to the respective door.
   { id: "marionette", ai: 0 }, // has a music box that starts at 100 and drains one every 0.3-(Ai/200) seconds; and takes 2 seconds to wind up fully, and when wound up randomly teleports to one of the other two cameras
-  { id: "witheredfoxy", ai: 0 }, // every 10-15-(Ai/5) seconds he stands up and you have to flash him 7 times and the Kill timer is 3 seconds
+  { id: "witheredfoxy", ai: 20 }, // every 10-15-(Ai/5) seconds he stands up and you have to flash him 7 times and the Kill timer is 3 seconds
   { id: "lolbit", ai: 0 }, // every 30-40-(Ai/2) seconds she appears and you have to press lol to make her go away, doesn't jumpscare you just makes loud noises.
   { id: "mangle", ai: 0 }, // appears every 20-22)-(Ai/10)seconds and plays radio garble, you have 2 seconds to put on the mask else she jumpscares you. once you put on the mask you have to wait until she leaves, pauses camera animatronics when she appears. 
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
@@ -282,9 +282,10 @@ let challenges = {
 let heldKeys = new Set();
 
     kap.onUpdate(() => { 
-    if (!inGame) return;
+    if (!inGame || getAi("witheredfoxy")===0 ) return;
     witheredfoxyTimer+=1000/60;
-    if (witheredfoxyTimer>3000 && !witheredfoxy){
+    placeholder.z=2;
+    if (witheredfoxyTimer>((Math.floor(Math.random()*(10)))*1000+12000-getAi("witheredfoxy")*500))) && !witheredfoxy){
         witheredfoxyTimer=0;
         witheredfoxy=true;
         const stage2 = getAsset("assets/placeholder2.png");
@@ -569,7 +570,7 @@ function renderGame() {
             kap.sprite(placeholderSrc),
             kap.pos(1100,500),
             kap.fixed(),
-            kap.z(2),
+            kap.z(0.5),
             "game",
             ]);
     }
@@ -577,7 +578,7 @@ function renderGame() {
 
 
 function getAI(char) {
-    characters.find((character) => character.id === "char");
+    characters.find((character) => character.id === char);
     const ai = character.ai;
     return ai;
 }
