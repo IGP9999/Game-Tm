@@ -577,7 +577,7 @@ function renderGame() {
 }   
 
 
-function getAI(char) {
+function getAi(char) {
     characters.find((character) => character.id === char);
     const ai = character.ai;
     return ai;
