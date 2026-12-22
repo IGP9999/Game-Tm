@@ -364,6 +364,9 @@ retry.onClick(() => {
     windingTimer=0;
     musicBox=100;
     musicBoxTimer=0;
+    goldenfreddy=false;
+    goldenfreddySpawnTimer=0;
+    goldenfreddyTimer=0;
     bonnieTimer=0;
     chicaTimer=0;
     setPosition("bonnie",1);
@@ -391,6 +394,9 @@ mainMenu.onClick(() => {
     windingTimer=0;
     musicBox=100;
     musicBoxTimer=0;
+    goldenfreddy=false;
+    goldenfreddySpawnTimer=0;
+    goldenfreddyTimer=0;
     bonnieTimer=0;
     chicaTimer=0;
     setPosition("bonnie",1);
@@ -416,6 +422,7 @@ function jumpscare(char){
     chica=null;
     usageBars=null;
     marionette=null;
+    gf=null;
     kap.destroyAll("game");
     renderJumpscare();
 }
@@ -515,12 +522,10 @@ kap.onUpdate(() => {
         bonnieTimer=0;
         const stage2 = getAsset("assets/placeholder2.png");
         bonnie.use(kap.sprite(stage2));
-        bonnie.pos=(1300,490);
         setPosition("bonnie",2);
     }
     if (bonnieTimer>13000-getAi("bonnie")*250 && getPosition("bonnie")===2) {
         bonnieTimer=0;
-        bonnie.pos=(100,490)
         const stage1 = getAsset("assets/placeholder1.png");
         bonnie.use(kap.sprite(stage1));
         setPosition("bonnie",3);   
@@ -540,17 +545,15 @@ kap.onUpdate(() => {
      chica.z=5;   
     }  
     if(state.cam!==3){
-     chica.z=0.5;   
+     chica.z=0.5;   F
     }
     if (chicaTimer>15000-getAi("chica")*250 && getPosition("chica")===1) {
         chicaTimer=0;
         const stage2 = getAsset("assets/placeholder2.png");
         chica.use(kap.sprite(stage2));
-        chica.pos=(100,490);
         setPosition("chica",2);
     }
     if (chicaTimer>15000-getAi("chica")*250 && getPosition("chica")===2) {
-        chica.pos=(1100,490)
         const stage1 = getAsset("assets/placeholder1.png");
         chica.use(kap.sprite(stage1));
         setPosition("chica",3);   
@@ -648,11 +651,34 @@ kap.onUpdate(() => {
             changeMarionetteCam(getPosition("marionette"))
         }
     }
-    if (!winding || state.cam!==getPosition("marionette")){
+    if (!winding || state.cam!==getPosition("")){
      windingTimer=0;   
     }
     if (musicBox<=0){
         jumpscare("Marionette");
+    }
+    kap.onUpdate(() => { 
+    if (!inGame || getAi("goldenfreddy")===0) return;
+    if (!goldenfreddy){
+      goldenfreddySpawnTimer+=1000/60;
+    }
+    if (goldenfreddy){
+      goldenfreddyTimer+=1000/60;
+    }
+    gf.z=0.5;
+    if (state.cam===0){
+        gf.z=5;
+    }
+    if (goldenfreddySpawnTimer>=10000-getAi("goldenfreddy")*250 && !goldenfreddy){
+        goldenfreddy=true; 
+        goldenfreddySpawnTimer=0;
+    }
+    if (goldenfreddy && state.mask)){
+        goldenfreddy=false;
+        goldenfreddyTimer=0;
+    }  
+    if (goldenfreddyTimer>=1000 && goldenfreddy)){
+        jumpscare("Golden Freddy");
     }
 });
 document.addEventListener("keydown", (e) => {
@@ -844,6 +870,7 @@ let usageBars=null;
 let bonnie=null;
 let chica=null;
 let marionette=null;
+let gf=null;
 
 function renderGame() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
@@ -986,6 +1013,15 @@ function renderGame() {
             "game",
             ]);
     }
+    const gfSrc = getAsset("assets/placeholder1.png");
+    if (!gf) {
+        gf = kap.add([
+            kap.sprite(gfSrc),
+            kap.pos(700,490),
+            kap.fixed(),
+            kap.z(0.5),
+            "game",
+            ]);
 }
 
 
