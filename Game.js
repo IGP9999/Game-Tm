@@ -580,7 +580,7 @@ kap.onUpdate(() => {
     powerDrain=0;
     }
     if (powerDrain>0){
-    power-=powerDrain/60;
+    power-=powerDrain/120;
     kap.destroyAll("power");
     renderPower();
     }
