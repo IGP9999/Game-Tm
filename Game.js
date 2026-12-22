@@ -977,8 +977,17 @@ function increaseAi(char, x){
       if(characters[i].ai<0){
           characters[i].ai=0;
       }
+        return;
    }
-  }   
+  }
+}
+function setAi(char, x){
+ for (let i = 0; i < characters.length; i++) {
+   if (characters[i].id === char) {
+    characters[i].ai=x;
+    return;
+   }
+  } 
 }
 function getPosition(char) {
   for (let i = 0; i < positions.length; i++) {
