@@ -174,6 +174,7 @@ const customnightStartText= kap.add([
     kap.destroyAll("customnight");
     renderGame();
     renderPower();
+    });
 }
 
 function renderPower() {
