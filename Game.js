@@ -125,6 +125,8 @@ continuee.onClick(() => {
 });
 
 custom.onClick(() => {
+    inMenu = false;
+    kap.destroyAll("menu");
     rendercustomnight();
 });
     
