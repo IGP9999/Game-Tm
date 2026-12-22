@@ -545,7 +545,7 @@ kap.onUpdate(() => {
      chica.z=5;   
     }  
     if(state.cam!==3){
-     chica.z=0.5;   F
+     chica.z=0.5;
     }
     if (chicaTimer>15000-getAi("chica")*250 && getPosition("chica")===1) {
         chicaTimer=0;
@@ -657,6 +657,7 @@ kap.onUpdate(() => {
     if (musicBox<=0){
         jumpscare("Marionette");
     }
+});
     kap.onUpdate(() => { 
     if (!inGame || getAi("goldenfreddy")===0) return;
     if (!goldenfreddy){
@@ -673,11 +674,11 @@ kap.onUpdate(() => {
         goldenfreddy=true; 
         goldenfreddySpawnTimer=0;
     }
-    if (goldenfreddy && state.mask)){
+    if (goldenfreddy && state.mask){
         goldenfreddy=false;
         goldenfreddyTimer=0;
     }  
-    if (goldenfreddyTimer>=1000 && goldenfreddy)){
+    if (goldenfreddyTimer>=1000 && goldenfreddy){
         jumpscare("Golden Freddy");
     }
 });
@@ -1022,6 +1023,7 @@ function renderGame() {
             kap.z(0.5),
             "game",
             ]);
+    }
 }
 
 
