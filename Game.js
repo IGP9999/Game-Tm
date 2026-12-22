@@ -492,11 +492,9 @@ kap.onUpdate(() => {
     }
 });
 document.addEventListener("keydown", (e) => {
+    if (power<=0) return;
     if (e.key === "Enter") {
       winding=true;
-    }
-    if (e.key=== "r"){
-        renderPower();
     }
     if (e.key === "1") {
      if (state.cam>0){
