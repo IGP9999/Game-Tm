@@ -527,7 +527,11 @@ kap.onUpdate(() => {
     }
     if (bonnieTimer>2500+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3 && !state.leftdoor) {
         jumpscare("Bonnie");
-    }    
+    }  
+    if (getPosition("bonnie")===3 && state.leftdoor){
+        bonnieTimer=0;
+        setPosition("bonnie",1)
+    }
 });
 kap.onUpdate(() => { 
     if (!inGame || getAi("chica")===0 ) return;
@@ -553,7 +557,11 @@ kap.onUpdate(() => {
     }
     if (chicaTimer>3000+(20-getAi("chica")*250) && getPosition("chica")===3 && !state.rightdoor) {
         jumpscare("Chica");
-    }     
+    }
+    if (getPosition("chica")===3 && state.rightdoor){
+       setPosition("chica",1);
+       chicaTimer=0;
+    }
 });
 kap.onUpdate(() => { 
     if (!inGame) return;
@@ -715,7 +723,6 @@ document.addEventListener("keydown", (e) => {
         powerDrain++;
         const closed = getAsset("assets/leftdoorClosed.png");
         leftdoor.use(kap.sprite(closed));
-        setPosition("bonnie",1)
       }
       else {
         powerDrain--;
@@ -749,7 +756,6 @@ document.addEventListener("keydown", (e) => {
         powerDrain++;
         const closed = getAsset("assets/rightdoorClosed.png");
         rightdoor.use(kap.sprite(closed));
-        setPosition("chica",1)
       }
       else {
         powerDrain--;
