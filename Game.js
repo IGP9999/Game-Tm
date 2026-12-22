@@ -447,7 +447,7 @@ const characters = [
   { id: "freddy", ai: 0 }, // every  20-(Ai/2) seconds he does a laugh and depending on the pitch he goes to left,middle,right door
   { id: "chica", ai: 20 }, // has 3 positions and moves between them every 11-13-(Ai/4)S and when at the Door the Killtimer is 2.5+(20-Ai)/5 Seconds
   { id: "funtimefoxy", ai: 0 }, // has 4 positions and moves between them every 7-10-(Ai/10) seconds and depending on what eye she has open she goes to the respective door.
-  { id: "marionette", ai: 0 }, // has a music box that starts at 100 and drains one every 0.3-(Ai/200) seconds; and takes 2 seconds to wind up fully, and when wound up randomly teleports to one of the other two cameras
+  { id: "marionette", ai: 20 }, // has a music box that starts at 100 and drains one every 0.3-(Ai/200) seconds; and takes 2 seconds to wind up fully, and when wound up randomly teleports to one of the other two cameras
   { id: "witheredfoxy", ai: 0 }, // every 17-25-(Ai/2) seconds he stands up and you have to flash him 7 times and the Kill timer is 3 seconds
   { id: "lolbit", ai: 0 }, // every 30-40-(Ai/2) seconds she appears and you have to press lol to make her go away, doesn't jumpscare you just makes loud noises.
   { id: "goldenfreddy", ai: 20 }, // appears every 20-22)-(Ai/10)seconds and plays radio garble, you have 2 seconds to put on the mask else she jumpscares you. once you put on the mask you have to wait until she leaves, pauses camera animatronics when she appears. 
