@@ -91,6 +91,11 @@
   },
   { 
     "type": "sprite",
+    "name": "customnight",
+    "src": "assets/customnightMenu.png"
+  },
+  { 
+    "type": "sprite",
     "name": "flashlight",
     "src": "assets/flashlight.png"
   }
