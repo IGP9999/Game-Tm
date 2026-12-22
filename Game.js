@@ -472,7 +472,7 @@ kap.onUpdate(() => {
         marionette.z=5;
     }
     
-    if (musicboxTimer>=300-getAi("marionette")*10){
+    if (musicBoxTimer>=300-getAi("marionette")*10){
        musicBox--; 
     }
     if (winding && state.cam===getPosition("marionette")){
