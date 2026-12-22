@@ -484,7 +484,10 @@ kap.onUpdate(() => {
         }
     }
     if (!winding || state.cam!==getPosition("marionette")){
-     windingTimer=0;
+     windingTimer=0;   
+    }
+    if (musicBox<=0){
+        jumpscare("Marionette");
     }
 });
 document.addEventListener("keydown", (e) => {
