@@ -367,6 +367,7 @@ retry.onClick(() => {
     chicaTimer=0;
     setPosition("bonnie",1);
     setPosition("chica",1);
+    setPosition("marionette",2);
     renderPower();
     renderGame();
 });
@@ -392,6 +393,7 @@ mainMenu.onClick(() => {
     chicaTimer=0;
     setPosition("bonnie",1);
     setPosition("chica",1);
+    setPosition("marionette",2);
     renderMenu();
 });
 }
