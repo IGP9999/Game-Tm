@@ -43,6 +43,19 @@ kap.onLoad(() => {
     inMenu = true;
     renderMenu();
 });
+let customnight=null;
+function rendercustomnight(){
+    const customnightSrc = getAsset("assets/customnightMenu.png");
+    if (!customnight) {
+        customnight = kap.add([
+            kap.sprite(customnightSrc),
+            kap.pos(0,0),
+            kap.fixed(),
+            kap.z(2),
+            "customnight",
+            ]);
+    
+}
 function renderPower() {
     const powerText = kap.add([
         kap.text(`Power:${Math.floor(power)}%`, {size: 25, font: "VCR"}),
@@ -112,6 +125,7 @@ continuee.onClick(() => {
 });
 
 custom.onClick(() => {
+    rendercustomnight();
 });
     
 }
