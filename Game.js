@@ -65,7 +65,7 @@ const hardmodetext= kap.add([
     ]); 
 
 const longnightstext= kap.add([
-    kap.text("Long Nights:off", {size: 20, font: "VCR"}),
+    kap.text("Long Nights:off", {size: 27, font: "VCR"}),
     kap.pos(440, 80),
     kap.color(94,92,92),
     kap.fixed(),
