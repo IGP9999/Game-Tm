@@ -147,6 +147,32 @@ kap.onUpdate("line", (line) => {
         kap.destroy(line);
     }
 });
+function changeMarionetteCam(n){
+    if (n===1){
+        if (Math.random()*2>1){
+            setPosition("marionette",2);
+        }
+        else {
+            setPosition("marionette",3);
+        }
+    }
+    if (n===2){
+        if (Math.random()*2>1){
+            setPosition("marionette",1);
+        }
+        else {
+            setPosition("marionette",3);
+        }
+    }
+    if (n===3){
+        if (Math.random()*2>1){
+            setPosition("marionette",1);
+        }
+        else {
+            setPosition("marionette",2);
+        }
+    }
+}
 function renderJumpscare(){
    const die = kap.add([
         kap.text(`You Died to : ${killedCharacter}`, {size: 60, font: "VCR"}),
@@ -197,6 +223,9 @@ retry.onClick(() => {
     state.middledoor=false;
     state.rightdoor=false;
     witheredfoxyTimer=0;
+    windingTimer=0;
+    musicBox=100;
+    musicBoxTimer=0;
     bonnieTimer=0;
     chicaTimer=0;
     setPosition("bonnie",1);
@@ -219,6 +248,9 @@ mainMenu.onClick(() => {
     state.middledoor=false;
     state.rightdoor=false;
     witheredfoxyTimer=0;
+    windingTimer=0;
+    musicBox=100;
+    musicBoxTimer=0;
     bonnieTimer=0;
     chicaTimer=0;
     setPosition("bonnie",1);
@@ -242,6 +274,7 @@ function jumpscare(char){
     bonnie=null;
     chica=null;
     usageBars=null;
+    marionette=null;
     kap.destroyAll("game");
     renderJumpscare();
 }
@@ -256,7 +289,7 @@ const positions = [
   { id: "chica", position: 1 },
   { id: "freddy", position: 0 },
   { id: "funtimefoxy", position: 0 },
-  { id: "marionette", position: 0 },
+  { id: "marionette", position: 2 },
   { id: "witheredfoxy", position: 0 }
 ];
 
@@ -266,7 +299,7 @@ const characters = [
   { id: "freddy", ai: 0 }, // every  20-(Ai/2) seconds he does a laugh and depending on the pitch he goes to left,middle,right door
   { id: "chica", ai: 20 }, // has 3 positions and moves between them every 11-13-(Ai/4)S and when at the Door the Killtimer is 2.5+(20-Ai)/5 Seconds
   { id: "funtimefoxy", ai: 0 }, // has 4 positions and moves between them every 7-10-(Ai/10) seconds and depending on what eye she has open she goes to the respective door.
-  { id: "marionette", ai: 0 }, // has a music box that starts at 100 and drains one every 0.3-(Ai/200) seconds; and takes 2 seconds to wind up fully, and when wound up randomly teleports to one of the other two cameras
+  { id: "marionette", ai: 20 }, // has a music box that starts at 100 and drains one every 0.3-(Ai/200) seconds; and takes 2 seconds to wind up fully, and when wound up randomly teleports to one of the other two cameras
   { id: "witheredfoxy", ai: 20 }, // every 17-25-(Ai/2) seconds he stands up and you have to flash him 7 times and the Kill timer is 3 seconds
   { id: "lolbit", ai: 0 }, // every 30-40-(Ai/2) seconds she appears and you have to press lol to make her go away, doesn't jumpscare you just makes loud noises.
   { id: "mangle", ai: 0 }, // appears every 20-22)-(Ai/10)seconds and plays radio garble, you have 2 seconds to put on the mask else she jumpscares you. once you put on the mask you have to wait until she leaves, pauses camera animatronics when she appears. 
@@ -283,6 +316,7 @@ let funfoxyStage = 0;
 let funfoxyDoor=0;
 let musicBox = 100;
 let musicBoxTimer=0;
+let windingTimer=0;
 let power = 100;
 let witheredfoxyTimer=0;
 let lolbitTimer=0;
@@ -428,6 +462,29 @@ kap.onUpdate(() => {
     }
     if (powerDrain>4){
      powerDrain=4;
+    }
+});
+kap.onUpdate(() => { 
+    if (!inGame) return;
+    musicBoxTimer+=1000/60;
+    marionette.z=0.5;
+    if (state.cam===getPosition("marionette")){
+        marionette.z=5;
+    }
+    
+    if (musicboxTimer>=300-getAi("marionette")*10){
+       musicBox--; 
+    }
+    if (winding && state.cam===getPosition("marionette")){
+        windingTimer+=1000/60
+        if (windingTimer>2000){
+            windingTimer=0;
+            musicBox=100;
+            changeMarionetteCam(getPosition("marionette"))
+        }
+    }
+    if (!winding || state.cam!==getPosition("marionette")){
+     windingTimer=0;
     }
 });
 document.addEventListener("keydown", (e) => {
@@ -622,6 +679,7 @@ let wf=null;
 let usageBars=null;
 let bonnie=null;
 let chica=null;
+let marionette=null;
 
 function renderGame() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
@@ -749,6 +807,16 @@ function renderGame() {
         chica = kap.add([
             kap.sprite(chicaSrc),
             kap.pos(1100,490),
+            kap.fixed(),
+            kap.z(0.5),
+            "game",
+            ]);
+    }
+    const marionetteSrc = getAsset("assets/placeholder1.png");
+    if (!marionette) {
+        marionette = kap.add([
+            kap.sprite(marionetteSrc),
+            kap.pos(700,490),
             kap.fixed(),
             kap.z(0.5),
             "game",
