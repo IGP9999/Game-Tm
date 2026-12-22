@@ -166,9 +166,14 @@ const customnightStartText= kap.add([
     kap.color(94,92,92),
     kap.fixed(),
     kap.z(2),
+    kap.area(),
     "customnight",
     ]);
-
+    customnightStartText.onClick(() => {
+    inGame=true;
+    kap.destroyAll("customnight");
+    renderGame();
+    renderPower();
 }
 
 function renderPower() {
