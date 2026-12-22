@@ -561,6 +561,20 @@ kap.onUpdate(() => {
 });
 kap.onUpdate(() => { 
     if (!inGame) return;
+    if (power<=0){
+    state.flashlight=false;
+    state.mask=false;
+    state.leftdoor=false
+    state.cam=0;
+    cam.z=0.5;
+    const middleclosed = getAsset("assets/middledoorClosed.png");
+    middledoor.use(kap.sprite(middleclosed));
+    const leftclosed = getAsset("assets/leftdoorClosed.png");
+    leftdoor.use(kap.sprite(leftclosed));
+    const rightclosed = getAsset("assets/rightdoorClosed.png");
+    rightdoor.use(kap.sprite(rightclosed));
+    powerDrain=0;
+    }
     if (powerDrain>0){
     power-=powerDrain/60;
     kap.destroyAll("power");
