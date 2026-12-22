@@ -667,7 +667,7 @@ kap.onUpdate(() => {
       goldenfreddyTimer+=1000/60;
     }
     gf.z=0.5;
-    if (state.cam===0){
+    if (state.cam===0 && goldenfreddy){
         gf.z=5;
     }
     if (goldenfreddySpawnTimer>=10000-getAi("goldenfreddy")*250 && !goldenfreddy){
