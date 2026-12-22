@@ -1,5 +1,5 @@
 import kaplay from "https://unpkg.com/kaplay@4000.0.0-alpha.27.1/dist/kaplay.mjs"
-
+// whats up 
 const kap = kaplay({
     canvas: document.getElementById("screen"),
     width: 1366,
