@@ -43,9 +43,6 @@ kap.onLoad(() => {
     inMenu = true;
     renderMenu();
 });
-function changepowerText(){
- powerText.text=`Power:${(power)}%`;
-}
 function renderPower() {
     const powerText = kap.add([
         kap.text(`Power:${(power)}%`, {size: 25, font: "VCR"}),
@@ -395,7 +392,6 @@ kap.onUpdate(() => {
     if (powerDrain>0){
     power-=powerDrain/60;
     }
-    changepowerText(); 
 });
 kap.onUpdate(() => { 
     if (!inGame) return;
