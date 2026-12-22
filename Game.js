@@ -967,6 +967,19 @@ function getAi(char) {
    }
   }   
 }
+function increaseAi(char, x){
+  for (let i = 0; i < characters.length; i++) {  
+    if (characters[i].id === char) {
+      characters[i].ai+=x;
+      if(characters[i].ai>20){
+          characters[i].ai=20;
+      }
+      if(characters[i].ai<0){
+          characters[i].ai=0;
+      }
+   }
+  }   
+}
 function getPosition(char) {
   for (let i = 0; i < positions.length; i++) {
    if (positions[i].id === char) {
