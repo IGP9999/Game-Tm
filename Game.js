@@ -45,7 +45,7 @@ kap.onLoad(() => {
 });
 function renderPower() {
     const powerText = kap.add([
-        kap.text(`Power:${(Math.floor(power)}%`, {size: 25, font: "VCR"}),
+        kap.text(`Power:${Math.floor(power)}%`, {size: 25, font: "VCR"}),
         kap.pos(60, 700),
         kap.color(200,200,200),
         kap.fixed(),
