@@ -391,6 +391,7 @@ kap.onUpdate(() => {
     if (!inGame) return;
     if (powerDrain>0){
     power-=powerDrain/60;
+    kap.destroyAll("power");
     }
 });
 kap.onUpdate(() => { 
@@ -431,6 +432,9 @@ kap.onUpdate(() => {
 document.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       winding=true;
+    }
+    if (e.key=== "r"){
+        renderPower();
     }
     if (e.key === "1") {
      if (state.cam>0){
