@@ -54,6 +54,7 @@ function rendercustomnight(){
             kap.z(2),
             "customnight",
             ]);
+    }
     
 }
 function renderPower() {
