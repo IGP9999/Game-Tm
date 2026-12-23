@@ -371,6 +371,7 @@ retry.onClick(() => {
     goldenfreddyTimer=0;
     bonnieTimer=0;
     chicaTimer=0;
+    setPosition("foxy",1);
     setPosition("bonnie",1);
     setPosition("chica",1);
     setPosition("marionette",2);
@@ -403,6 +404,7 @@ mainMenu.onClick(() => {
     goldenfreddyTimer=0;
     bonnieTimer=0;
     chicaTimer=0;
+    setPosition("foxy",1);
     setPosition("bonnie",1);
     setPosition("chica",1);
     setPosition("marionette",2);
@@ -437,7 +439,7 @@ let witheredfoxy=false;
 let goldenfreddy=false;
 let killedCharacter=null;
 const positions = [
-  { id: "foxy", position: 0},
+  { id: "foxy", position: 1},
   { id: "bonnie", position: 1 },
   { id: "chica", position: 1 },
   { id: "freddy", position: 0 },
