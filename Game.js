@@ -359,6 +359,8 @@ retry.onClick(() => {
     state.leftdoor=false;
     state.middledoor=false;
     state.rightdoor=false;
+    foxyKillTimer=0;
+    foxyTimer=10000;
     witheredfoxyTimer=0;
     witheredfoxy=false;
     windingTimer=0;
@@ -389,6 +391,8 @@ mainMenu.onClick(() => {
     state.leftdoor=false;
     state.middledoor=false;
     state.rightdoor=false;
+    foxyKillTimer=0;
+    foxyTimer=10000;
     witheredfoxyTimer=0;
     witheredfoxy=false;
     windingTimer=0;
@@ -423,6 +427,7 @@ function jumpscare(char){
     usageBars=null;
     marionette=null;
     gf=null;
+    foxy=null;
     kap.destroyAll("game");
     renderJumpscare();
 }
@@ -442,7 +447,7 @@ const positions = [
 ];
 
 const characters = [
-  { id: "foxy", ai: 0 }, // Timer starts at 10s and goes down by 1s every second when at camera 2 goes up by 5-(Ai/10s)/second
+  { id: "foxy", ai: 20 }, // Timer starts at 10s and goes down by 1s every second when at camera 2 goes up by 5-(Ai/10s)/second
   { id: "bonnie", ai: 0 }, // has 3 positions moves and between them every 11-13-(Ai/4)S and when at the Door the Killtimer is 3+(20-Ai)/5 Seconds
   { id: "freddy", ai: 0 }, // every  20-(Ai/2) seconds he does a laugh and depending on the pitch he goes to left,middle,right door
   { id: "chica", ai: 0 }, // has 3 positions and moves between them every 13-15-(Ai/4)S and when at the Door the Killtimer is 2.5+(20-Ai)/5 Seconds
@@ -455,11 +460,12 @@ const characters = [
 ];
 let seconds=0;
 let minutes=0;
-let foxyTimer = 100;
+let foxyTimer = 10000;
+let foxyKillTimer=0;
 let bonnieTimer=0;
 let chicaTimer=0;
 let freddyTimer=0;
-let funfoxyTimer=0;
+let funfoxyTimer=10000;
 let funfoxyStage = 0;
 let funfoxyDoor=0;
 let musicBox = 100;
@@ -691,6 +697,31 @@ kap.onUpdate(() => {
     }  
     if (goldenfreddyTimer>=1000 && goldenfreddy){
         jumpscare("Golden Freddy");
+    }
+});
+kap.onUpdate(() => { 
+    if (!inGame || getAi("foxy")===0) return;
+    foxy.z=0.5;
+    if (foxyTimer>10000){
+        foxyTimer=10000;
+    }
+    if (state.cam===0 && foxyTimer>0){
+        foxyTimer-=1000/60;
+    }
+    if (state.cam===2 && foxyTimer>0){
+        foxy.z=5;
+        foxyTimer+=(3000-getAi("foxy")*100)/60;
+    }
+    if (foxyTimer<0){
+        foxyKillTimer+=1000/60;
+    }
+    if (foxyKillTimer>==3000 && !state.middledoor){
+        jumpscare("Foxy");
+    }
+    if (foxyTimer<0 && foxyKillTimer>=3000 && state.middledoor){
+        foxyKillTimer=0;
+        foxyTimer=10000;
+        power-=5;
     }
 });
 document.addEventListener("keydown", (e) => {
