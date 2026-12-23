@@ -638,7 +638,7 @@ kap.onUpdate(() => {
         marionette.z=5;
     }
     
-    if (musicBoxTimer>=320-getAi("marionette")*10){
+    if (musicBoxTimer>=330-getAi("marionette")*10){
         musicBox--; 
         musicBoxTimer=0;
     }
