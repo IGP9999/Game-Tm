@@ -640,7 +640,7 @@ kap.onUpdate(() => {
     }
     
     if (musicBoxTimer>=320-getAi("marionette")*10){
-       musicBox--; 
+        musicBox--; 
         musicBoxTimer=0;
     }
     if (winding && state.cam===getPosition("marionette")){
