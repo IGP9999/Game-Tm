@@ -674,7 +674,7 @@ kap.onUpdate(() => {
         goldenfreddy=true; 
         goldenfreddySpawnTimer=0;
     }
-    if (goldenfreddy && state.mask){
+    if (goldenfreddy && (state.mask || state.cam!==0)){
         goldenfreddy=false;
         goldenfreddyTimer=0;
     }  
