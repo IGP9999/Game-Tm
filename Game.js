@@ -496,8 +496,10 @@ let heldKeys = new Set();
 kap.onUpdate(() => { 
     if (!inGame || getAi("witheredfoxy")===0 ) return;
     witheredfoxyTimer+=1000/60;
+    
     wf.z=2;
     if (witheredfoxyTimer>witheredfoxyWaitTimer && !witheredfoxy) {
+        witheredfoxyWaitTimer=Math.floor(Math.random()*8)*1000+17000-(getAi("witheredfoxy")*500);
         witheredfoxyTimer=0;
         witheredfoxy=true;
         const stage2 = getAsset("assets/placeholder2.png");
