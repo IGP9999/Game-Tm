@@ -448,7 +448,7 @@ const characters = [
   { id: "chica", ai: 20 }, // has 3 positions and moves between them every 11-13-(Ai/4)S and when at the Door the Killtimer is 2.5+(20-Ai)/5 Seconds
   { id: "funtimefoxy", ai: 0 }, // has 4 positions and moves between them every 7-10-(Ai/10) seconds and depending on what eye she has open she goes to the respective door.
   { id: "marionette", ai: 20 }, // has a music box that starts at 100 and drains one every 0.3-(Ai/200) seconds; and takes 2 seconds to wind up fully, and when wound up randomly teleports to one of the other two cameras
-  { id: "witheredfoxy", ai: 0 }, // every 17-25-(Ai/2) seconds he stands up and you have to flash him 7 times and the Kill timer is 3 seconds
+  { id: "witheredfoxy", ai: 20 }, // every 17-25-(Ai/2) seconds he stands up and you have to flash him 7 times and the Kill timer is 3 seconds
   { id: "lolbit", ai: 0 }, // every 30-40-(Ai/2) seconds she appears and you have to press lol to make her go away, doesn't jumpscare you just makes loud noises.
   { id: "goldenfreddy", ai: 20 }, // appears every 20-22)-(Ai/10)seconds and plays radio garble, you have 2 seconds to put on the mask else she jumpscares you. once you put on the mask you have to wait until she leaves, pauses camera animatronics when she appears. 
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
@@ -467,6 +467,7 @@ let musicBoxTimer=0;
 let windingTimer=0;
 let power = 100;
 let witheredfoxyTimer=0;
+let witheredfoxyWaitTimer=Math.floor(Math.random()*8)*1000+17000-(getAi("witheredfoxy")*500);
 let lolbitTimer=0;
 let goldenfreddySpawnTimer=0;
 let goldenfreddyTimer=0;
@@ -492,13 +493,11 @@ let challenges = {
   longnights: false
 };
 let heldKeys = new Set();
-let witheredfoxyWaitTime=Math.floor(Math.random()*8)*1000+17000-(getAi("witheredfoxy")*500);
 kap.onUpdate(() => { 
     if (!inGame || getAi("witheredfoxy")===0 ) return;
     witheredfoxyTimer+=1000/60;
-    witheredfoxyWaitTime=Math.floor(Math.random()*8000)+17000-(getAi("witheredfoxy")*500);
     wf.z=2;
-    if (witheredfoxyTimer>witheredfoxyWaitTime && !witheredfoxy) {
+    if (witheredfoxyTimer>witheredfoxyWaitTimer && !witheredfoxy) {
         witheredfoxyTimer=0;
         witheredfoxy=true;
         const stage2 = getAsset("assets/placeholder2.png");
