@@ -1020,7 +1020,7 @@ function renderGame() {
     const foxySrc = getAsset("assets/placeholder1.png");
     if (!foxy) {
         foxy = kap.add([
-            kap.sprite(wfSrc),
+            kap.sprite(foxySrc),
             kap.pos(500,300),
             kap.fixed(),
             kap.z(0.5),
