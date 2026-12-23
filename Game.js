@@ -602,22 +602,22 @@ kap.onUpdate(() => {
     usageBars.z=0.5;
     }
     if (powerDrain===1){
-    usageBars.z=5;
+    usageBars.z=6;
     const usage1 = getAsset("assets/usage1.png");
     usageBars.use(kap.sprite(usage1)); 
     }
     if (powerDrain===2){
-    usageBars.z=5;
+    usageBars.z=6;
     const usage2 = getAsset("assets/usage2.png");
     usageBars.use(kap.sprite(usage2)); 
     }
     if (powerDrain===3){
-    usageBars.z=5;
+    usageBars.z=6;
     const usage3 = getAsset("assets/usage3.png");
     usageBars.use(kap.sprite(usage3)); 
     }
     if (powerDrain===4){
-    usageBars.z=5;
+    usageBars.z=6;
     const usage4 = getAsset("assets/usage4.png");
     usageBars.use(kap.sprite(usage4)); 
     }
