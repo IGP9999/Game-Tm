@@ -651,7 +651,7 @@ kap.onUpdate(() => {
             changeMarionetteCam(getPosition("marionette"))
         }
     }
-    if (!winding || state.cam!==getPosition("")){
+    if (!winding || state.cam!==getPosition("marionette")){
      windingTimer=0;   
     }
     if (musicBox<=0){
