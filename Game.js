@@ -445,12 +445,12 @@ const characters = [
   { id: "foxy", ai: 0 }, // Timer starts at 10s and goes down by 1s every second when at camera 2 goes up by 5-(Ai/10s)/second
   { id: "bonnie", ai: 0 }, // has 3 positions moves and between them every 11-13-(Ai/4)S and when at the Door the Killtimer is 3+(20-Ai)/5 Seconds
   { id: "freddy", ai: 0 }, // every  20-(Ai/2) seconds he does a laugh and depending on the pitch he goes to left,middle,right door
-  { id: "chica", ai: 0 }, // has 3 positions and moves between them every 11-13-(Ai/4)S and when at the Door the Killtimer is 2.5+(20-Ai)/5 Seconds
+  { id: "chica", ai: 0 }, // has 3 positions and moves between them every 13-15-(Ai/4)S and when at the Door the Killtimer is 2.5+(20-Ai)/5 Seconds
   { id: "funtimefoxy", ai: 0 }, // has 4 positions and moves between them every 7-10-(Ai/10) seconds and depending on what eye she has open she goes to the respective door.
   { id: "marionette", ai: 0 }, // has a music box that starts at 100 and drains one every 0.3-(Ai/200) seconds; and takes 2 seconds to wind up fully, and when wound up randomly teleports to one of the other two cameras
   { id: "witheredfoxy", ai: 20 }, // every 17-25-(Ai/2) seconds he stands up and you have to flash him 7 times and the Kill timer is 3 seconds
   { id: "lolbit", ai: 0 }, // every 30-40-(Ai/2) seconds she appears and you have to press lol to make her go away, doesn't jumpscare you just makes loud noises.
-  { id: "goldenfreddy", ai: 0 }, // appears every 20-22)-(Ai/10)seconds and plays radio garble, you have 2 seconds to put on the mask else she jumpscares you. once you put on the mask you have to wait until she leaves, pauses camera animatronics when she appears. 
+  { id: "goldenfreddy", ai: 0 }, // appears every 10-15)-(Ai/4)seconds and plays radio garble, you have 2 seconds to put on the mask else she jumpscares you. once you put on the mask you have to wait until she leaves, pauses camera animatronics when she appears. 
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
 ];
 let seconds=0;
@@ -467,7 +467,10 @@ let musicBoxTimer=0;
 let windingTimer=0;
 let power = 100;
 let witheredfoxyTimer=0;
-let witheredfoxyWaitTimer=Math.floor(Math.random()*8)*1000+17000-(getAi("witheredfoxy")*500);
+let witheredfoxyWaitTimer=Math.floor(Math.random()*9)*1000+17000-(getAi("witheredfoxy")*500);
+let bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
+let chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+let goldenfreddyWaitTimer=Math.floor(Math.random()*6)*1000+10000-(getAi("goldenfreddy")*250);
 let lolbitTimer=0;
 let goldenfreddySpawnTimer=0;
 let goldenfreddyTimer=0;
@@ -499,7 +502,7 @@ kap.onUpdate(() => {
     
     wf.z=2;
     if (witheredfoxyTimer>witheredfoxyWaitTimer && !witheredfoxy) {
-        witheredfoxyWaitTimer=Math.floor(Math.random()*8)*1000+17000-(getAi("witheredfoxy")*500);
+        witheredfoxyWaitTimer=Math.floor(Math.random()*9)*1000+17000-(getAi("witheredfoxy")*500);
         witheredfoxyTimer=0;
         witheredfoxy=true;
         const stage2 = getAsset("assets/placeholder2.png");
@@ -519,22 +522,25 @@ kap.onUpdate(() => {
     if(state.cam!==1){
      bonnie.z=0.5;   
     }
-    if (bonnieTimer>13000-getAi("bonnie")*250 && getPosition("bonnie")===1) {
+    if (bonnieTimer>bonnieWaitTimer && getPosition("bonnie")===1) {
+        bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
         bonnieTimer=0;
         const stage2 = getAsset("assets/placeholder2.png");
         bonnie.use(kap.sprite(stage2));
         setPosition("bonnie",2);
     }
-    if (bonnieTimer>13000-getAi("bonnie")*250 && getPosition("bonnie")===2) {
+    if (bonnieTimer>bonnieWaitTimer && getPosition("bonnie")===2) {
+        bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
         bonnieTimer=0;
         const stage1 = getAsset("assets/placeholder1.png");
         bonnie.use(kap.sprite(stage1));
         setPosition("bonnie",3);   
     }
-    if (bonnieTimer>2500+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3 && !state.leftdoor) {
+    if (bonnieTimer>3000+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3 && !state.leftdoor) {
         jumpscare("Bonnie");
     }  
     if (getPosition("bonnie")===3 && state.leftdoor){
+        bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
         bonnieTimer=0;
         setPosition("bonnie",1)
     }
@@ -548,21 +554,24 @@ kap.onUpdate(() => {
     if(state.cam!==3){
      chica.z=0.5;
     }
-    if (chicaTimer>15000-getAi("chica")*250 && getPosition("chica")===1) {
+    if (chicaTimer>chicaWaitTimer && getPosition("chica")===1) {
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
         chicaTimer=0;
         const stage2 = getAsset("assets/placeholder2.png");
         chica.use(kap.sprite(stage2));
         setPosition("chica",2);
     }
-    if (chicaTimer>15000-getAi("chica")*250 && getPosition("chica")===2) {
+    if (chicaTimer>chicaWaitTimer && getPosition("chica")===2) {
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
         const stage1 = getAsset("assets/placeholder1.png");
         chica.use(kap.sprite(stage1));
         setPosition("chica",3);   
     }
-    if (chicaTimer>3000+(20-getAi("chica")*250) && getPosition("chica")===3 && !state.rightdoor) {
+    if (chicaTimer>2500+(20-getAi("chica")*250) && getPosition("chica")===3 && !state.rightdoor) {
         jumpscare("Chica");
     }
     if (getPosition("chica")===3 && state.rightdoor){
+       chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
        setPosition("chica",1);
        chicaTimer=0;
     }
@@ -671,7 +680,8 @@ kap.onUpdate(() => {
     if (state.cam===0 && goldenfreddy){
         gf.z=5;
     }
-    if (goldenfreddySpawnTimer>=10000-getAi("goldenfreddy")*250 && !goldenfreddy && state.cam===0){
+    if (goldenfreddySpawnTimer>=goldenfreddyWaitTimer && !goldenfreddy && state.cam===0){
+        goldenfreddyWaitTimer=Math.floor(Math.random()*6)*1000+10000-(getAi("goldenfreddy")*250);
         goldenfreddy=true; 
         goldenfreddySpawnTimer=0;
     }
