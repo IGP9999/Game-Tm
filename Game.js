@@ -644,8 +644,8 @@ kap.onUpdate(() => {
         musicBoxTimer=0;
     }
     if (winding && state.cam===getPosition("marionette")){
-        windingTimer+=1000/60
-        if (windingTimer>1500){
+        windingTimer+=1000/60;
+        if (windingTimer> 1500){
             windingTimer=0;
             musicBox=100;
             changeMarionetteCam(getPosition("marionette"))
