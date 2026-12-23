@@ -717,7 +717,7 @@ kap.onUpdate(() => {
     if (foxyTimer<0){
         foxyKillTimer+=1000/60;
     }
-    if (foxyKillTimer>==3000 && !state.middledoor){
+    if (foxyKillTimer>=3000 && !state.middledoor){
         jumpscare("Foxy");
     }
     if (foxyTimer<0 && foxyKillTimer>=3000 && state.middledoor){
