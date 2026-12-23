@@ -883,6 +883,7 @@ let bonnie=null;
 let chica=null;
 let marionette=null;
 let gf=null;
+let foxy=null;
 
 function renderGame() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
@@ -980,6 +981,16 @@ function renderGame() {
         wf = kap.add([
             kap.sprite(wfSrc),
             kap.pos(1100,500),
+            kap.fixed(),
+            kap.z(0.5),
+            "game",
+            ]);
+    }
+    const foxySrc = getAsset("assets/placeholder1.png");
+    if (!foxy) {
+        foxy = kap.add([
+            kap.sprite(wfSrc),
+            kap.pos(500,300),
             kap.fixed(),
             kap.z(0.5),
             "game",
