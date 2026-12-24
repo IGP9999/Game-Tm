@@ -882,16 +882,22 @@ kap.onUpdate(() => {
     }
 });
 kap.onUpdate(() => { 
-    if (!inGame && poweredout) return;
-    if (power<=0){
+    if (poweredout) return;
     const sound= getAsset("assets/sfx/powerout.wav");
     kap.play(sound);
     poweredout=true;
+});
+kap.onUpdate(() => { 
+    if (!inGame) return;
+    if (power<=0){
+    power=0;
     state.flashlight=false;
     state.mask=false;
     state.leftdoor=false
     state.cam=0;
     cam.z=0.5;
+    flashlight.z=0.5;
+    mask.z=0.5;
     const middleclosed = getAsset("assets/middledoorClosed.png");
     middledoor.use(kap.sprite(middleclosed));
     const leftclosed = getAsset("assets/leftdoorClosed.png");
