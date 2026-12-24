@@ -1087,14 +1087,14 @@ document.addEventListener("keydown", (e) => {
         const closed = getAsset("assets/middledoorClosed.png");
         middledoor.use(kap.sprite(closed));
         const sound= getAsset("assets/sfx/door.wav")
-        kap.play(sound);
+        kap.play(sound,{volume: 0.5});
       }
       else {
         powerDrain--;
           const open = getAsset("assets/middledoorOpen.png");
           middledoor.use(kap.sprite(open));
           const sound= getAsset("assets/sfx/door.wav")
-          kap.play(sound);
+          kap.play(sound,{volume: 0.5});
       } 
     }
     if (e.key === "a") {
@@ -1105,14 +1105,14 @@ document.addEventListener("keydown", (e) => {
         const closed = getAsset("assets/leftdoorClosed.png");
         leftdoor.use(kap.sprite(closed));
         const sound= getAsset("assets/sfx/door.wav")
-        kap.play(sound);
+        kap.play(sound,{volume: 0.5});
       }
       else {
         powerDrain--;
         const open = getAsset("assets/leftdoorOpen.png");
         leftdoor.use(kap.sprite(open));
         const sound= getAsset("assets/sfx/door.wav")
-        kap.play(sound);
+        kap.play(sound,{volume: 0.5});
       } 
     }
     if (e.key === "s") {
@@ -1146,14 +1146,14 @@ document.addEventListener("keydown", (e) => {
         const closed = getAsset("assets/rightdoorClosed.png");
         rightdoor.use(kap.sprite(closed));
         const sound= getAsset("assets/sfx/door.wav")
-        kap.play(sound);
+        kap.play(sound,{volume: 0.5});
       }
       else {
         powerDrain--;
         const open = getAsset("assets/rightdoorOpen.png");
         rightdoor.use(kap.sprite(open));
         const sound= getAsset("assets/sfx/door.wav")
-        kap.play(sound);
+        kap.play(sound,{volume: 0.5});
       } 
     }
     if (e.key === "c") {
