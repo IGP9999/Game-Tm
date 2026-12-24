@@ -1074,21 +1074,21 @@ document.addEventListener("keydown", (e) => {
       winding=true;
     }
     if (e.key === "1") {
-     if (state.cam>0){
+     if (state.cam>0 && state.cam!==1){
       changeCamera(1);
       const sound= getAsset("assets/sfx/blip.wav");
       kap.play(sound);
      }
     }
     if (e.key === "2") {
-      if (state.cam>0){
+      if (state.cam>0 && state.cam!==2){
       changeCamera(2);
       const sound= getAsset("assets/sfx/blip.wav");
       kap.play(sound);
      }
     }
     if (e.key === "3") {
-      if (state.cam>0){
+      if (state.cam>0 && state.cam!==3){
       changeCamera(3);
       const sound= getAsset("assets/sfx/blip.wav");
       kap.play(sound);
