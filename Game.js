@@ -767,8 +767,10 @@ let challenges = {
 let heldKeys = new Set();
 kap.onUpdate(() => { 
     if (!inCustomNight) return;
+    if (inCustomNight){
     kap.destroyAll("customnight")
     renderCustomNight();
+    }
 });
 kap.onUpdate(() => { 
     if (!inGame || getAi("witheredfoxy")===0 ) return;
