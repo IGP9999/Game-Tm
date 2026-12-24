@@ -59,14 +59,32 @@ function renderCustomNightBackground(){
    }
 }
 function renderCustomNight(){
+    const setall0= kap.add([
+    kap.text("Set All 0", {size: 30, font: "VCR"}),
+    kap.pos(1140, 30),
+    kap.color(94,92,92),
+    kap.fixed(),
+    kap.z(2),
+    kap.area(),
+    "customnight",
+    ]); 
+    const setall20= kap.add([
+    kap.text("Set All 20", {size: 30, font: "VCR"}),
+    kap.pos(1140, 120),
+    kap.color(94,92,92),
+    kap.fixed(),
+    kap.z(2),
+    "customnight",
+    ]); 
     const hardmodetext= kap.add([
     kap.text("Hardmode:off", {size: 30, font: "VCR"}),
     kap.pos(90, 80),
     kap.color(94,92,92),
     kap.fixed(),
     kap.z(2),
+    kap.area(),
     "customnight",
-    ]); 
+    ]);
     const longnightstext= kap.add([
     kap.text("Long Nights:off", {size: 27, font: "VCR"}),
     kap.pos(440, 80),
@@ -471,6 +489,30 @@ const customnightStartText= kap.add([
         increaseAi("omc",1);
         const sound= getAsset("assets/sfx/blip.wav");
         kap.play(sound);
+    });
+    setall0.onClick(() => {
+        setAi("foxy",0);
+        setAi("bonnie",0);
+        setAi("freddy",0);
+        setAi("chica",0);
+        setAi("funtimefoxy",0);
+        setAi("marionette",0);
+        setAi("witheredfoxy",0);
+        setAi("lolbit",0);
+        setAi("goldenfreddy",0);
+        setAi("omc",0);
+    });
+    setall20.onClick(() => {
+        setAi("foxy",20);
+        setAi("bonnie",20);
+        setAi("freddy",20);
+        setAi("chica",20);
+        setAi("funtimefoxy",20);
+        setAi("marionette",20);
+        setAi("witheredfoxy",20);
+        setAi("lolbit",20);
+        setAi("goldenfreddy",20);
+        setAi("omc",20);
     });
     customnightStartText.onClick(() => {
     inGame=true;
