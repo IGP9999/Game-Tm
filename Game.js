@@ -923,11 +923,11 @@ kap.onUpdate(() => {
 });
 kap.onUpdate(() => { 
     if (poweredout) return;
-    if (power===0){
+    if (power<0){
       const sound= getAsset("assets/sfx/powerdown.wav");
       kap.play(sound);
+      poweredout=true;
     }
-    poweredout=true;
 });
 kap.onUpdate(() => { 
     if (!inGame) return;
