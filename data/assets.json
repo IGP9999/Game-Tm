@@ -71,7 +71,7 @@
   },
   { 
     "type": "sound",
-    "name": "powerout",
+    "name": "poweroutage",
     "src": "assets/sfx/powerout.wav"
   },
   { 
