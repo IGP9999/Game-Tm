@@ -375,100 +375,102 @@ const customnightStartText= kap.add([
     foxydecreaseAi.onClick(() => {
         increaseAi("foxy",-1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     foxyincreaseAi.onClick(() => {
         increaseAi("foxy",1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     bonniedecreaseAi.onClick(() => {
         increaseAi("bonnie",-1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     bonnieincreaseAi.onClick(() => {
         increaseAi("bonnie",1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     freddydecreaseAi.onClick(() => {
         increaseAi("freddy",-1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     freddyincreaseAi.onClick(() => {
         increaseAi("freddy",1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     chicadecreaseAi.onClick(() => {
         increaseAi("chica",-1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     chicaincreaseAi.onClick(() => {
         increaseAi("chica",1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     funtimefoxydecreaseAi.onClick(() => {
         increaseAi("funtimefoxy",-1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     funtimefoxyincreaseAi.onClick(() => {
         increaseAi("funtimefoxy",1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     marionettedecreaseAi.onClick(() => {
         increaseAi("marionette",-1);
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
     });
     marionetteincreaseAi.onClick(() => {
         increaseAi("marionette",1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     witheredfoxydecreaseAi.onClick(() => {
         increaseAi("witheredfoxy",-1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     witheredfoxyincreaseAi.onClick(() => {
         increaseAi("witheredfoxy",1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     lolbitdecreaseAi.onClick(() => {
         increaseAi("lolbit",-1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     lolbitincreaseAi.onClick(() => {
         increaseAi("lolbit",1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     goldenfreddydecreaseAi.onClick(() => {
         increaseAi("goldenfreddy",-1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     goldenfreddyincreaseAi.onClick(() => {
         increaseAi("goldenfreddy",1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     omcdecreaseAi.onClick(() => {
         increaseAi("omc",-1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     omcincreaseAi.onClick(() => {
         increaseAi("omc",1);
         const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+        kap.play(sound);
     });
     customnightStartText.onClick(() => {
     inGame=true;
@@ -921,6 +923,10 @@ kap.onUpdate(() => {
 });
 kap.onUpdate(() => { 
     if (poweredout) return;
+    if (power===0){
+      const sound= getAsset("assets/sfx/powerdown.wav");
+      kap.play(sound);
+    }
     poweredout=true;
 });
 kap.onUpdate(() => { 
