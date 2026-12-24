@@ -44,7 +44,7 @@ kap.onLoad(() => {
     renderMenu();
 });
 let customnight=null;
-function rendercustomnight(){
+function renderCustomNight(){
     const customnightSrc = getAsset("assets/customnightMenu.png");
     if (!customnight) {
         customnight = kap.add([
@@ -55,7 +55,7 @@ function rendercustomnight(){
             "customnight",
             ]);
     }
-const hardmodetext= kap.add([
+    const hardmodetext= kap.add([
     kap.text("Hardmode:off", {size: 30, font: "VCR"}),
     kap.pos(90, 80),
     kap.color(94,92,92),
@@ -63,8 +63,7 @@ const hardmodetext= kap.add([
     kap.z(2),
     "customnight",
     ]); 
-
-const longnightstext= kap.add([
+    const longnightstext= kap.add([
     kap.text("Long Nights:off", {size: 27, font: "VCR"}),
     kap.pos(440, 80),
     kap.color(94,92,92),
@@ -169,8 +168,269 @@ const customnightStartText= kap.add([
     kap.area(),
     "customnight",
     ]);
+    const foxydecreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(71, 308),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const foxyincreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(171, 308),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const bonniedecreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(271, 308),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const bonnieincreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(371, 308),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const freddydecreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(471, 308),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const freddyincreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(571, 308),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const chicadecreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(671, 308),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const chicaincreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(771, 308),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const funtimefoxydecreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(871, 308),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const funtimefoxyincreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(971, 308),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const marionettedecreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(71, 485),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const marionetteincreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(171, 485),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const witheredfoxydecreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(271, 485),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const witheredfoxyincreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(371, 485),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const lolbitdecreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(471, 485),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const lolbitincreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(571, 485),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const goldenfreddydecreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(671, 485),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const goldenfreddyincreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(771, 485),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const omcdecreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(871, 485),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    const omcincreaseAi= kap.add([
+    kap.rect(55,36),
+    kap.pos(971, 485),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+    foxydecreaseAi.onClick(() => {
+        increaseAi("foxy",-1);
+    });
+    foxyincreaseAi.onClick(() => {
+        increaseAi("foxy",1);
+    });
+    bonniedecreaseAi.onClick(() => {
+        increaseAi("bonnie",-1);
+    });
+    bonnieincreaseAi.onClick(() => {
+        increaseAi("bonnie",1);
+    });
+    freddydecreaseAi.onClick(() => {
+        increaseAi("freddy",-1);
+    });
+    freddyincreaseAi.onClick(() => {
+        increaseAi("freddy",1);
+    });
+    chicadecreaseAi.onClick(() => {
+        increaseAi("chica",-1);
+    });
+    chicaincreaseAi.onClick(() => {
+        increaseAi("chica",1);
+    });
+    funtimefoxydecreaseAi.onClick(() => {
+        increaseAi("funtimefoxy",-1);
+    });
+    funtimefoxyincreaseAi.onClick(() => {
+        increaseAi("funtimefoxy",1);
+    });
+    marionettedecreaseAi.onClick(() => {
+        increaseAi("marionette",-1);
+    });
+    marionetteincreaseAi.onClick(() => {
+        increaseAi("marionette",1);
+    });
+    witheredfoxydecreaseAi.onClick(() => {
+        increaseAi("witheredfoxy",-1);
+    });
+    witheredfoxyincreaseAi.onClick(() => {
+        increaseAi("witheredfoxy",1);
+    });
+    lolbitdecreaseAi.onClick(() => {
+        increaseAi("lolbit",-1);
+    });
+    lolbitincreaseAi.onClick(() => {
+        increaseAi("lolbit",1);
+    });
+    goldenfreddydecreaseAi.onClick(() => {
+        increaseAi("goldenfreddy",-1);
+    });
+    goldenfreddyincreaseAi.onClick(() => {
+        increaseAi("goldenfreddy",1);
+    });
+    omcdecreaseAi.onClick(() => {
+        increaseAi("omc",-1);
+    });
+    omcincreaseAi.onClick(() => {
+        increaseAi("omc",1);
+    });
     customnightStartText.onClick(() => {
     inGame=true;
+    inCustomNight=false;
     kap.destroyAll("customnight");
     renderGame();
     renderPower();
@@ -248,7 +508,7 @@ continuee.onClick(() => {
 custom.onClick(() => {
     inMenu = false;
     kap.destroyAll("menu");
-    rendercustomnight();
+    renderCustomNight();
 });
     
 }
@@ -487,6 +747,7 @@ let winding=false;
 let powerDrain = 0;
 let musicBoxDrain = 0;
 let inGame = false;
+let inCustomNight = false;
 let flashCounter=0;
 let fishPosition=1;
 const state = {
@@ -504,6 +765,11 @@ let challenges = {
   longnights: false
 };
 let heldKeys = new Set();
+kap.onUpdate(() => { 
+    if (!inCustomNight) return;
+    kap.destroyAll("customnight")
+    renderCustomNight();
+});
 kap.onUpdate(() => { 
     if (!inGame || getAi("witheredfoxy")===0 ) return;
     witheredfoxyTimer+=1000/60;
