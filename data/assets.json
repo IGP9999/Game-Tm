@@ -71,8 +71,8 @@
   },
   { 
     "type": "sound",
-    "name": "poweroutage",
-    "src": "assets/sfx/powerout.wav"
+    "name": "powerdown",
+    "src": "assets/sfx/powerdown.wav"
   },
   { 
     "type": "sound",
