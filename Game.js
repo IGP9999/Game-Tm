@@ -800,11 +800,11 @@ kap.onUpdate(() => {
 kap.onUpdate(() => { 
     if (!inGame || getAi("bonnie")===0 ) return;
     bonnieTimer+=1000/60;
-    if (state.cam===1 && getPosition("bonnie")<3){
-     bonnie.z=5;   
-    }
     if(state.cam!==1 || getPosition("bonnie")===3){
      bonnie.z=0.5;   
+    }
+    if (state.cam===1 && getPosition("bonnie")<3){
+     bonnie.z=5;   
     }
     if (bonnieTimer>bonnieWaitTimer && getPosition("bonnie")===1) {
         bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
@@ -818,6 +818,7 @@ kap.onUpdate(() => {
         bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
         bonnie.pos=kap.vec2(100,490);
         bonnieTimer=0;
+        bonnie.z=0.5
         const stage1 = getAsset("assets/placeholder1.png");
         bonnie.use(kap.sprite(stage1));
         setPosition("bonnie",3);   
@@ -834,12 +835,12 @@ kap.onUpdate(() => {
 kap.onUpdate(() => { 
     if (!inGame || getAi("chica")===0 ) return;
     chicaTimer+=1000/60;
-    if (state.cam===3 && getPosition("chica")<3){
-     chica.z=5;   
-    }  
     if(state.cam!==3 || getPosition("chica")==3){
      chica.z=0.5;
     }
+    if (state.cam===3 && getPosition("chica")<3){
+     chica.z=5;   
+    }  
     if (chicaTimer>chicaWaitTimer && getPosition("chica")===1) {
         chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
         chica.pos=kap.vec2(100,490);
@@ -850,6 +851,7 @@ kap.onUpdate(() => {
     }
     if (chicaTimer>chicaWaitTimer && getPosition("chica")===2) {
         chica.pos=kap.vec2(1100,490);
+        chica.z=0.5
         chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
         const stage1 = getAsset("assets/placeholder1.png");
         chica.use(kap.sprite(stage1));
