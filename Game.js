@@ -933,6 +933,7 @@ kap.onUpdate(() => {
     if (!inGame) return;
     if (power<=0){
     power=0;
+    powerDrain=0;
     state.flashlight=false;
     state.mask=false;
     state.leftdoor=false
@@ -946,9 +947,8 @@ kap.onUpdate(() => {
     leftdoor.use(kap.sprite(leftclosed));
     const rightclosed = getAsset("assets/rightdoorClosed.png");
     rightdoor.use(kap.sprite(rightclosed));
-    powerDrain=0;
     }
-    if (powerDrain>0){
+    if (powerDrain>=0){
     power-=powerDrain/120;
     kap.destroyAll("power");
     renderPower();
