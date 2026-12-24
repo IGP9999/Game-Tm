@@ -1100,12 +1100,12 @@ document.addEventListener("keydown", (e) => {
       if (state.mask){
         mask.z=3.5;
         const sound= getAsset("assets/sfx/maskon.wav");
-        kap.play(sound,{volume: 0.5});
+        kap.play(sound,{volume: 0.3});
       }
       else{
         mask.z=0.5;
         const sound= getAsset("assets/sfx/maskoff.wav");
-        kap.play(sound,{volume: 0.5});
+        kap.play(sound,{volume: 0.3});
       }
     }
     if (e.key === "e" && state.cam===0) {
