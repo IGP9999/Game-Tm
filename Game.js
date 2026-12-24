@@ -616,6 +616,7 @@ function renderJumpscare(){
 retry.onClick(() => {
     kap.destroyAll("jumpscare");
     inGame=true;
+    poweredout=false;
     flashCounter=0;
     power=100;
     seconds=0;
@@ -647,6 +648,7 @@ retry.onClick(() => {
     renderGame();
 });
 mainMenu.onClick(() => {
+    poweredout=false;
     kap.destroyAll("jumpscare");
     inMenu=true;
     flashCounter=0;
@@ -753,6 +755,7 @@ let goldenfreddyTimer=0;
 let omcTimer=0;
 let winding=false;
 let powerDrain = 0;
+let poweredout=false;
 let musicBoxDrain = 0;
 let inGame = false;
 let inCustomNight = false;
@@ -875,8 +878,11 @@ kap.onUpdate(() => {
     }
 });
 kap.onUpdate(() => { 
-    if (!inGame) return;
+    if (!inGame && poweredout) return;
     if (power<=0){
+    const sound= getAsset("assets/sfx/powerout.wav");
+    kap.play(sound);
+    poweredout=true;
     state.flashlight=false;
     state.mask=false;
     state.leftdoor=false
@@ -1033,9 +1039,13 @@ document.addEventListener("keydown", (e) => {
       state.mask=!state.mask;
       if (state.mask){
         mask.z=3.5;
+        const sound= getAsset("assets/sfx/maskon.wav")
+        kap.play(sound);
       }
       else{
         mask.z=0.5;
+        const sound= getAsset("assets/sfx/maskoff.wav")
+        kap.play(sound);
       }
     }
     if (e.key === "e" && state.cam===0) {
@@ -1046,6 +1056,8 @@ document.addEventListener("keydown", (e) => {
       state.flashlight=true;
       flashlight.z=3;
       powerDrain++;
+      const sound= getAsset("assets/sfx/flashlight.wav")
+      kap.play(sound);
        }
       if(flashCounter>=7){
         const stage1 = getAsset("assets/placeholder1.png");
@@ -1060,13 +1072,17 @@ document.addEventListener("keydown", (e) => {
       state.middledoor=!state.middledoor;
       if (state.middledoor){
         powerDrain++;
-          const closed = getAsset("assets/middledoorClosed.png");
-          middledoor.use(kap.sprite(closed));
+        const closed = getAsset("assets/middledoorClosed.png");
+        middledoor.use(kap.sprite(closed));
+        const sound= getAsset("assets/sfx/door.wav")
+        kap.play(sound);
       }
       else {
         powerDrain--;
           const open = getAsset("assets/middledoorOpen.png");
           middledoor.use(kap.sprite(open));
+          const sound= getAsset("assets/sfx/door.wav")
+          kap.play(sound);
       } 
     }
     if (e.key === "a") {
@@ -1076,11 +1092,15 @@ document.addEventListener("keydown", (e) => {
         powerDrain++;
         const closed = getAsset("assets/leftdoorClosed.png");
         leftdoor.use(kap.sprite(closed));
+        const sound= getAsset("assets/sfx/door.wav")
+        kap.play(sound);
       }
       else {
         powerDrain--;
         const open = getAsset("assets/leftdoorOpen.png");
         leftdoor.use(kap.sprite(open));
+        const sound= getAsset("assets/sfx/door.wav")
+        kap.play(sound);
       } 
     }
     if (e.key === "s") {
@@ -1096,8 +1116,12 @@ document.addEventListener("keydown", (e) => {
       }
       mask.z=0.5;
       changeCamera(state.lastcam);
+      const sound= getAsset("assets/sfx/cam.wav")
+      kap.play(sound);
      }
      else {
+      const sound= getAsset("assets/sfx/cam.wav")
+      kap.play(sound);
       state.cam=0; 
       cam.z=0.5;
      }
@@ -1109,11 +1133,15 @@ document.addEventListener("keydown", (e) => {
         powerDrain++;
         const closed = getAsset("assets/rightdoorClosed.png");
         rightdoor.use(kap.sprite(closed));
+        const sound= getAsset("assets/sfx/door.wav")
+        kap.play(sound);
       }
       else {
         powerDrain--;
         const open = getAsset("assets/rightdoorOpen.png");
         rightdoor.use(kap.sprite(open));
+        const sound= getAsset("assets/sfx/door.wav")
+        kap.play(sound);
       } 
     }
     if (e.key === "c") {
