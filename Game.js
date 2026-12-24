@@ -55,6 +55,7 @@ function renderCustomNightBackground(){
         "customnightBackground",
         ]);
     
+   }
 }
 function renderCustomNight(){
     const hardmodetext= kap.add([
