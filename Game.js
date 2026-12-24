@@ -74,6 +74,7 @@ function renderCustomNight(){
     kap.color(94,92,92),
     kap.fixed(),
     kap.z(2),
+    kap.area(),
     "customnight",
     ]); 
     const hardmodetext= kap.add([
@@ -91,6 +92,7 @@ function renderCustomNight(){
     kap.color(94,92,92),
     kap.fixed(),
     kap.z(2),
+    kap.area(),
     "customnight",
     ]); 
 const aggressivetext= kap.add([
@@ -99,6 +101,7 @@ const aggressivetext= kap.add([
     kap.color(94,92,92),
     kap.fixed(),
     kap.z(2),
+    kap.area(),
     "customnight",
     ]);
   const foxyaitext= kap.add([
