@@ -6,6 +6,11 @@
   },
   { 
     "type": "sound",
+    "name": "ambiance",
+    "src": "assets/sfx/blip.wav"
+  },
+  { 
+    "type": "sound",
     "name": "bonk",
     "src": "assets/sfx/bonk.wav"
   },
