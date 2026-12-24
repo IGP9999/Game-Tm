@@ -435,7 +435,7 @@ const customnightStartText= kap.add([
     inGame=true;
     inCustomNight=false;
     kap.destroyAll("customnight");
-    kap.destroyAll("customnightBackground");
+    customnight.z=0.5;
     renderGame();
     renderPower();
     });
@@ -515,6 +515,7 @@ custom.onClick(() => {
     kap.destroyAll("menu");
     renderCustomNight();
     renderCustomNightBackground();
+    customnight.z=2
 });
     
 }
