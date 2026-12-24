@@ -1,5 +1,80 @@
 [
   { 
+    "type": "sound",
+    "name": "ambiance",
+    "src": "assets/sfx/ambiance.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "bonk",
+    "src": "assets/sfx/bonk.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "cam",
+    "src": "assets/sfx/cam.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "door",
+    "src": "assets/sfx/door.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "fl",
+    "src": "assets/sfx/flashlight.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "freddylaugh",
+    "src": "assets/sfx/freddylaugh.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "freddylaughLow",
+    "src": "assets/sfx/freddylaughLow.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "freddylaughHigh",
+    "src": "assets/sfx/freddylaughHigh.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "lolbitnoise",
+    "src": "assets/sfx/lolbit.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "maskoff",
+    "src": "assets/sfx/maskoff.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "maskon",
+    "src": "assets/sfx/maskon.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "musicbox",
+    "src": "assets/sfx/musicbox.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "omcerror",
+    "src": "assets/sfx/omc.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "powerout",
+    "src": "assets/sfx/powerout.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "winner",
+    "src": "assets/sfx/winner.wav"
+  },
+  { 
     "type": "sprite",
     "name": "leftClosed",
     "src": "assets/leftdoorClosed.png"
