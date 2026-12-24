@@ -51,6 +51,7 @@ function renderCustomNightBackground(){
         kap.sprite(customnightSrc),
         kap.pos(0,0),
         kap.fixed(),
+        kap.opacity(1),
         kap.z(2),
         "customnightBackground",
         ]);
@@ -435,7 +436,7 @@ const customnightStartText= kap.add([
     inGame=true;
     inCustomNight=false;
     kap.destroyAll("customnight");
-    customnight.z=0.5;
+    customnight.opacity=0;
     renderGame();
     renderPower();
     });
@@ -515,7 +516,7 @@ custom.onClick(() => {
     kap.destroyAll("menu");
     renderCustomNight();
     renderCustomNightBackground();
-    customnight.z=2
+    customnight.opacity=1;
 });
     
 }
