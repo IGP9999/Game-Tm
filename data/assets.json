@@ -1,8 +1,8 @@
 [
   { 
     "type": "sound",
-    "name": "ambiance",
-    "src": "assets/sfx/ambiance.wav"
+    "name": "ambience",
+    "src": "assets/sfx/ambience.wav"
   },
   { 
     "type": "sound",
