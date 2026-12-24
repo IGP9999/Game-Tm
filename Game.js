@@ -44,16 +44,19 @@ kap.onLoad(() => {
     renderMenu();
 });
 let customnight=null;
-function renderCustomNight(){
+function renderCustomNightBackground(){
     const customnightSrc = getAsset("assets/customnightMenu.png");
     if (!customnight) {
         customnight = kap.add([
-            kap.sprite(customnightSrc),
-            kap.pos(0,0),
-            kap.fixed(),
-            kap.z(2),
-            "customnight",
-            ]);
+        kap.sprite(customnightSrc),
+        kap.pos(0,0),
+        kap.fixed(),
+        kap.z(2),
+        "customnightBackground",
+        ]);
+    
+}
+function renderCustomNight(){
     }
     const hardmodetext= kap.add([
     kap.text("Hardmode:off", {size: 30, font: "VCR"}),
@@ -432,6 +435,7 @@ const customnightStartText= kap.add([
     inGame=true;
     inCustomNight=false;
     kap.destroyAll("customnight");
+    kap.destroyAll("customnightBackground");
     renderGame();
     renderPower();
     });
@@ -510,6 +514,7 @@ custom.onClick(() => {
     inCustomNight=true;
     kap.destroyAll("menu");
     renderCustomNight();
+    renderCustomNightBackground();
 });
     
 }
