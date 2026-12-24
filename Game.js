@@ -374,63 +374,101 @@ const customnightStartText= kap.add([
     ]);
     foxydecreaseAi.onClick(() => {
         increaseAi("foxy",-1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     foxyincreaseAi.onClick(() => {
         increaseAi("foxy",1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     bonniedecreaseAi.onClick(() => {
         increaseAi("bonnie",-1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     bonnieincreaseAi.onClick(() => {
         increaseAi("bonnie",1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     freddydecreaseAi.onClick(() => {
         increaseAi("freddy",-1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     freddyincreaseAi.onClick(() => {
         increaseAi("freddy",1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     chicadecreaseAi.onClick(() => {
         increaseAi("chica",-1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     chicaincreaseAi.onClick(() => {
         increaseAi("chica",1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     funtimefoxydecreaseAi.onClick(() => {
         increaseAi("funtimefoxy",-1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     funtimefoxyincreaseAi.onClick(() => {
         increaseAi("funtimefoxy",1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     marionettedecreaseAi.onClick(() => {
         increaseAi("marionette",-1);
     });
     marionetteincreaseAi.onClick(() => {
         increaseAi("marionette",1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     witheredfoxydecreaseAi.onClick(() => {
         increaseAi("witheredfoxy",-1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     witheredfoxyincreaseAi.onClick(() => {
         increaseAi("witheredfoxy",1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     lolbitdecreaseAi.onClick(() => {
         increaseAi("lolbit",-1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     lolbitincreaseAi.onClick(() => {
         increaseAi("lolbit",1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     goldenfreddydecreaseAi.onClick(() => {
         increaseAi("goldenfreddy",-1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     goldenfreddyincreaseAi.onClick(() => {
         increaseAi("goldenfreddy",1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     omcdecreaseAi.onClick(() => {
         increaseAi("omc",-1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     omcincreaseAi.onClick(() => {
         increaseAi("omc",1);
+        const sound= getAsset("assets/sfx/blip.wav");
+      kap.play(sound);
     });
     customnightStartText.onClick(() => {
     inGame=true;
@@ -1034,21 +1072,21 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "1") {
      if (state.cam>0){
       changeCamera(1);
-      const sound= getAsset("assets/sfx/blip.wav")
+      const sound= getAsset("assets/sfx/blip.wav");
       kap.play(sound);
      }
     }
     if (e.key === "2") {
       if (state.cam>0){
       changeCamera(2);
-      const sound= getAsset("assets/sfx/blip.wav")
+      const sound= getAsset("assets/sfx/blip.wav");
       kap.play(sound);
      }
     }
     if (e.key === "3") {
       if (state.cam>0){
       changeCamera(3);
-      const sound= getAsset("assets/sfx/blip.wav")
+      const sound= getAsset("assets/sfx/blip.wav");
       kap.play(sound);
      }
     }
