@@ -57,7 +57,6 @@ function renderCustomNightBackground(){
     
 }
 function renderCustomNight(){
-    }
     const hardmodetext= kap.add([
     kap.text("Hardmode:off", {size: 30, font: "VCR"}),
     kap.pos(90, 80),
