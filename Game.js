@@ -800,10 +800,10 @@ kap.onUpdate(() => {
 kap.onUpdate(() => { 
     if (!inGame || getAi("bonnie")===0 ) return;
     bonnieTimer+=1000/60;
-    if (state.cam===1 && getPosition("bonnie")!==3){
+    if (state.cam===1 && getPosition("bonnie")<3){
      bonnie.z=5;   
     }
-    if(state.cam!==1){
+    if(state.cam!==1 || getPosition("bonnie")===3)){
      bonnie.z=0.5;   
     }
     if (bonnieTimer>bonnieWaitTimer && getPosition("bonnie")===1) {
@@ -834,10 +834,10 @@ kap.onUpdate(() => {
 kap.onUpdate(() => { 
     if (!inGame || getAi("chica")===0 ) return;
     chicaTimer+=1000/60;
-    if (state.cam===3 && getPosition("chica")!==3){
+    if (state.cam===3 && getPosition("chica")<3){
      chica.z=5;   
     }  
-    if(state.cam!==3){
+    if(state.cam!==3 || getPosition("chica")==3)){
      chica.z=0.5;
     }
     if (chicaTimer>chicaWaitTimer && getPosition("chica")===1) {
@@ -1393,7 +1393,7 @@ function setAi(char, x){
   } 
 }
 function getPosition(char) {
-  for (let i = 0; i < positions.length; i++) {
+  for (let i = 0; i < .length; i++) {
    if (positions[i].id === char) {
     const position = positions[i].position
     return position;
