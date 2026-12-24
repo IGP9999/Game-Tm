@@ -1100,12 +1100,12 @@ document.addEventListener("keydown", (e) => {
       if (state.mask){
         mask.z=3.5;
         const sound= getAsset("assets/sfx/maskon.wav");
-        kap.play(sound);
+        kap.play(sound,{volume: 0.5});
       }
       else{
         mask.z=0.5;
         const sound= getAsset("assets/sfx/maskoff.wav");
-        kap.play(sound);
+        kap.play(sound,{volume: 0.5});
       }
     }
     if (e.key === "e" && state.cam===0) {
@@ -1177,11 +1177,11 @@ document.addEventListener("keydown", (e) => {
       mask.z=0.5;
       changeCamera(state.lastcam);
       const sound= getAsset("assets/sfx/cam.wav");
-      kap.play(sound);
+      kap.play(sound,{volume: 0.5});
      }
      else {
       const sound= getAsset("assets/sfx/cam.wav");
-      kap.play(sound);
+      kap.play(sound,{volume: 0.5});
       state.cam=0; 
       cam.z=0.5;
      }
