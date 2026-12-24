@@ -831,6 +831,8 @@ kap.onUpdate(() => {
     }  
     if (getPosition("bonnie")===3 && state.leftdoor){
         bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
+        const sound= getAsset("assets/sfx/bonk.wav")
+        kap.play(sound);
         bonnieTimer=0;
         setPosition("bonnie",1)
     }
@@ -865,6 +867,8 @@ kap.onUpdate(() => {
     }
     if (getPosition("chica")===3 && state.rightdoor){
        chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+       const sound= getAsset("assets/sfx/bonk.wav")
+       kap.play(sound);
        setPosition("chica",1);
        chicaTimer=0;
     }
@@ -1010,6 +1014,8 @@ kap.onUpdate(() => {
     }
     if (foxyTimer<0 && foxyKillTimer>=3000 && state.middledoor){
         foxyKillTimer=0;
+        const sound= getAsset("assets/sfx/bonk.wav")
+        kap.play(sound);
         foxyTimer=10000;
         power-=5;
     }
@@ -1022,16 +1028,22 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "1") {
      if (state.cam>0){
       changeCamera(1);
+      const sound= getAsset("assets/sfx/blip.wav")
+      kap.play(sound);
      }
     }
     if (e.key === "2") {
       if (state.cam>0){
       changeCamera(2);
+      const sound= getAsset("assets/sfx/blip.wav")
+      kap.play(sound);
      }
     }
     if (e.key === "3") {
       if (state.cam>0){
       changeCamera(3);
+      const sound= getAsset("assets/sfx/blip.wav")
+      kap.play(sound);
      }
     }
     if (e.key === "q" && state.cam===0) {
