@@ -666,55 +666,55 @@ function changeMarionetteCam(n){
 function renderMusicBox(){
     const musicboxrect= kap.add([
     kap.rect(musicBox*2,30),
-    kap.pos(10, 85),
-    kap.color(255,255,255),
+    kap.pos(10, 45),
+    kap.color(200,200,200),
     kap.fixed(),
     kap.z(5),
     "marionette",
     ]);
     const musicboxrecttop= kap.add([
     kap.rect(210,5),
-    kap.pos(5, 80),
-    kap.color(255,255,255),
+    kap.pos(5, 40),
+    kap.color(200,200,200),
     kap.fixed(),
     kap.z(5),
     "marionette",
     ]);
     const musicboxrectbottom= kap.add([
     kap.rect(210,5),
-    kap.pos(5, 115),
-    kap.color(255,255,255),
+    kap.pos(5, 75),
+    kap.color(200,200,200),
     kap.fixed(),
     kap.z(5),
     "marionette",
     ]);
     const musicboxrectleft= kap.add([
     kap.rect(5,30),
-    kap.pos(5, 85),
-    kap.color(255,255,255),
+    kap.pos(5, 45),
+    kap.color(200,200,200),
     kap.fixed(),
     kap.z(5),
     "marionette",
     ]);
     const musicboxrectright= kap.add([
     kap.rect(5,30),
-    kap.pos(210, 85),
-    kap.color(255,255,255),
+    kap.pos(210, 45),
+    kap.color(200,200,200),
     kap.fixed(),
     kap.z(5),
     "marionette",
     ]);
     const musicboxtext= kap.add([
     kap.text("Music Box:", {size:20, font: "VCR"}),
-    kap.pos(10, 60),
-    kap.color(255,255,255),
+    kap.pos(10, 20),
+    kap.color(200,200,200),
     kap.fixed(),
     kap.z(5),
     "marionette",
     ]);
     const windingrect= kap.add([
-    kap.rect(200*(windingTimer/1500),5),
-    kap.pos(10, 130),
+    kap.rect(210*(windingTimer/1500),5),
+    kap.pos(5, 90),
     kap.color(94,92,92),
     kap.fixed(),
     kap.z(5),
