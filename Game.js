@@ -791,6 +791,7 @@ retry.onClick(() => {
     setPosition("bonnie",1);
     setPosition("chica",1);
     setPosition("marionette",2);
+    setPosition("freddy",0);
     renderPower();
     renderGame();
 });
@@ -827,6 +828,7 @@ mainMenu.onClick(() => {
     setPosition("bonnie",1);
     setPosition("chica",1);
     setPosition("marionette",2);
+    setPosition("freddy",0);
     renderMenu();
 });
 }
