@@ -1192,6 +1192,7 @@ kap.onUpdate(() => {
     if (freddyTimer>20000-getAi("freddy")*500 && getPosition("freddy")===0)
     {
         if ((Math.floor(Math.random()*3))===2){
+         setPosition("freddy",-1);
          const sound= getAsset("assets/sfx/freddylaughHigh.wav");
          freddysound=kap.play(sound);
          freddysound.onEnd(()=>{
@@ -1200,6 +1201,7 @@ kap.onUpdate(() => {
          });
         }
         else if ((Math.floor(Math.random()*3))===1){
+         setPosition("freddy",-1);
          const sound= getAsset("assets/sfx/freddylaugh.wav");
          freddysound=kap.play(sound);
          freddysound.onEnd(()=>{
@@ -1208,6 +1210,7 @@ kap.onUpdate(() => {
          });
         }
         else {
+         setPosition("freddy",-1);
          const sound= getAsset("assets/sfx/freddylaughLow.wav");
          freddysound=kap.play(sound);
          freddysound.onEnd(()=>{
