@@ -1191,7 +1191,7 @@ kap.onUpdate(() => {
     }
 });
 kap.onUpdate(() => { 
-    if (!inGame && getAi("freddy")===0) return;
+    if (!inGame || getAi("freddy")===0) return;
     freddyTimer+=1000/60;
     if (freddyTimer>20000-getAi("freddy")*500 && getPosition("freddy")===0)
     {
