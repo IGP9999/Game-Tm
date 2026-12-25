@@ -493,6 +493,8 @@ const customnightStartText= kap.add([
         kap.play(sound);
     });
     setall0.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
         setAi("foxy",0);
         setAi("bonnie",0);
         setAi("freddy",0);
@@ -505,6 +507,8 @@ const customnightStartText= kap.add([
         setAi("omc",0);
     });
     setall20.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
         setAi("foxy",20);
         setAi("bonnie",20);
         setAi("freddy",20);
@@ -515,6 +519,18 @@ const customnightStartText= kap.add([
         setAi("lolbit",20);
         setAi("goldenfreddy",20);
         setAi("omc",20);
+    });
+    hardmodetext.onClick(() => {
+    const sound= getAsset("assets/sfx/blip.wav");
+    kap.play(sound);
+    });
+    longnightstext.onClick(() => {
+    const sound= getAsset("assets/sfx/blip.wav");
+    kap.play(sound);
+    });
+    aggressivetext.onClick(() => {
+    const sound= getAsset("assets/sfx/blip.wav");
+    kap.play(sound);
     });
     customnightStartText.onClick(() => {
     inGame=true;
