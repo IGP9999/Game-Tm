@@ -797,6 +797,7 @@ retry.onClick(() => {
 mainMenu.onClick(() => {
     poweredout=false;
     kap.destroyAll("jumpscare");
+    inGame=false;
     inMenu=true;
     flashCounter=0;
     power=100;
