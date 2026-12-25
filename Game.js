@@ -518,8 +518,7 @@ const customnightStartText= kap.add([
     });
     customnightStartText.onClick(() => {
     inGame=true;
-    inCustomNight=false;
-    ambience=null;    
+    inCustomNight=false;  
     const sound= getAsset("assets/sfx/ambience.wav")
     ambience=kap.play(sound, {loop: true});
     kap.destroyAll("customnight");
@@ -589,8 +588,7 @@ function renderMenu() {
     play.onClick(() => {
     inGame=true;
     inMenu = false;
-    kap.destroyAll("menu");
-    ambience=null;    
+    kap.destroyAll("menu");  
     const sound= getAsset("assets/sfx/ambience.wav")
     ambience=kap.play(sound, {loop: true});
     renderGame();
@@ -881,6 +879,7 @@ const characters = [
   { id: "goldenfreddy", ai: 0 }, // appears every 10-15)-(Ai/4)seconds and plays radio garble, you have 2 seconds to put on the mask else she jumpscares you. once you put on the mask you have to wait until she leaves, pauses camera animatronics when she appears. 
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
 ];
+let freddysound=null;
 let doorsound=null;
 let camerasound=null;
 let ambience=null;
@@ -1193,31 +1192,37 @@ kap.onUpdate(() => {
     if (freddyTimer>20000-getAi("freddy")*500 && getPosition("freddy")===0)
     {
         if ((Math.floor(Math.random()*3))===2){
+         const sound= getAsset("assets/sfx/freddylaughHigh.wav");
+         freddysound=kap.play(sound);
+         freddysound.onEnd(()=>{
          freddyTimer=0;
          setPosition("freddy",3);
-         const sound= getAsset("assets/sfx/freddylaughHigh.wav");
-         kap.play(sound);  
+         });
         }
         else if ((Math.floor(Math.random()*3))===1){
+         const sound= getAsset("assets/sfx/freddylaugh.wav");
+         freddysound=kap.play(sound);
+         freddysound.onEnd(()=>{
          freddyTimer=0;
          setPosition("freddy",2);
-         const sound= getAsset("assets/sfx/freddylaugh.wav");
-         kap.play(sound);  
+         });
         }
         else {
+         const sound= getAsset("assets/sfx/freddylaughLow.wav");
+         freddysound=kap.play(sound);
+         freddysound.onEnd(()=>{
          freddyTimer=0;
          setPosition("freddy",1);
-         const sound= getAsset("assets/sfx/freddylaughLow.wav");
-         kap.play(sound);  
+         });
         }
     }
-    if (freddyTimer>4000 && getPosition("freddy")===1 && !state.leftdoor){
+    if (freddyTimer>2000 && getPosition("freddy")===1 && !state.leftdoor){
         jumpscare("Freddy");
     }
-    if (freddyTimer>4000 && getPosition("freddy")===2 && !state.middledoor){
+    if (freddyTimer>2000 && getPosition("freddy")===2 && !state.middledoor){
         jumpscare("Freddy");
     }
-    if (freddyTimer>4000 && getPosition("freddy")===3 && !state.rightdoor){
+    if (freddyTimer>2000 && getPosition("freddy")===3 && !state.rightdoor){
         jumpscare("Freddy");
     }
     if (getPosition("freddy")===1 && state.leftdoor){
