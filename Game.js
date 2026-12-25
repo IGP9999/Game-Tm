@@ -1291,7 +1291,7 @@ document.addEventListener("keydown", (e) => {
       mask.z=0.5;
       changeCamera(state.lastcam);
       const sound= getAsset("assets/sfx/cam.wav");
-      kap.play(sound,{volume: 0.5});
+      kap.play(sound,{volume: 0.2});
      }
      else {
       const sound= getAsset("assets/sfx/cam.wav");
