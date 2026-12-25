@@ -707,7 +707,7 @@ function renderMusicBox(){
     const musicboxtext= kap.add([
     kap.text("Music Box:", {size:20, font: "VCR"}),
     kap.pos(10, 20),
-    kap.color(200,200,200),
+    kap.color(100,100,100),
     kap.fixed(),
     kap.z(5),
     "marionette",
