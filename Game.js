@@ -519,6 +519,7 @@ const customnightStartText= kap.add([
     customnightStartText.onClick(() => {
     inGame=true;
     inCustomNight=false;
+    ambience=null;    
     const sound= getAsset("assets/sfx/ambience.wav")
     ambience=kap.play(sound, {loop: true});
     kap.destroyAll("customnight");
@@ -589,6 +590,7 @@ function renderMenu() {
     inGame=true;
     inMenu = false;
     kap.destroyAll("menu");
+    ambience=null;    
     const sound= getAsset("assets/sfx/ambience.wav")
     ambience=kap.play(sound, {loop: true});
     renderGame();
@@ -831,7 +833,6 @@ mainMenu.onClick(() => {
 }
 function jumpscare(char){
     ambience.stop();
-    ambience=null;
     killedCharacter=char;
     inGame=false;
     leftdoor = null;
@@ -1222,14 +1223,20 @@ kap.onUpdate(() => {
     if (getPosition("freddy")===1 && state.leftdoor){
         freddyTimer=0;
         setPosition("freddy",0);
+        const sound= getAsset("assets/sfx/bonk.wav");
+        kap.play(sound);
     }
     if (getPosition("freddy")===2 && state.middledoor){
         freddyTimer=0;
         setPosition("freddy",0);
+        const sound= getAsset("assets/sfx/bonk.wav");
+        kap.play(sound);
     }
     if (getPosition("freddy")===3 && state.rightdoor){
         freddyTimer=0;
         setPosition("freddy",0);
+        const sound= getAsset("assets/sfx/bonk.wav");
+        kap.play(sound);
     }
 });
 document.addEventListener("keydown", (e) => {
