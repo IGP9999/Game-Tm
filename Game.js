@@ -666,7 +666,7 @@ function changeMarionetteCam(n){
 function renderMusicBox(){
     const musicboxrect= kap.add([
     kap.rect(musicBox*2,30),
-    kap.pos(71, 75),
+    kap.pos(0, 85),
     kap.color(255,255,255),
     kap.fixed(),
     kap.z(5),
@@ -674,7 +674,7 @@ function renderMusicBox(){
     ]);
     const musicboxtext= kap.add([
     kap.text("Music Box:", {size:20, font: "VCR"}),
-    kap.pos(71, 50),
+    kap.pos(0, 60),
     kap.color(255,255,255),
     kap.fixed(),
     kap.z(5),
@@ -682,7 +682,7 @@ function renderMusicBox(){
     ]);
     const windingrect= kap.add([
     kap.rect(200*(windingTimer/1500),5),
-    kap.pos(71, 110),
+    kap.pos(0, 120),
     kap.color(94,92,92),
     kap.fixed(),
     kap.z(5),
