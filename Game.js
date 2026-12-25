@@ -878,6 +878,8 @@ const characters = [
   { id: "goldenfreddy", ai: 0 }, // appears every 10-15)-(Ai/4)seconds and plays radio garble, you have 2 seconds to put on the mask else she jumpscares you. once you put on the mask you have to wait until she leaves, pauses camera animatronics when she appears. 
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
 ];
+let doorsound=null;
+let camerasound=null;
 let ambience=null;
 let seconds=0;
 let minutes=0;
@@ -1190,22 +1192,28 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "1") {
      if (state.cam>0 && state.cam!==1){
       changeCamera(1);
+      camsound.stop();
+      camsound=null;
       const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+      camsound=kap.play(sound);
      }
     }
     if (e.key === "2") {
       if (state.cam>0 && state.cam!==2){
       changeCamera(2);
+      camsound.stop();
+      camsound=null;
       const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+      camsound=kap.play(sound);
      }
     }
     if (e.key === "3") {
       if (state.cam>0 && state.cam!==3){
       changeCamera(3);
+      camsound.stop();
+      camsound=null;
       const sound= getAsset("assets/sfx/blip.wav");
-      kap.play(sound);
+      camsound=kap.play(sound);
      }
     }
     if (e.key === "q" && state.cam===0) {
@@ -1248,15 +1256,19 @@ document.addEventListener("keydown", (e) => {
         powerDrain++;
         const closed = getAsset("assets/middledoorClosed.png");
         middledoor.use(kap.sprite(closed));
+        doorsound.stop();
+        doorsound=null;  
         const sound= getAsset("assets/sfx/door.wav");
-        kap.play(sound,{volume: 0.3});
+        doorsound=kap.play(sound,{volume: 0.3});
       }
       else {
         powerDrain--;
           const open = getAsset("assets/middledoorOpen.png");
           middledoor.use(kap.sprite(open));
-          const sound= getAsset("assets/sfx/door.wav");
-          kap.play(sound,{volume: 0.3});
+          doorsound.stop();
+        doorsound=null;  
+        const sound= getAsset("assets/sfx/door.wav");
+        doorsound=kap.play(sound,{volume: 0.3});
       } 
     }
     if (e.key === "a") {
@@ -1266,15 +1278,19 @@ document.addEventListener("keydown", (e) => {
         powerDrain++;
         const closed = getAsset("assets/leftdoorClosed.png");
         leftdoor.use(kap.sprite(closed));
+        doorsound.stop();
+        doorsound=null;  
         const sound= getAsset("assets/sfx/door.wav");
-        kap.play(sound,{volume: 0.3});
+        doorsound=kap.play(sound,{volume: 0.3});
       }
       else {
         powerDrain--;
         const open = getAsset("assets/leftdoorOpen.png");
         leftdoor.use(kap.sprite(open));
+        doorsound.stop();
+        doorsound=null;  
         const sound= getAsset("assets/sfx/door.wav");
-        kap.play(sound,{volume: 0.3});
+        doorsound=kap.play(sound,{volume: 0.3});;
       } 
     }
     if (e.key === "s") {
@@ -1307,15 +1323,19 @@ document.addEventListener("keydown", (e) => {
         powerDrain++;
         const closed = getAsset("assets/rightdoorClosed.png");
         rightdoor.use(kap.sprite(closed));
+        doorsound.stop();
+        doorsound=null;  
         const sound= getAsset("assets/sfx/door.wav");
-        kap.play(sound,{volume: 0.3});
+        doorsound=kap.play(sound,{volume: 0.3});
       }
       else {
         powerDrain--;
         const open = getAsset("assets/rightdoorOpen.png");
         rightdoor.use(kap.sprite(open));
+        doorsound.stop();
+        doorsound=null;  
         const sound= getAsset("assets/sfx/door.wav");
-        kap.play(sound,{volume: 0.3});
+        doorsound=kap.play(sound,{volume: 0.3});
       } 
     }
     if (e.key === "c") {
