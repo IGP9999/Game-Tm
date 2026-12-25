@@ -663,6 +663,32 @@ function changeMarionetteCam(n){
         }
     }
 }
+function renderMusicBox(){
+    const musicboxrect= kap.add([
+    kap.rect(musicBox*2,30),
+    kap.pos(71, 75),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.z(5),
+    "marionette",
+    ]);
+    const musicboxtext= kap.add([
+    kap.text("Music Box:", {size:20, font: "VCR"}),
+    kap.pos(71, 50),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.z(5),
+    "marionette",
+    ]);
+    const windingrect= kap.add([
+    kap.rect(200*(windingTimer/1500),5),
+    kap.pos(71, 110),
+    kap.color(94,92,92),
+    kap.fixed(),
+    kap.z(5),
+    "marionette",
+    ]);   
+}
 function renderJumpscare(){
    const die = kap.add([
         kap.text(`You Died to : ${killedCharacter}`, {size: 60, font: "VCR"}),
@@ -1040,8 +1066,11 @@ kap.onUpdate(() => {
     if (!inGame || getAi("marionette")===0) return;
     musicBoxTimer+=1000/60;
     marionette.z=0.5;
+    kap.destroyAll("marionette");
     if (state.cam===getPosition("marionette")){
         marionette.z=5;
+        kap.destroyAll("marionette");
+        renderMusicBox();
     }
     
     if (musicBoxTimer>=330-getAi("marionette")*10){
