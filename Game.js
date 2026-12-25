@@ -1054,12 +1054,12 @@ kap.onUpdate(() => {
     cam.z=0.5;
     flashlight.z=0.5;
     mask.z=0.5;
-    const middleclosed = getAsset("assets/middledoorClosed.png");
-    middledoor.use(kap.sprite(middleclosed));
-    const leftclosed = getAsset("assets/leftdoorClosed.png");
-    leftdoor.use(kap.sprite(leftclosed));
-    const rightclosed = getAsset("assets/rightdoorClosed.png");
-    rightdoor.use(kap.sprite(rightclosed));
+    const middleopen = getAsset("assets/middledoorOpen.png");
+    middledoor.use(kap.sprite(middleopen));
+    const leftopen = getAsset("assets/leftdoorOpen.png");
+    leftdoor.use(kap.sprite(leftopen));
+    const rightopen = getAsset("assets/rightdoorOpen.png");
+    rightdoor.use(kap.sprite(rightopen));
     }
     if (powerDrain>=0){
     power-=powerDrain/120;
