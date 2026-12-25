@@ -540,7 +540,7 @@ function renderPower() {
         ]);
     const usage = kap.add([
         kap.text(`Usage:`, {size: 25, font: "VCR"}),
-        kap.pos(60, 740),
+        kap.pos(20, 740),
         kap.color(150,150,150),
         kap.fixed(),
         kap.z(5),
