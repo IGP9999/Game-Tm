@@ -1303,6 +1303,7 @@ document.addEventListener("keydown", (e) => {
       state.middledoor=!state.middledoor;
       if (state.middledoor){
         powerDrain++;
+        power-=0.5;
         const closed = getAsset("assets/middledoorClosed.png");
         middledoor.use(kap.sprite(closed));
         const sound= getAsset("assets/sfx/door.wav");
@@ -1321,6 +1322,7 @@ document.addEventListener("keydown", (e) => {
       state.leftdoor=!state.leftdoor;
       if (state.leftdoor){
         powerDrain++;
+        power-=0.5;
         const closed = getAsset("assets/leftdoorClosed.png");
         leftdoor.use(kap.sprite(closed));  
         const sound= getAsset("assets/sfx/door.wav");
@@ -1362,6 +1364,7 @@ document.addEventListener("keydown", (e) => {
       state.rightdoor=!state.rightdoor;
       if (state.rightdoor){
         powerDrain++;
+        power-=0.5;
         const closed = getAsset("assets/rightdoorClosed.png");
         rightdoor.use(kap.sprite(closed));
         const sound= getAsset("assets/sfx/door.wav");
