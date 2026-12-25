@@ -1217,7 +1217,7 @@ kap.onUpdate(() => {
     if (freddyTimer>4000 && getPosition("freddy")===3 && !state.rightdoor){
         jumpscare("Freddy");
     }
-    if getPosition("freddy")===1 && state.leftdoor){
+    if (getPosition("freddy")===1 && state.leftdoor){
         freddyTimer=0;
         setPosition("freddy",0);
     }
