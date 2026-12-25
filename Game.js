@@ -1184,6 +1184,52 @@ kap.onUpdate(() => {
         power-=5;
     }
 });
+kap.onUpdate(() => { 
+    if (!inGame && getAi(freddy)===0) return;
+    freddyTimer+=1000/60;
+    if (freddyTimer>20000-getAi("freddy")*500 && getPosition("freddy")===0)
+    {
+        if ((Math.floor(Math.random*3))===2){
+         freddyTimer=0;
+         setPosition("freddy",3);
+         const sound= getAsset("assets/sfx/freddylaughHigh.wav");
+         kap.play(sound);  
+        }
+        else if ((Math.floor(Math.random*3))===1){
+         freddyTimer=0;
+         setPosition("freddy",2);
+         const sound= getAsset("assets/sfx/freddylaugh.wav");
+         kap.play(sound);  
+        }
+        else {
+         freddyTimer=0;
+         setPosition("freddy",1);
+         const sound= getAsset("assets/sfx/freddylaughLow.wav");
+         kap.play(sound);  
+        }
+    }
+    if (freddyTimer>4000 && getPosition("freddy")===1 && !state.leftdoor){
+        jumpscare("Freddy");
+    }
+    if (freddyTimer>4000 && getPosition("freddy")===2 && !state.middledoor){
+        jumpscare("Freddy");
+    }
+    if (freddyTimer>4000 && getPosition("freddy")===3 && !state.rightdoor){
+        jumpscare("Freddy");
+    }
+    if getPosition("freddy")===1 && state.leftdoor){
+        freddyTimer=0;
+        setPosition("freddy",0);
+    }
+    if (getPosition("freddy")===2 && state.middledoor){
+        freddyTimer=0;
+        setPosition("freddy",0);
+    }
+    if (getPosition("freddy")===3 && state.rightdoor){
+        freddyTimer=0;
+        setPosition("freddy",0);
+    }
+});
 document.addEventListener("keydown", (e) => {
     if (power<=0) return;
     if (e.key === "Enter") {
