@@ -673,7 +673,7 @@ function renderMusicBox(){
     "marionette",
     ]);
     const musicboxrecttop= kap.add([
-    kap.rect(musicBox*2,5),
+    kap.rect(200,5),
     kap.pos(5, 80),
     kap.color(255,255,255),
     kap.fixed(),
@@ -681,7 +681,7 @@ function renderMusicBox(){
     "marionette",
     ]);
     const musicboxrectbottom= kap.add([
-    kap.rect(musicBox*2,5),
+    kap.rect(200,5),
     kap.pos(5, 115),
     kap.color(255,255,255),
     kap.fixed(),
