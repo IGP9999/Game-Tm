@@ -1192,13 +1192,13 @@ kap.onUpdate(() => {
     freddyTimer+=1000/60;
     if (freddyTimer>20000-getAi("freddy")*500 && getPosition("freddy")===0)
     {
-        if ((Math.floor(Math.random*3))===2){
+        if ((Math.floor(Math.random()*3))===2){
          freddyTimer=0;
          setPosition("freddy",3);
          const sound= getAsset("assets/sfx/freddylaughHigh.wav");
          kap.play(sound);  
         }
-        else if ((Math.floor(Math.random*3))===1){
+        else if ((Math.floor(Math.random()*3))===1){
          freddyTimer=0;
          setPosition("freddy",2);
          const sound= getAsset("assets/sfx/freddylaugh.wav");
