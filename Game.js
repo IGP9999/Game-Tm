@@ -853,6 +853,7 @@ function jumpscare(char){
     gf=null;
     foxy=null;
     kap.destroyAll("game");
+    kap.destroyAll("marionette");
     renderJumpscare();
 }
 let omc = false;
