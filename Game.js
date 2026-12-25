@@ -520,6 +520,8 @@ const customnightStartText= kap.add([
     customnightStartText.onClick(() => {
     inGame=true;
     inCustomNight=false;
+    const sound= getAsset("assets/sfx/ambience.wav")
+    ambience=kap.play(sound, {loop: true});
     kap.destroyAll("customnight");
     customnight.opacity=0;
     renderGame();
@@ -588,6 +590,8 @@ function renderMenu() {
     inGame=true;
     inMenu = false;
     kap.destroyAll("menu");
+    const sound= getAsset("assets/sfx/ambience.wav")
+    ambience=kap.play(sound, {loop: true});
     renderGame();
     renderPower();    
 });
@@ -825,6 +829,8 @@ mainMenu.onClick(() => {
 });
 }
 function jumpscare(char){
+    ambience.stop();
+    ambience=null;
     killedCharacter=char;
     inGame=false;
     leftdoor = null;
@@ -873,6 +879,7 @@ const characters = [
   { id: "goldenfreddy", ai: 0 }, // appears every 10-15)-(Ai/4)seconds and plays radio garble, you have 2 seconds to put on the mask else she jumpscares you. once you put on the mask you have to wait until she leaves, pauses camera animatronics when she appears. 
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
 ];
+let ambience=null;
 let seconds=0;
 let minutes=0;
 let foxyTimer = 10000;
