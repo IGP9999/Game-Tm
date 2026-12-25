@@ -531,8 +531,8 @@ const customnightStartText= kap.add([
 function renderPower() {
     const powerText = kap.add([
         kap.text(`Power:${Math.floor(power)}%`, {size: 25, font: "VCR"}),
-        kap.pos(60, 700),
-        kap.color(200,200,200),
+        kap.pos(20, 700),
+        kap.color(150,150,150),
         kap.fixed(),
         kap.z(5),
         "power",
@@ -541,7 +541,7 @@ function renderPower() {
     const usage = kap.add([
         kap.text(`Usage:`, {size: 25, font: "VCR"}),
         kap.pos(60, 740),
-        kap.color(200,200,200),
+        kap.color(150,150,150),
         kap.fixed(),
         kap.z(5),
         "power",
@@ -1517,7 +1517,7 @@ function renderGame() {
     if (!usageBars) {
         usageBars = kap.add([
             kap.sprite(usageBarsSrc),
-            kap.pos(130,690),
+            kap.pos(90,690),
             kap.fixed(),
             kap.z(0.5),
             "game",
