@@ -994,7 +994,6 @@ kap.onUpdate(() => {
     if (!inGame) return;
     kap.destroyAll("time")
     renderTime();
-    }
 });
 kap.onUpdate(() => { 
     if (!inGame || getAi("witheredfoxy")===0 ) return;
