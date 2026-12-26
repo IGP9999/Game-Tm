@@ -105,7 +105,7 @@ const aggressivetext= kap.add([
     ]);
   const foxyaitext= kap.add([
     kap.text(`${getAi("foxy")}`, {size: 25, font: "VCR"}),
-    kap.pos(148, 327),
+    kap.pos(152, 327),
     kap.color(94,92,92),
     kap.fixed(),
     kap.anchor("center"),
@@ -114,7 +114,7 @@ const aggressivetext= kap.add([
     ]);
 const bonnieaitext= kap.add([
     kap.text(`${getAi("bonnie")}`, {size: 25, font: "VCR"}),
-    kap.pos(348, 327),
+    kap.pos(352, 327),
     kap.color(94,92,92),
     kap.fixed(),
     kap.anchor("center"),
@@ -123,7 +123,7 @@ const bonnieaitext= kap.add([
     ]); 
 const freddyaitext= kap.add([
     kap.text(`${getAi("freddy")}`, {size: 25, font: "VCR"}),
-    kap.pos(548, 327),
+    kap.pos(552, 327),
     kap.color(94,92,92),
     kap.fixed(),
     kap.anchor("center"),
@@ -132,7 +132,7 @@ const freddyaitext= kap.add([
     ]);  
 const chicaaitext= kap.add([
     kap.text(`${getAi("chica")}`, {size: 25, font: "VCR"}),
-    kap.pos(748, 327),
+    kap.pos(752, 327),
     kap.color(94,92,92),
     kap.anchor("center"),
     kap.fixed(),
@@ -141,7 +141,7 @@ const chicaaitext= kap.add([
     ]);  
 const funtimefoxyaitext= kap.add([
     kap.text(`${getAi("funtimefoxy")}`, {size: 25, font: "VCR"}),
-    kap.pos(948, 327),
+    kap.pos(952, 327),
     kap.color(94,92,92),
     kap.fixed(),
     kap.anchor("center"),
@@ -150,7 +150,7 @@ const funtimefoxyaitext= kap.add([
     ]);  
 const marionetteaitext= kap.add([
     kap.text(`${getAi("marionette")}`, {size: 25, font: "VCR"}),
-    kap.pos(148, 502),
+    kap.pos(152, 502),
     kap.color(94,92,92),
     kap.fixed(),
     kap.anchor("center"),
@@ -159,7 +159,7 @@ const marionetteaitext= kap.add([
     ]);
 const witheredfoxyaitext= kap.add([
     kap.text(`${getAi("witheredfoxy")}`, {size: 25, font: "VCR"}),
-    kap.pos(348, 502),
+    kap.pos(352, 502),
     kap.color(94,92,92),
     kap.fixed(),
     kap.anchor("center"),
@@ -168,7 +168,7 @@ const witheredfoxyaitext= kap.add([
     ]);
 const lolbittext= kap.add([
     kap.text(`${getAi("lolbit")}`, {size: 25, font: "VCR"}),
-    kap.pos(548, 502),
+    kap.pos(552, 502),
     kap.color(94,92,92),
     kap.fixed(),
     kap.anchor("center"),
@@ -177,7 +177,7 @@ const lolbittext= kap.add([
     ]);
 const goldenfreddyaitext= kap.add([
     kap.text(`${getAi("goldenfreddy")}`, {size: 25, font: "VCR"}),
-    kap.pos(748, 502),
+    kap.pos(752, 502),
     kap.color(94,92,92),
     kap.fixed(),
     kap.anchor("center"),
@@ -186,7 +186,7 @@ const goldenfreddyaitext= kap.add([
     ]);
 const omcaitext= kap.add([
     kap.text(`${getAi("omc")}`, {size: 25, font: "VCR"}),
-    kap.pos(948, 502),
+    kap.pos(952, 502),
     kap.color(94,92,92),
     kap.fixed(),
     kap.anchor("center"),
