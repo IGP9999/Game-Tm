@@ -1691,7 +1691,7 @@ function renderGame() {
     if (!lb) {
         lb = kap.add([
             kap.sprite(lbSrc),
-            kap.pos(200,290),
+            kap.pos(250,150),
             kap.fixed(),
             kap.z(0.5),
             "game",
