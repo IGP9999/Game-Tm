@@ -1285,7 +1285,7 @@ kap.onUpdate(() => {
     if (lolbit){
      lb.z=10;
     }
-    if (lolbit && !lolbitisPlaying)
+    if (lolbit && !lolbitisPlaying){
      const sound =getAsset("assets/sfx/tone.wav")
      lolbitsound=kap.play(sound, {loop: true});
      lolbitisPlaying=true;
@@ -1686,6 +1686,7 @@ function renderGame() {
             kap.z(0.5),
             "game",
             ]);
+    }
         const lbSrc = getAsset("assets/placeholder1.png");
     if (!lb) {
         lb = kap.add([
