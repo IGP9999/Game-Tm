@@ -776,6 +776,8 @@ function renderJumpscare(){
         "jumpscare",
         ]);
 retry.onClick(() => {
+    const sound= getAsset("assets/sfx/ambience.wav")
+    ambience=kap.play(sound, {loop: true});
     kap.destroyAll("jumpscare");
     inGame=true;
     poweredout=false;
