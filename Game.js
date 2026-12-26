@@ -795,6 +795,8 @@ retry.onClick(() => {
     freddyTimer=0;
     witheredfoxyTimer=0;
     witheredfoxy=false;
+    lolbitisPlaying=true;
+    lolbitTimer=0;
     windingTimer=0;
     musicBox=100;
     musicBoxTimer=0;
@@ -832,6 +834,8 @@ mainMenu.onClick(() => {
     freddyTimer=0;
     witheredfoxyTimer=0;
     witheredfoxy=false;
+    lolbitisPlaying=false;
+    lolbitTimer=0;
     windingTimer=0;
     musicBox=100;
     musicBoxTimer=0;
@@ -868,6 +872,7 @@ function jumpscare(char){
     marionette=null;
     gf=null;
     foxy=null;
+    lb=null;
     kap.destroyAll("game");
     kap.destroyAll("marionette");
     renderJumpscare();
@@ -900,6 +905,7 @@ const characters = [
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
 ];
 let freddysound=null;
+let lolbitsound=null;
 let doorsound=null;
 let camerasound=null;
 let ambience=null;
@@ -923,6 +929,8 @@ let bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250)
 let chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
 let goldenfreddyWaitTimer=Math.floor(Math.random()*6)*1000+10000-(getAi("goldenfreddy")*250);
 let lolbitTimer=0;
+let lolbitWaitTimer=Math.floor(Math.random()*11)*1000+30000-(getAi("lolbit")*500);
+let lolbitisPlaying=false
 let goldenfreddySpawnTimer=0;
 let goldenfreddyTimer=0;
 let omcTimer=0;
@@ -1267,6 +1275,27 @@ kap.onUpdate(() => {
         kap.play(sound);
     }
 });
+kap.onUpdate(() => { 
+    if (!inGame || getAi("lolbit")===0) return;
+    lb.z=0.5;
+    if (!lolbit){
+    lolbitTimer+=1000/60;
+    lolbitsound.stop();
+    }
+    if (lolbit){
+     lb.z=10;
+    }
+    if (lolbit && !lolbitisPlaying)
+     const sound =getAsset("assets/sfx/tone.wav")
+     lolbitsound=kap.play(sound, {loop: true});
+     lolbitisPlaying=true;
+    }
+    if (lolbitTimer>lolbitWaitTimer){
+        lolbitTimer=0;
+        lolbit=true;
+        lolbitWaitTimer=Math.floor(Math.random()*11)*1000+30000-(getAi("lolbit")*500);
+    }
+});
 document.addEventListener("keydown", (e) => {
     if (power<=0) return;
     if (e.key === "Enter") {
@@ -1414,7 +1443,12 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "i") {
         kap.debug.inspect = true;
     }
+    if (e.key=== "l"){
     handleLolbit(e.key);
+    }
+     if (e.key=== "o"){
+    handleLolbit(e.key);
+    }
 });
 
 document.addEventListener("keyup", (e) => {
@@ -1445,6 +1479,7 @@ function handleLolbit(key) {
   if (key === "l" && !keysLOL.k3 && keysLOL.k1 && keysLOL.k2) {
     keysLOL.k3 = true;
     lolbit = false;
+    lolbitisPlaying=false;
     resetKeys();
   }
 }
@@ -1489,6 +1524,7 @@ let chica=null;
 let marionette=null;
 let gf=null;
 let foxy=null;
+let lb=null;
 
 function renderGame() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
@@ -1646,6 +1682,15 @@ function renderGame() {
         gf = kap.add([
             kap.sprite(gfSrc),
             kap.pos(700,490),
+            kap.fixed(),
+            kap.z(0.5),
+            "game",
+            ]);
+        const lbSrc = getAsset("assets/placeholder1.png");
+    if (!lb) {
+        lb = kap.add([
+            kap.sprite(lbSrc),
+            kap.pos(200,290),
             kap.fixed(),
             kap.z(0.5),
             "game",
