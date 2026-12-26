@@ -544,7 +544,26 @@ const customnightStartText= kap.add([
     renderTime();
     });
 }
-
+function renderPower() {
+    const powerText = kap.add([
+        kap.text(`Power:${Math.floor(power)}%`, {size: 25, font: "VCR"}),
+        kap.pos(20, 700),
+        kap.color(150,150,150),
+        kap.fixed(),
+        kap.z(5),
+        "power",
+        "game",
+        ]);
+    const usage = kap.add([
+        kap.text(`Usage:`, {size: 25, font: "VCR"}),
+        kap.pos(20, 740),
+        kap.color(150,150,150),
+        kap.fixed(),
+        kap.z(5),
+        "power",
+        "game",
+        ]);
+}
 function renderTime(){
     const time = [12, 1, 2, 3, 4, 5, 6,7,8,9,10,11,12];
     const amText = kap.add([
