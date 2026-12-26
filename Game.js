@@ -60,7 +60,7 @@ function renderCustomNightBackground(){
 function renderCustomNight(){
     const setall0= kap.add([
     kap.text("Set All 0", {size: 32, font: "VCR"}),
-    kap.pos(1140, 30),
+    kap.pos(1140, 35),
     kap.color(94,92,92),
     kap.fixed(),
     kap.z(2),
