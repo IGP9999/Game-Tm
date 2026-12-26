@@ -854,6 +854,7 @@ mainMenu.onClick(() => {
 }
 function jumpscare(char){
     ambience.stop();
+    ambience = null;
     killedCharacter=char;
     inGame=false;
     leftdoor = null;
