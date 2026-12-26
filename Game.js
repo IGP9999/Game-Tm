@@ -1280,7 +1280,6 @@ kap.onUpdate(() => {
     lb.z=0.5;
     if (!lolbit){
     lolbitTimer+=1000/60;
-    lolbitsound.stop();
     }
     if (lolbit){
      lb.z=10;
@@ -1480,6 +1479,7 @@ function handleLolbit(key) {
     keysLOL.k3 = true;
     lolbit = false;
     lolbitisPlaying=false;
+    lolbitsound.stop();
     resetKeys();
   }
 }
