@@ -575,7 +575,7 @@ function renderTime(){
         "time",
         "game",
         ]);
-    const paddedseconds= String(Math.floor(seconds)).padStart(2,"0")
+    const paddedseconds= String(Math.floor(seconds)).padStart(2,"0");
     const gametimeText = kap.add([
         kap.text(`${minutes}:${paddedseconds}`, {size: 20, font: "VCR"}),
         kap.pos(1300, 55),
