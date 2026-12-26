@@ -572,6 +572,7 @@ function renderTime(){
         kap.color(150,150,150),
         kap.fixed(),
         kap.z(6),
+        "time",
         "game",
         ]);
     const gametimeText = kap.add([
@@ -580,6 +581,7 @@ function renderTime(){
         kap.color(150,150,150),
         kap.fixed(),
         kap.z(6),
+        "time",
         "game",
         ]);
 }
@@ -986,6 +988,12 @@ kap.onUpdate(() => {
     if (inCustomNight){
     kap.destroyAll("customnight")
     renderCustomNight();
+    }
+});
+kap.onUpdate(() => { 
+    if (!inGame) return;
+    kap.destroyAll("time")
+    renderTime();
     }
 });
 kap.onUpdate(() => { 
