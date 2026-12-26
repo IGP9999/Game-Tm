@@ -541,26 +541,26 @@ const customnightStartText= kap.add([
     customnight.opacity=0;
     renderGame();
     renderPower();
+    renderTime();
     });
 }
 
-function renderPower() {
-    const powerText = kap.add([
-        kap.text(`Power:${Math.floor(power)}%`, {size: 25, font: "VCR"}),
-        kap.pos(20, 700),
+function renderTime(){
+    const time = [12, 1, 2, 3, 4, 5, 6,7,8,9,10,11,12];
+    const amText = kap.add([
+        kap.text(`${time[minutes]}AM`, {size: 25, font: "VCR"}),
+        kap.pos(1300, 10),
         kap.color(150,150,150),
         kap.fixed(),
-        kap.z(5),
-        "power",
+        kap.z(6),
         "game",
         ]);
-    const usage = kap.add([
-        kap.text(`Usage:`, {size: 25, font: "VCR"}),
-        kap.pos(20, 740),
+    const gametimeText = kap.add([
+        kap.text(`${minutes}:${Math.floor(seconds)}`, {size: 20, font: "VCR"}),
+        kap.pos(1300, 40),
         kap.color(150,150,150),
         kap.fixed(),
-        kap.z(5),
-        "power",
+        kap.z(6),
         "game",
         ]);
 }
@@ -608,7 +608,8 @@ function renderMenu() {
     const sound= getAsset("assets/sfx/ambience.wav")
     ambience=kap.play(sound, {loop: true});
     renderGame();
-    renderPower();    
+    renderPower();  
+    renderTime(); 
 });
 
 continuee.onClick(() => {
@@ -814,6 +815,7 @@ retry.onClick(() => {
     setPosition("freddy",0);
     renderPower();
     renderGame();
+    renderTime();
 });
 mainMenu.onClick(() => {
     poweredout=false;
