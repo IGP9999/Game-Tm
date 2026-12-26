@@ -199,6 +199,15 @@ const customnightStartText= kap.add([
     kap.color(94,92,92),
     kap.fixed(),
     kap.z(2),
+    "customnight",
+    ]);
+    const customnightStart= kap.add([
+    kap.rect(328,132),
+    kap.pos(1000, 593),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
     kap.area(),
     "customnight",
     ]);
@@ -542,7 +551,7 @@ const customnightStartText= kap.add([
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     });
-    customnightStartText.onClick(() => {
+    customnightStart.onClick(() => {
     inGame=true;
     inCustomNight=false;  
     const sound= getAsset("assets/sfx/ambience.wav")
