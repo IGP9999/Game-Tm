@@ -567,7 +567,7 @@ function renderPower() {
 function renderTime(){
     const time = [12, 1, 2, 3, 4, 5, 6,7,8,9,10,11,12];
     const amText = kap.add([
-        kap.text(`${time[minutes]}AM`, {size: 40, font: "VCR"}),
+        kap.text(`${time[minutes]}AM`, {size: 60, font: "VCR"}),
         kap.pos(1300, 25),
         kap.color(150,150,150),
         kap.anchor("center"),
