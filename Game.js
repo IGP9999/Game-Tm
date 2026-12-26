@@ -568,8 +568,9 @@ function renderTime(){
     const time = [12, 1, 2, 3, 4, 5, 6,7,8,9,10,11,12];
     const amText = kap.add([
         kap.text(`${time[minutes]}AM`, {size: 40, font: "VCR"}),
-        kap.pos(1285, 10),
+        kap.pos(1300, 25),
         kap.color(150,150,150),
+        kap.anchor("center"),
         kap.fixed(),
         kap.z(6),
         "time",
@@ -766,35 +767,40 @@ function renderMusicBox(){
 function renderJumpscare(){
    const die = kap.add([
         kap.text(`You Died to : ${killedCharacter}`, {size: 60, font: "VCR"}),
-        kap.pos(200, 100),
+        kap.pos(683, 130),
         kap.color("#ffffff"),
         kap.fixed(),
+        kap.anchor("center"),
         kap.z(5),
         "jumpscare",
         ]);
+    const paddedseconds=String(Math.floor(seconds)).padStart(2,"0");
     const timeText = kap.add([
-        kap.text(`${minutes}:${Math.floor(seconds)}`, {size: 30, font: "VCR"}),
-        kap.pos(625, 170),
+        kap.text(`${minutes}:${paddedseconds}`, {size: 30, font: "VCR"}),
+        kap.pos(683, 185),
         kap.color("#ffffff"),
         kap.fixed(),
+        kap.anchor("center"),
         kap.z(5),
         "jumpscare",
         ]);
     const retry = kap.add([
         kap.text(`Retry?`, {size: 40, font: "VCR"}),
-        kap.pos(600, 450),
+        kap.pos(683, 470),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
+        kap.anchor("center"),
         kap.area(),
         "jumpscare",
         ]);
     const mainMenu = kap.add([
         kap.text(`Main Menu`, {size: 40, font: "VCR"}),
-        kap.pos(560, 500),
+        kap.pos(683, 520),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
+        kap.anchor("center"),
         kap.area(),
         "jumpscare",
         ]);
