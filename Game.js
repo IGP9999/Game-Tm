@@ -861,6 +861,7 @@ function renderMenu() {
         ]);
     addLines();
     play.onClick(() => {
+    playnight=true;
     nightnumber=1;
     continuecolor="#ffffff";
     kap.destroyAll("menu");
@@ -872,6 +873,7 @@ function renderMenu() {
 
 continuee.onClick(() => {
 if (nightnumber>0){
+    playnight=true
     kap.destroyAll("menu");
     inMenu = false; 
     const sound= getAsset("assets/sfx/blip.wav");
@@ -1283,7 +1285,7 @@ kap.onUpdate(() => {
     renderTime();
 });
 kap.onUpdate(() => { 
-    if (!winning && !playcustom) return;
+    if (!winning || !playcustom) return;
     if (score<maxscore){
     score+=maxscore/1200;
     }
