@@ -692,7 +692,7 @@ function renderPower() {
 }
 function rendercustomnightWin(){
     const winnerText = kap.add([
-        kap.text("You Win!", {size: 70, font: "VCR"}),
+        kap.text("You Win!", {size: 100, font: "VCR"}),
         kap.pos(683, 100),
         kap.color(150,150,150),
         kap.anchor("center"),
@@ -701,7 +701,7 @@ function rendercustomnightWin(){
         "win",
         ]);
     const scoretext = kap.add([
-        kap.text(`Score:${Math.floor(score)}`, {size: 30, font: "VCR"}),
+        kap.text(`Score:${Math.floor(score)}`, {size: 50, font: "VCR"}),
         kap.pos(683, 400),
         kap.color(150,150,150),
         kap.anchor("center"),
