@@ -1451,6 +1451,10 @@ kap.onUpdate(() => {
     if (minutes>=12 && challenges.longnights && playcustom){
         customnightWin();
     }
+    if (minutes>=6 && playnight){
+        rendernightWin();
+    }
+    
 });
 kap.onUpdate(() => { 
     if (poweredout) return;
