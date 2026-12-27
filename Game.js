@@ -223,7 +223,7 @@ const customnightStartText= kap.add([
     ]);
     const challengeText= kap.add([
     kap.text(`${challengelist[challengenumber]}`, {size: 40, font: "VCR"}),
-    kap.pos(520, 656),
+    kap.pos(530, 666),
     kap.color(94,92,92),
     kap.fixed(),
     kap.anchor("center"),
