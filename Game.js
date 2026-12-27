@@ -637,7 +637,7 @@ function customnightWin(){
         kap.z(6),
         "win",
         ]);
-    const score = kap.add([
+    const scoretext = kap.add([
         kap.text(`Score:${Math.floor(score)}`, {size: 30, font: "VCR"}),
         kap.pos(683, 400),
         kap.color(150,150,150),
