@@ -79,11 +79,11 @@ async function rendercustomnightStart(){
     kap.destroyAll("nightstart");
     inGame=true;
     playcustom=true
-    const sound= getAsset("assets/sfx/ambience.wav");
-    ambience=kap.play(sound, {loop: true});
     renderGame();
     renderPower();  
     renderTime();
+    const sound= getAsset("assets/sfx/ambience.wav");
+    ambience=kap.play(sound, {loop: true});
 }
 function rendernightWin(){
     kap.destroyAll("game");
