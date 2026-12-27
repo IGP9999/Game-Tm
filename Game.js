@@ -550,7 +550,15 @@ const customnightStartText= kap.add([
     kap.play(sound);
     });
     aggressivetext.onClick(() => {
-    aggressivetext.text="Aggressive:on";
+    const aggressivetext= kap.add([
+    kap.text("Aggressive:on", {size: 28, font: "VCR"}),
+    kap.pos(780, 80),
+    kap.color(94,92,92),
+    kap.fixed(),
+    kap.z(2),
+    kap.area(),
+    "customnight",
+    ]);
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     });
