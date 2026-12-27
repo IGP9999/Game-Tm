@@ -855,11 +855,13 @@ retry.onClick(() => {
     goldenfreddyTimer=0;
     bonnieTimer=0;
     chicaTimer=0;
+    funtimefoxyTimer=0;
     setPosition("foxy",1);
     setPosition("bonnie",1);
     setPosition("chica",1);
     setPosition("marionette",2);
     setPosition("freddy",0);
+    setPosition("funtimefoxy",1)
     renderPower();
     renderGame();
     renderTime();
@@ -895,11 +897,13 @@ mainMenu.onClick(() => {
     goldenfreddyTimer=0;
     bonnieTimer=0;
     chicaTimer=0;
+    funtimefoxyTimer=0;
     setPosition("foxy",1);
     setPosition("bonnie",1);
     setPosition("chica",1);
     setPosition("marionette",2);
     setPosition("freddy",0);
+    setPosition("funtimefoxy",1)
     renderMenu();
 });
 }
@@ -925,6 +929,7 @@ function jumpscare(char){
     gf=null;
     foxy=null;
     lb=null;
+    ftf=null;
     kap.destroyAll("game");
     kap.destroyAll("marionette");
     renderJumpscare();
@@ -968,7 +973,7 @@ let foxyKillTimer=0;
 let bonnieTimer=0;
 let chicaTimer=0;
 let freddyTimer=0;
-let funtimefoxyTimer=10000;
+let funtimefoxyTimer=0;
 let musicBox = 100;
 let musicBoxTimer=0;
 let windingTimer=0;
