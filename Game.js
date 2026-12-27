@@ -736,8 +736,6 @@ const customnightStartText= kap.add([
     inCustomNight=false;  
     kap.destroyAll("customnight");
     customnight.opacity=0;
-    const sound= getAsset("assets/sfx/ambience.wav")
-    ambience=kap.play(sound,{loop: true});
     rendercustomnightStart();
     });
 }
