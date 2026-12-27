@@ -49,7 +49,7 @@ async function rendernightStart(){
     const nightnumbertext= kap.add([
     kap.text(`Night:${nightnumber}`, {size: 60, font: "VCR"}),
     kap.pos(683, 200),
-    kap.color(94,92,92),
+    kap.color(255,255,255),
     kap.fixed(),
     kap.anchor("center"),
     kap.z(2),
@@ -69,7 +69,7 @@ async function rendercustomnightStart(){
     const customnighttext= kap.add([
     kap.text(`Custom Night`, {size: 60, font: "VCR"}),
     kap.pos(683, 200),
-    kap.color(94,92,92),
+    kap.color(255,255,255),
     kap.fixed(),
     kap.anchor("center"),
     kap.z(2),
@@ -110,7 +110,7 @@ function rendernightWin(){
     const nightwinnerText = kap.add([
         kap.text("6AM", {size: 80, font: "VCR"}),
         kap.pos(683, 300),
-        kap.color(150,150,150),
+        kap.color(255,255,255),
         kap.anchor("center"),
         kap.fixed(),
         kap.z(6),
