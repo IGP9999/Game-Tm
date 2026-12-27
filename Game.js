@@ -1252,7 +1252,7 @@ kap.onUpdate(() => {
     }
 });
 kap.onUpdate(() => { 
-    if (!inGame || !winning) return;
+    if (!inGame && winning) return;
     seconds+=1/60;
     if (seconds>=60){
     seconds=0;
