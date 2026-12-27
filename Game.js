@@ -1685,7 +1685,12 @@ document.addEventListener("keydown", (e) => {
       winding=true;
     }
     if (e.key === "p") {
-      customnightWin();
+        if (playcustom){
+        customnightWin();
+        }
+        if (playnight){
+         rendernightWin();
+        }
     }
     if (e.key === "1") {
      if (state.cam>0 && state.cam!==1){
