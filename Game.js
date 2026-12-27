@@ -807,10 +807,10 @@ function customnightWin(){
     ftf=null;
     if (!winningisPlayed){
     const sound= getAsset("assets/sfx/winner.wav");
-    ambience=kap.play(sound);
+    nightsound=kap.play(sound);
     winningisPlayed=true;
     }
-    ambience.onEnd(()=>{
+    nightsound.onEnd(()=>{
          winningisPlayed=false;
          winning=false;
          kap.destroyAll("win");
