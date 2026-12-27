@@ -607,7 +607,6 @@ function renderPower() {
 function customnightWin(){
     winning=true;
     maxscore=getAi("foxy")*50+getAi("bonnie")*50+getAi("freddy")*50+getAi("chica")*50+getAi("funtimefoxy")*50+getAi("marionette")*50+getAi("witheredfoxy")*50+getAi("lolbit")*50+getAi("goldenfreddy")*50+getAi("omc")*50;
-    ambience = null;
     inGame=false;
     leftdoor = null;
     rightdoor = null;
