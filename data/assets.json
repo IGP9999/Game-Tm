@@ -80,6 +80,11 @@
     "src": "assets/sfx/winner.wav"
   },
   { 
+    "type": "sound",
+    "name": "nightwinner",
+    "src": "assets/sfx/nightwinner.wav"
+  },
+  { 
     "type": "sprite",
     "name": "leftClosed",
     "src": "assets/leftdoorClosed.png"
