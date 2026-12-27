@@ -57,7 +57,28 @@ async function rendernightStart(){
     ]);
     await kap.wait(3);
     kap.destroyAll("nightstart");
-    inGame=true;       
+    inGame=true;  
+    playnight=true;
+    const sound= getAsset("assets/sfx/ambience.wav");
+    ambience=kap.play(sound, {loop: true});
+    renderGame();
+    renderPower();  
+    renderTime();
+}
+async function rendercustomnightStart(){
+    const customnighttext= kap.add([
+    kap.text(`Custom Night`, {size: 60, font: "VCR"}),
+    kap.pos(683, 200),
+    kap.color(94,92,92),
+    kap.fixed(),
+    kap.anchor("center"),
+    kap.z(2),
+    "nightstart",
+    ]);
+    await kap.wait(3);
+    kap.destroyAll("nightstart");
+    inGame=true;
+    playcustom=true
     const sound= getAsset("assets/sfx/ambience.wav");
     ambience=kap.play(sound, {loop: true});
     renderGame();
@@ -641,15 +662,12 @@ const customnightStartText= kap.add([
     kap.play(sound);
     });
     customnightStart.onClick(() => {
-    inGame=true;
     inCustomNight=false;  
-    const sound= getAsset("assets/sfx/ambience.wav")
-    ambience=kap.play(sound, {loop: true});
     kap.destroyAll("customnight");
     customnight.opacity=0;
-    renderGame();
-    renderPower();
-    renderTime();
+    const sound= getAsset("assets/sfx/ambience.wav")
+    kap.play(sound);
+    rendercustomnightStart();
     });
 }
 function renderPower() {
@@ -807,7 +825,7 @@ function renderMenu() {
     const continuee = kap.add([
         kap.text(`Continue`, {size: 40, font: "VCR"}),
         kap.pos(70, 200),
-        kap.color(50,50,50),
+        kap.color(`${continuecolor}`),
         kap.fixed(),
         kap.z(2),
         kap.area(),
@@ -824,6 +842,8 @@ function renderMenu() {
         ]);
     addLines();
     play.onClick(() => {
+    nightnumber=1;
+    continuecolor="#ffffff";
     kap.destroyAll("menu");
     inMenu = false; 
     const sound= getAsset("assets/sfx/blip.wav");
@@ -832,6 +852,13 @@ function renderMenu() {
 });
 
 continuee.onClick(() => {
+if (nightnumber>0){
+    kap.destroyAll("menu");
+    inMenu = false; 
+    const sound= getAsset("assets/sfx/blip.wav");
+    kap.play(sound);
+    rendernightStart()
+}
 });
 
 custom.onClick(() => {
@@ -1012,6 +1039,8 @@ retry.onClick(() => {
     ambience=kap.play(sound, {loop: true});
     kap.destroyAll("jumpscare");
     inGame=true;
+    playnight=false;
+    playcustom=false;
     poweredout=false;
     flashCounter=0;
     power=100;
@@ -1052,6 +1081,8 @@ retry.onClick(() => {
 });
 mainMenu.onClick(() => {
     poweredout=false;
+    playnight=false;
+    playcustom=false;
     kap.destroyAll("jumpscare");
     inGame=false;
     inMenu=true;
@@ -1155,6 +1186,7 @@ const challengelist = [
   "Challenge 7", 
   "Challenge 8",
 ];
+let continuecolor="#323232";
 let nightnumber=0;
 let playnight=false;
 let playcustom=false;
