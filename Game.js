@@ -766,8 +766,8 @@ function customnightWin(){
 function renderTime(){
     const time = [12, 1, 2, 3, 4, 5, 6,7,8,9,10,11,12];
     const amText = kap.add([
-        kap.text(`${time[minutes]}AM`, {size: 50, font: "VCR"}),
-        kap.pos(1310, 25),
+        kap.text(`${time[minutes]}AM`, {size: 45, font: "VCR"}),
+        kap.pos(1315, 25),
         kap.color(150,150,150),
         kap.anchor("center"),
         kap.fixed(),
