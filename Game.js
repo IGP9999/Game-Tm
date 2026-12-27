@@ -103,6 +103,26 @@ const aggressivetext= kap.add([
     kap.area(),
     "customnight",
     ]);
+ const challengeleft= kap.add([
+    kap.rect(70,92),
+    kap.pos(130, 613),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
+ const challengeright= kap.add([
+    kap.rect(70,92),
+    kap.pos(859, 613),
+    kap.color(94,92,92),
+    kap.opacity(0),
+    kap.fixed(),
+    kap.z(3),
+    kap.area(),
+    "customnight",
+    ]);
   const foxyaitext= kap.add([
     kap.text(`${getAi("foxy")}`, {size: 25, font: "VCR"}),
     kap.pos(149, 327),
@@ -199,6 +219,14 @@ const customnightStartText= kap.add([
     kap.color(94,92,92),
     kap.fixed(),
     kap.z(2),
+    "customnight",
+    ]);
+    const challengeText= kap.add([
+    kap.text(`${challengelist[challengenumber]}`, {size: 30, font: "VCR"}),
+    kap.pos(500, 656),
+    kap.color(94,92,92),
+    kap.fixed(),
+    kap.z(3),
     "customnight",
     ]);
     const customnightStart= kap.add([
@@ -508,6 +536,22 @@ const customnightStartText= kap.add([
     });
     omcincreaseAi.onClick(() => {
         increaseAi("omc",1);
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+    });
+    challengeleft.onClick(() => {
+        challengenumber--;
+        if (challengenumber<1){
+            challengenumber=8;
+        }
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+    });
+    challengeright.onClick(() => {
+        challengenumber++;
+        if (challengenumber>8){
+            challengenumber=1;
+        }
         const sound= getAsset("assets/sfx/blip.wav");
         kap.play(sound);
     });
@@ -1080,15 +1124,15 @@ const characters = [
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
 ];
 const challengelist = [
-  "", 
-  "", 
-  "", 
-  "", 
-  "",
-  "", 
-  "",
-  "", 
-  "",
+  "Custom Night", 
+  "Challenge 1", 
+  "Challenge 2", 
+  "Challenge 3", 
+  "Challenge 4",
+  "Challenge 5", 
+  "Challenge 6",
+  "Challenge 7", 
+  "Challenge 8",
 ];
 let winning=false;
 let winningisPlayed=false;
@@ -1140,6 +1184,7 @@ const state = {
   rightdoor: false,
   middledoor: false
 };
+let challengenumber=0;
 let hardmode = false;
 let challenges = {
   aggressive: false,
