@@ -628,7 +628,7 @@ function customnightWin(){
     ftf=null;
     kap.destroyAll("game");
     const winnerText = kap.add([
-        kap.text("You Win!", {size: 50, font: "VCR"}),
+        kap.text("You Win!", {size: 70, font: "VCR"}),
         kap.pos(683, 100),
         kap.color(150,150,150),
         kap.anchor("center"),
