@@ -540,14 +540,17 @@ const customnightStartText= kap.add([
         setAi("omc",20);
     });
     hardmodetext.onClick(() => {
+    hardmodetext.text="Hardmode:on";
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     });
     longnightstext.onClick(() => {
+    longnightstext.text="Long Nights:on";
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     });
     aggressivetext.onClick(() => {
+    aggressivetext.text="Aggressive:on";
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     });
