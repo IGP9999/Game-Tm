@@ -77,7 +77,7 @@ function renderCustomNight(){
     "customnight",
     ]); 
     const hardmodetext= kap.add([
-    kap.text("Hardmode:off", {size: 30, font: "VCR"}),
+    kap.text(`Hardmode:${hardmodestring}`, {size: 30, font: "VCR"}),
     kap.pos(90, 80),
     kap.color(94,92,92),
     kap.fixed(),
@@ -86,7 +86,7 @@ function renderCustomNight(){
     "customnight",
     ]);
     const longnightstext= kap.add([
-    kap.text("Long Nights:off", {size: 27, font: "VCR"}),
+    kap.text(`Long Nights:${longnightsstring}`, {size: 27, font: "VCR"}),
     kap.pos(440, 80),
     kap.color(94,92,92),
     kap.fixed(),
@@ -95,7 +95,7 @@ function renderCustomNight(){
     "customnight",
     ]); 
 const aggressivetext= kap.add([
-    kap.text("Aggressive:off", {size: 28, font: "VCR"}),
+    kap.text(`Aggressive:${aggressivestring}`, {size: 28, font: "VCR"}),
     kap.pos(780, 80),
     kap.color(94,92,92),
     kap.fixed(),
@@ -540,27 +540,34 @@ const customnightStartText= kap.add([
         setAi("omc",20);
     });
     hardmodetext.onClick(() => {
-    hardmodetext.text="Hardmode:on";
+    hardmode=!hardmode;
+    if (hardemode){
+      hardmodestring="on";
+    }
+    if(!hardmode){
+        hardmodestring="off";
+    }
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     });
     longnightstext.onClick(() => {
-    longnightstext.text="Long Nights:on";
+    challenges.longnights=!challenges.longnights;
+    if (challenges.longnights){
+      longnightsstring="on";
+    }
+    if(!challenges.longnights){
+        longnightsstring="off";
+    }
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     });
     aggressivetext.onClick(() => {
     challenges.aggressive=!challenges.agressive;
     if (challenges.aggressive){
-    const aggressivetext= kap.add([
-    kap.text("Aggressive:on", {size: 28, font: "VCR"}),
-    kap.pos(780, 80),
-    kap.color(94,92,92),
-    kap.fixed(),
-    kap.z(3),
-    kap.area(),
-    "customnight",
-    ]);
+        aggressivestring="on";
+    }
+    if(!challenges.aggressive){
+        aggressivestring="off";
     }
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
@@ -1026,6 +1033,9 @@ let challenges = {
   aggressive: false,
   longnights: false
 };
+let aggressivestring="off";
+let longnightsstring="off";
+let hardmodestring="off";
 let heldKeys = new Set();
 kap.onUpdate(() => { 
     if (!inCustomNight) return;
