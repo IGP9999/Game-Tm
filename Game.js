@@ -1263,7 +1263,7 @@ kap.onUpdate(() => {
     renderTime();
 });
 kap.onUpdate(() => { 
-    if (!winning) return;
+    if (!winning && !playcustom) return;
     if (score<maxscore){
     score+=maxscore/1200;
     }
