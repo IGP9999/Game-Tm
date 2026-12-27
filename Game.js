@@ -646,9 +646,13 @@ function customnightWin(){
         kap.z(6),
         "win",
         ]);
+    if (!winningisPlayed){
     const sound= getAsset("assets/sfx/winner.wav");
     ambience=kap.play(sound);
+    winningisPlayed=true;
+    }
     ambience.onEnd(()=>{
+        winningisPlayed=false;
          winning=false;
          kap.destroyAll("win");
          renderMenu();
@@ -1076,6 +1080,7 @@ const characters = [
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
 ];
 let winning=false;
+let winningisPlayed=false;
 let score=0;
 let maxscore=getAi("foxy")*50+getAi("bonnie")*50+getAi("freddy")*50+getAi("chica")*50+getAi("funtimefoxy")*50+getAi("marionette")*50+getAi("witheredfoxy")*50+getAi("lolbit")*50+getAi("goldenfreddy")*50+getAi("omc")*50;
 let freddysound=null;
