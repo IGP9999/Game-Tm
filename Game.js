@@ -541,7 +541,7 @@ const customnightStartText= kap.add([
     });
     hardmodetext.onClick(() => {
     hardmode=!hardmode;
-    if (hardemode){
+    if (hardmode){
       hardmodestring="on";
     }
     if(!hardmode){
