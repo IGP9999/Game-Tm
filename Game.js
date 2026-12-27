@@ -636,6 +636,7 @@ function customnightWin(){
         kap.fixed(),
         kap.z(6),
         "win",
+        ]);
     const score = kap.add([
         kap.text(`Score:${score}`, {size: 30, font: "VCR"}),
         kap.pos(683, 400),
@@ -644,6 +645,14 @@ function customnightWin(){
         kap.fixed(),
         kap.z(6),
         "win",
+        ]);
+    const sound= getAsset("assets/sfx/winner.wav");
+    ambience=kap.play(sound);
+    ambience.onEnd(()=>{
+         winning=false;
+         kap.destroyAll("win");
+         renderMenu();
+         });
 }
 function renderTime(){
     const time = [12, 1, 2, 3, 4, 5, 6,7,8,9,10,11,12];
@@ -709,7 +718,7 @@ function renderMenu() {
     inGame=true;
     inMenu = false;
     kap.destroyAll("menu");  
-    const sound= getAsset("assets/sfx/ambience.wav")
+    const sound= getAsset("assets/sfx/ambience.wav");
     ambience=kap.play(sound, {loop: true});
     renderGame();
     renderPower();  
@@ -1200,6 +1209,11 @@ kap.onUpdate(() => {
     if (seconds>=60){
     seconds=0;
     minutes++;
+    if (minutes>=6 && !challenges.longnights){
+        winning=true;
+    }
+    if (minutes>=12 && challenges.longnights){
+        winning=true;
     }
 });
 kap.onUpdate(() => { 
@@ -1507,6 +1521,9 @@ document.addEventListener("keydown", (e) => {
     if (power<=0) return;
     if (e.key === "Enter") {
       winding=true;
+    }
+    if (e.key === "p") {
+      winning=true;
     }
     if (e.key === "1") {
      if (state.cam>0 && state.cam!==1){
