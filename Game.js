@@ -782,6 +782,7 @@ function rendercustomnightWin(){
         ]);
 }
 function customnightWin(){
+    kap.destroyAll("game");
     inGame=false;
     ambience.stop();
     winning=true;
@@ -804,7 +805,6 @@ function customnightWin(){
     foxy=null;
     lb=null;
     ftf=null;
-    kap.destroyAll("game");
     if (!winningisPlayed){
     const sound= getAsset("assets/sfx/winner.wav");
     ambience=kap.play(sound);
