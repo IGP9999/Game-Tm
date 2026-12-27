@@ -42,6 +42,30 @@ kap.onLoad(() => {
     inMenu = true;
     renderMenu();
 });
+async function rendernightStart(){
+    if (nightnumber===0){
+        nightnumber++;
+    } 
+    const nightnumbertext= kap.add([
+    kap.text(`Night:${nightnumber}`, {size: 40, font: "VCR"}),
+    kap.pos(683, 200),
+    kap.color(94,92,92),
+    kap.fixed(),
+    kap.anchor("center"),
+    kap.z(2),
+    "nightstart",
+    ]);
+    await kap.wait(5);
+    kap.destroyAll("nightstart");
+    inGame=true;       
+    const sound= getAsset("assets/sfx/ambience.wav");
+    ambience=kap.play(sound, {loop: true});
+    renderGame();
+    renderPower();  
+    renderTime();
+}
+function rendernightWin(){
+}
 let customnight=null;
 function renderCustomNightBackground(){
     const customnightSrc = getAsset("assets/customnightMenu.png");
@@ -54,7 +78,6 @@ function renderCustomNightBackground(){
         kap.z(2),
         "customnightBackground",
         ]);
-    
    }
 }
 function renderCustomNight(){
@@ -801,14 +824,11 @@ function renderMenu() {
         ]);
     addLines();
     play.onClick(() => {
-    inGame=true;
-    inMenu = false;
-    kap.destroyAll("menu");  
-    const sound= getAsset("assets/sfx/ambience.wav");
-    ambience=kap.play(sound, {loop: true});
-    renderGame();
-    renderPower();  
-    renderTime(); 
+    kap.destroyAll("menu");
+    inMenu = false; 
+    const sound= getAsset("assets/sfx/blip.wav");
+    kap.play(sound);
+    rendernightStart()
 });
 
 continuee.onClick(() => {
@@ -1135,6 +1155,9 @@ const challengelist = [
   "Challenge 7", 
   "Challenge 8",
 ];
+let nightnumber=0;
+let playnight=false;
+let playcustom=false;
 let winning=false;
 let winningisPlayed=false;
 let score=0;
