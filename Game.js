@@ -939,7 +939,7 @@ const positions = [
   { id: "bonnie", position: 1 },
   { id: "chica", position: 1 },
   { id: "freddy", position: 0 },
-  { id: "funtimefoxy", position: 0 },
+  { id: "funtimefoxy", position: 1 },
   { id: "marionette", position: 2 },
   { id: "witheredfoxy", position: 0 }
 ];
@@ -968,14 +968,13 @@ let foxyKillTimer=0;
 let bonnieTimer=0;
 let chicaTimer=0;
 let freddyTimer=0;
-let funfoxyTimer=10000;
-let funfoxyStage = 0;
-let funfoxyDoor=0;
+let funtimefoxyTimer=10000;
 let musicBox = 100;
 let musicBoxTimer=0;
 let windingTimer=0;
 let power = 100;
 let witheredfoxyTimer=0;
+let funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
 let witheredfoxyWaitTimer=Math.floor(Math.random()*9)*1000+17000-(getAi("witheredfoxy")*500);
 let bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
 let chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
@@ -1352,6 +1351,79 @@ kap.onUpdate(() => {
         lolbitWaitTimer=Math.floor(Math.random()*11)*1000+30000-(getAi("lolbit")*500);
     }
 });
+kap.onUpdate(() => { 
+    if (!inGame || getAi("funtimefoxy")===0) return;
+    ftf.z=0.5;
+    funtimefoxyTimer+=1000/60;
+    if (state.cam===2){
+        ftf.z=5; 
+    }  
+    if (funtimefoxyTimer>funtimefoxyWaitTimer && getPosition("funtimefoxy")===1){
+      funtimefoxyTimer=0;
+      funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+      setPosition("funtimefoxy",2);
+    }
+    if (funtimefoxyTimer>funtimefoxyWaitTimer && getPosition("funtimefoxy")===2){
+      funtimefoxyTimer=0;
+      funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+      setPosition("funtimefoxy",3);
+    }
+    if (funtimefoxyTimer>funtimefoxyWaitTimer && getPosition("funtimefoxy")===3){
+      funtimefoxyTimer=0;
+      funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+      if (Math.random()*3>2){
+        setPosition("funtimefoxy",10);
+      }
+      else if (Math.random()*3>1){
+        setPosition("funtimefoxy",20);
+      }
+      else{
+        setPosition("funtimefoxy",30);
+      }
+    }
+    if (funtimefoxyTimer>funtimefoxyWaitTimer && getPosition("funtimefoxy")===10){
+      funtimefoxyTimer=0;
+      funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+      setPosition("funtimefoxy",11);
+    }
+    if (funtimefoxyTimer>funtimefoxyWaitTimer && getPosition("funtimefoxy")===20){
+      funtimefoxyTimer=0;
+      funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+      setPosition("funtimefoxy",21);
+    }
+    if (funtimefoxyTimer>funtimefoxyWaitTimer && getPosition("funtimefoxy")===30){
+      funtimefoxyTimer=0;
+      funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+      setPosition("funtimefoxy",31);
+    }
+    if (funtimefoxyTimer>3000 && getPosition("funtimefoxy")===11){
+      jumpscare("Funtime Foxy");
+    }
+    if (funtimefoxyTimer>3000 && getPosition("funtimefoxy")===21){
+      jumpscare("Funtime Foxy");
+    }
+    if (funtimefoxyTimer>3000 && getPosition("funtimefoxy")===31){
+      jumpscare("Funtime Foxy");
+    }
+    if (getPosition("funtimefoxy")===11 && state.leftdoor){
+        setPosition("funtimefoxy",1)
+        funtimefoxyTimer=0;
+        const sound= getAsset("assets/sfx/bonk.wav");
+        kap.play(sound);
+    }
+    if (getPosition("funtimefoxy")===21 && state.middledoor){
+        setPosition("funtimefoxy",1)
+        funtimefoxyTimer=0;
+        const sound= getAsset("assets/sfx/bonk.wav");
+        kap.play(sound);
+    }
+    if (getPosition("funtimefoxy")===31 && state.rightdoor){
+        setPosition("funtimefoxy",1)
+        funtimefoxyTimer=0;
+        const sound= getAsset("assets/sfx/bonk.wav");
+        kap.play(sound);
+    }
+});
 document.addEventListener("keydown", (e) => {
     if (power<=0) return;
     if (e.key === "Enter") {
@@ -1582,7 +1654,7 @@ let marionette=null;
 let gf=null;
 let foxy=null;
 let lb=null;
-
+let ftf=null;
 function renderGame() {
     const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
     if (!leftdoor) {
@@ -1754,6 +1826,16 @@ function renderGame() {
             "game",
             ]);
     }
+    const ftfSrc = getAsset("assets/placeholder1.png");
+    if (!ftf) {
+        ftf = kap.add([
+            kap.sprite(ftfSrc),
+            kap.pos(900,300),
+            kap.fixed(),
+            kap.z(0.5),
+            "game",
+            ]);
+    }
 }
 
 
@@ -1803,9 +1885,6 @@ function setPosition(char,x) {
    }
   }   
 }
-
-// syntax: let number = getAI(foxy);
-
 // bonnie goes left chica goes right freddy should do the hor hor hor foxy should
 // office = 0 left = 1 middle = 2 right = 3
 
