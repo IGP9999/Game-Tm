@@ -83,7 +83,7 @@ async function rendercustomnightStart(){
     renderPower();  
     renderTime();
     const sound= getAsset("assets/sfx/ambience.wav");
-    ambience=kap.play(sound, {loop: true});
+    ambience=kap.play(sound,{loop: true});
 }
 function rendernightWin(){
     kap.destroyAll("game");
@@ -782,10 +782,10 @@ function rendercustomnightWin(){
         ]);
 }
 function customnightWin(){
+    inGame=false;
     ambience.stop();
     winning=true;
     maxscore=getAi("foxy")*50+getAi("bonnie")*50+getAi("freddy")*50+getAi("chica")*50+getAi("funtimefoxy")*50+getAi("marionette")*50+getAi("witheredfoxy")*50+getAi("lolbit")*50+getAi("goldenfreddy")*50+getAi("omc")*50;
-    inGame=false;
     leftdoor = null;
     rightdoor = null;
     middledoor = null;
