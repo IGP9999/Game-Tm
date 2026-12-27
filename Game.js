@@ -604,6 +604,26 @@ function renderPower() {
         "game",
         ]);
 }
+function rendercustomnightWin(){
+    const winnerText = kap.add([
+        kap.text("You Win!", {size: 70, font: "VCR"}),
+        kap.pos(683, 100),
+        kap.color(150,150,150),
+        kap.anchor("center"),
+        kap.fixed(),
+        kap.z(6),
+        "win",
+        ]);
+    const scoretext = kap.add([
+        kap.text(`Score:${Math.floor(score)}`, {size: 30, font: "VCR"}),
+        kap.pos(683, 400),
+        kap.color(150,150,150),
+        kap.anchor("center"),
+        kap.fixed(),
+        kap.z(6),
+        "win",
+        ]);
+}
 function customnightWin(){
     winning=true;
     maxscore=getAi("foxy")*50+getAi("bonnie")*50+getAi("freddy")*50+getAi("chica")*50+getAi("funtimefoxy")*50+getAi("marionette")*50+getAi("witheredfoxy")*50+getAi("lolbit")*50+getAi("goldenfreddy")*50+getAi("omc")*50;
@@ -627,31 +647,13 @@ function customnightWin(){
     lb=null;
     ftf=null;
     kap.destroyAll("game");
-    const winnerText = kap.add([
-        kap.text("You Win!", {size: 70, font: "VCR"}),
-        kap.pos(683, 100),
-        kap.color(150,150,150),
-        kap.anchor("center"),
-        kap.fixed(),
-        kap.z(6),
-        "win",
-        ]);
-    const scoretext = kap.add([
-        kap.text(`Score:${Math.floor(score)}`, {size: 30, font: "VCR"}),
-        kap.pos(683, 400),
-        kap.color(150,150,150),
-        kap.anchor("center"),
-        kap.fixed(),
-        kap.z(6),
-        "win",
-        ]);
     if (!winningisPlayed){
     const sound= getAsset("assets/sfx/winner.wav");
     ambience=kap.play(sound);
     winningisPlayed=true;
     }
     ambience.onEnd(()=>{
-        winningisPlayed=false;
+         winningisPlayed=false;
          winning=false;
          kap.destroyAll("win");
          poweredout=false;
@@ -1151,13 +1153,13 @@ kap.onUpdate(() => {
 kap.onUpdate(() => { 
     if (!winning) return;
     if (score<maxscore){
-    score+=maxscore/600;
+    score+=maxscore/1200;
     }
     if (score>maxscore){
         score=maxscore;
     }
     kap.destroyAll("win");
-    customnightWin();
+    rendercustomnightWin();
 });
 kap.onUpdate(() => { 
     if (!inGame || getAi("witheredfoxy")===0 ) return;
