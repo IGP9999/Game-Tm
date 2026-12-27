@@ -550,6 +550,8 @@ const customnightStartText= kap.add([
     kap.play(sound);
     });
     aggressivetext.onClick(() => {
+    challenges.aggressive=!challenges.agressive;
+    if (challenges.aggressive){
     const aggressivetext= kap.add([
     kap.text("Aggressive:on", {size: 28, font: "VCR"}),
     kap.pos(780, 80),
@@ -559,6 +561,7 @@ const customnightStartText= kap.add([
     kap.area(),
     "customnight",
     ]);
+    }
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     });
