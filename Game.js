@@ -87,6 +87,7 @@ async function rendercustomnightStart(){
 }
 function rendernightWin(){
     kap.destroyAll("game");
+    inGame=false;
     ambience.stop();
     const nightwinnerText = kap.add([
         kap.text("6AM", {size: 80, font: "VCR"}),
