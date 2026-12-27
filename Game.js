@@ -604,6 +604,47 @@ function renderPower() {
         "game",
         ]);
 }
+function customnightWin(){
+    winning=true;
+    maxscore=getAi("foxy")*50+getAi("bonnie")*50+getAi("freddy")*50+getAi("chica")*50+getAi("funtimefoxy")*50+getAi("marionette")*50+getAi("witheredfoxy")*50+getAi("lolbit")*50+getAi("goldenfreddy")*50+getAi("omc")*50;
+    ambience = null;
+    inGame=false;
+    leftdoor = null;
+    rightdoor = null;
+    middledoor = null;
+    office = null;
+    ta = null;
+    cam=null;
+    mask=null;
+    flashlight=null;
+    tablecam=null;
+    wf=null;
+    bonnie=null;
+    chica=null;
+    usageBars=null;
+    marionette=null;
+    gf=null;
+    foxy=null;
+    lb=null;
+    ftf=null;
+    kap.destroyAll("game");
+    const winnerText = kap.add([
+        kap.text("You Win!", {size: 50, font: "VCR"}),
+        kap.pos(683, 100),
+        kap.color(150,150,150),
+        kap.anchor("center"),
+        kap.fixed(),
+        kap.z(6),
+        "win",
+    const score = kap.add([
+        kap.text(`Score:${score}`, {size: 30, font: "VCR"}),
+        kap.pos(683, 400),
+        kap.color(150,150,150),
+        kap.anchor("center"),
+        kap.fixed(),
+        kap.z(6),
+        "win",
+}
 function renderTime(){
     const time = [12, 1, 2, 3, 4, 5, 6,7,8,9,10,11,12];
     const amText = kap.add([
@@ -754,6 +795,7 @@ function renderMusicBox(){
     kap.fixed(),
     kap.z(5),
     "marionette",
+    "game",
     ]);
     const musicboxrecttop= kap.add([
     kap.rect(210,5),
@@ -762,6 +804,7 @@ function renderMusicBox(){
     kap.fixed(),
     kap.z(5),
     "marionette",
+    "game",
     ]);
     const musicboxrectbottom= kap.add([
     kap.rect(210,5),
@@ -770,6 +813,7 @@ function renderMusicBox(){
     kap.fixed(),
     kap.z(5),
     "marionette",
+    "game",
     ]);
     const musicboxrectleft= kap.add([
     kap.rect(5,30),
@@ -778,6 +822,7 @@ function renderMusicBox(){
     kap.fixed(),
     kap.z(5),
     "marionette",
+    "game",
     ]);
     const musicboxrectright= kap.add([
     kap.rect(5,30),
@@ -786,6 +831,7 @@ function renderMusicBox(){
     kap.fixed(),
     kap.z(5),
     "marionette",
+    "game",
     ]);
     const musicboxtext= kap.add([
     kap.text("Music Box:", {size:20, font: "VCR"}),
@@ -794,6 +840,7 @@ function renderMusicBox(){
     kap.fixed(),
     kap.z(5),
     "marionette",
+    "game",
     ]);
     const windingrect= kap.add([
     kap.rect(210*(windingTimer/1500),5),
@@ -802,6 +849,7 @@ function renderMusicBox(){
     kap.fixed(),
     kap.z(5),
     "marionette",
+    "game",
     ]);   
 }
 function renderJumpscare(){
@@ -952,7 +1000,6 @@ function jumpscare(char){
     lb=null;
     ftf=null;
     kap.destroyAll("game");
-    kap.destroyAll("marionette");
     renderJumpscare();
 }
 let omc = false;
@@ -982,6 +1029,8 @@ const characters = [
   { id: "goldenfreddy", ai: 0 }, // appears every 10-15)-(Ai/4)seconds and plays radio garble, you have 2 seconds to put on the mask else she jumpscares you. once you put on the mask you have to wait until she leaves, pauses camera animatronics when she appears. 
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
 ];
+let winning=false;
+let maxscore=getAi("foxy")*50+getAi("bonnie")*50+getAi("freddy")*50+getAi("chica")*50+getAi("funtimefoxy")*50+getAi("marionette")*50+getAi("witheredfoxy")*50+getAi("lolbit")*50+getAi("goldenfreddy")*50+getAi("omc")*50;
 let freddysound=null;
 let lolbitsound=null;
 let doorsound=null;
@@ -1048,6 +1097,12 @@ kap.onUpdate(() => {
     if (!inGame) return;
     kap.destroyAll("time")
     renderTime();
+});
+kap.onUpdate(() => { 
+    if (!winning) return;
+    score+=maxscore/600;
+    kap.destroyAll("win");
+    customnightWin();
 });
 kap.onUpdate(() => { 
     if (!inGame || getAi("witheredfoxy")===0 ) return;
