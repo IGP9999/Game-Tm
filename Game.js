@@ -946,7 +946,7 @@ custom.onClick(() => {
 
 function addLines() {
     if (!inMenu) return;
-    let height = Math.floor(Math.random() * (20 + 1)) + 20;
+    let height = Math.floor(Math.random() * (16 + 1)) + 24;
     let time = Math.floor(Math.random() * (1500 - 480 + 1)) + 480;
     const line = kap.add([
         kap.rect(kap.width(), height),
