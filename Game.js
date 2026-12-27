@@ -586,7 +586,7 @@ function renderPower() {
 function renderTime(){
     const time = [12, 1, 2, 3, 4, 5, 6,7,8,9,10,11,12];
     const amText = kap.add([
-        kap.text(`${time[minutes]}AM`, {size: 60, font: "VCR"}),
+        kap.text(`${time[minutes]}AM`, {size: 50, font: "VCR"}),
         kap.pos(1300, 25),
         kap.color(150,150,150),
         kap.anchor("center"),
@@ -597,7 +597,7 @@ function renderTime(){
         ]);
     const paddedseconds= String(Math.floor(seconds)).padStart(2,"0");
     const gametimeText = kap.add([
-        kap.text(`${minutes}:${paddedseconds}`, {size: 20, font: "VCR"}),
+        kap.text(`${minutes}:${paddedseconds}`, {size: 25, font: "VCR"}),
         kap.pos(1300, 55),
         kap.color(150,150,150),
         kap.fixed(),
