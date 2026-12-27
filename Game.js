@@ -562,7 +562,7 @@ const customnightStartText= kap.add([
     kap.play(sound);
     });
     aggressivetext.onClick(() => {
-    challenges.aggressive=!challenges.agressive;
+    challenges.aggressive=!challenges.aggressive;
     if (challenges.aggressive){
         aggressivestring="on";
     }
