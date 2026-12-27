@@ -1079,6 +1079,17 @@ const characters = [
   { id: "goldenfreddy", ai: 0 }, // appears every 10-15)-(Ai/4)seconds and plays radio garble, you have 2 seconds to put on the mask else she jumpscares you. once you put on the mask you have to wait until she leaves, pauses camera animatronics when she appears. 
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
 ];
+const challengelist = [
+  "", 
+  "", 
+  "", 
+  "", 
+  "",
+  "", 
+  "",
+  "", 
+  "",
+];
 let winning=false;
 let winningisPlayed=false;
 let score=0;
