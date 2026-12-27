@@ -86,6 +86,24 @@ async function rendercustomnightStart(){
     renderTime();
 }
 function rendernightWin(){
+    kap.destroyAll("game");
+    ambience.stop();
+    const nightwinnerText = kap.add([
+        kap.text("6AM", {size: 80, font: "VCR"}),
+        kap.pos(683, 300),
+        kap.color(150,150,150),
+        kap.anchor("center"),
+        kap.fixed(),
+        kap.z(6),
+        "win",
+        ]);
+    nightnumber++;
+    const sound= getAsset("assets/sfx/nightwinner.wav")
+    nightsound=kap.play(sound);
+    nightsound.onEnd(()=>{
+        kap.destroyAll("win");
+        rendernightStart();
+    });
 }
 let customnight=null;
 function renderCustomNightBackground(){
@@ -1195,6 +1213,7 @@ let winning=false;
 let winningisPlayed=false;
 let score=0;
 let maxscore=getAi("foxy")*50+getAi("bonnie")*50+getAi("freddy")*50+getAi("chica")*50+getAi("funtimefoxy")*50+getAi("marionette")*50+getAi("witheredfoxy")*50+getAi("lolbit")*50+getAi("goldenfreddy")*50+getAi("omc")*50;
+let nightsound=null;
 let freddysound=null;
 let lolbitsound=null;
 let doorsound=null;
