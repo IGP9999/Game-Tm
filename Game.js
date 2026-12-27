@@ -555,7 +555,7 @@ const customnightStartText= kap.add([
     kap.pos(780, 80),
     kap.color(94,92,92),
     kap.fixed(),
-    kap.z(2),
+    kap.z(3),
     kap.area(),
     "customnight",
     ]);
