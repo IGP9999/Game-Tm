@@ -47,7 +47,7 @@ async function rendernightStart(){
         nightnumber++;
     } 
     const nightnumbertext= kap.add([
-    kap.text(`Night:${nightnumber}`, {size: 40, font: "VCR"}),
+    kap.text(`Night:${nightnumber}`, {size: 60, font: "VCR"}),
     kap.pos(683, 200),
     kap.color(94,92,92),
     kap.fixed(),
@@ -55,7 +55,7 @@ async function rendernightStart(){
     kap.z(2),
     "nightstart",
     ]);
-    await kap.wait(5);
+    await kap.wait(3);
     kap.destroyAll("nightstart");
     inGame=true;       
     const sound= getAsset("assets/sfx/ambience.wav");
