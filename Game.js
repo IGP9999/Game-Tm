@@ -89,6 +89,24 @@ function rendernightWin(){
     kap.destroyAll("game");
     inGame=false;
     ambience.stop();
+    leftdoor = null;
+    rightdoor = null;
+    middledoor = null;
+    office = null;
+    ta = null;
+    cam=null;
+    mask=null;
+    flashlight=null;
+    tablecam=null;
+    wf=null;
+    bonnie=null;
+    chica=null;
+    usageBars=null;
+    marionette=null;
+    gf=null;
+    foxy=null;
+    lb=null;
+    ftf=null
     const nightwinnerText = kap.add([
         kap.text("6AM", {size: 80, font: "VCR"}),
         kap.pos(683, 300),
@@ -102,6 +120,40 @@ function rendernightWin(){
     const sound= getAsset("assets/sfx/nightwinner.wav")
     nightsound=kap.play(sound);
     nightsound.onEnd(()=>{
+         poweredout=false;
+         flashCounter=0;
+         power=100;
+         seconds=0;
+         minutes=0;
+         powerDrain=0;
+         state.cam=0;
+         state.mask=false;
+         state.flashlight=false;
+         state.leftdoor=false;
+         state.middledoor=false;
+         state.rightdoor=false;
+         foxyKillTimer=0;
+         foxyTimer=10000;
+         freddyTimer=0;
+         witheredfoxyTimer=0;
+         witheredfoxy=false;
+         lolbitisPlaying=false;
+         lolbitTimer=0;
+         windingTimer=0;
+         musicBox=100;
+         musicBoxTimer=0;
+         goldenfreddy=false;
+         goldenfreddySpawnTimer=0;
+         goldenfreddyTimer=0;
+         bonnieTimer=0;
+         chicaTimer=0;
+         funtimefoxyTimer=0;
+         setPosition("foxy",1);
+         setPosition("bonnie",1);
+         setPosition("chica",1);
+         setPosition("marionette",2);
+         setPosition("freddy",0);
+         setPosition("funtimefoxy",1);
         kap.destroyAll("win");
         rendernightStart();
     });
@@ -797,7 +849,7 @@ function customnightWin(){
          setPosition("chica",1);
          setPosition("marionette",2);
          setPosition("freddy",0);
-         setPosition("funtimefoxy",1)
+         setPosition("funtimefoxy",1);
          renderMenu();
          });
 }
