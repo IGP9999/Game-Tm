@@ -1235,11 +1235,6 @@ kap.onUpdate(() => {
     if (state.cam===0 && goldenfreddy){
         gf.z=5;
     }
-    if (goldenfreddySpawnTimer>=goldenfreddyWaitTimer && !goldenfreddy && state.cam===0){
-        goldenfreddyWaitTimer=Math.floor(Math.random()*6)*1000+10000-(getAi("goldenfreddy")*250);
-        goldenfreddy=true; 
-        goldenfreddySpawnTimer=0;
-    }
     if (goldenfreddy && (state.mask || state.cam!==0)){
         goldenfreddy=false;
         goldenfreddyTimer=0;
@@ -1547,6 +1542,11 @@ document.addEventListener("keydown", (e) => {
       kap.play(sound,{volume: 0.5});
       state.cam=0; 
       cam.z=0.5;
+      if (goldenfreddySpawnTimer>=goldenfreddyWaitTimer && !goldenfreddy){
+        goldenfreddyWaitTimer=Math.floor(Math.random()*6)*1000+10000-(getAi("goldenfreddy")*250);
+        goldenfreddy=true; 
+        goldenfreddySpawnTimer=0;
+     }
      }
     }
     if (e.key === "d") {
