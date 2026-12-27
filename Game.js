@@ -1152,7 +1152,12 @@ kap.onUpdate(() => {
 });
 kap.onUpdate(() => { 
     if (!winning) return;
+    if (score<maxscore){
     score+=maxscore/600;
+    }
+    if (score>maxscore){
+        score=maxscore;
+    }
     kap.destroyAll("win");
     customnightWin();
 });
