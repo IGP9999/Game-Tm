@@ -1209,6 +1209,7 @@ kap.onUpdate(() => {
     if (seconds>=60){
     seconds=0;
     minutes++;
+    }
     if (minutes>=6 && !challenges.longnights){
         winning=true;
     }
