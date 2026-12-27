@@ -681,6 +681,7 @@ function customnightWin(){
         bonnieTimer=0;
         chicaTimer=0;
         funtimefoxyTimer=0;
+        score=0;
         setPosition("foxy",1);
         setPosition("bonnie",1);
         setPosition("chica",1);
@@ -1075,6 +1076,7 @@ const characters = [
   { id: "omc", ai: 0 }// every 30-(Ai) seconds he will appear when you pull down the camera and you have to time
 ];
 let winning=false;
+let score=0;
 let maxscore=getAi("foxy")*50+getAi("bonnie")*50+getAi("freddy")*50+getAi("chica")*50+getAi("funtimefoxy")*50+getAi("marionette")*50+getAi("witheredfoxy")*50+getAi("lolbit")*50+getAi("goldenfreddy")*50+getAi("omc")*50;
 let freddysound=null;
 let lolbitsound=null;
