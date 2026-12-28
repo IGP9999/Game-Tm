@@ -2245,7 +2245,7 @@ kap.onUpdate(() => {
     }
 });
 document.addEventListener("keydown", (e) => {
-    if (power<=0) return;
+    if (power<=0 || !inGame) return;
     if (e.key === getKey("winding")) {
       winding=true;
     }
