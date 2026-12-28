@@ -2031,6 +2031,15 @@ document.addEventListener("keydown", (e) => {
     if (e.key === getKey("winding")) {
       winding=true;
     }
+    if (e.key === "Escape") {
+      if(inCustomNight){
+          kap.destroyAll("customnight");
+          kap.destroyAll("customnightBackground");
+          inMenu=true;
+          inCustomNight=false;
+          renderMenu();
+      }
+    }
     if (e.key === "p") {
         if (playcustom){
         customnightWin();
