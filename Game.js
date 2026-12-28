@@ -1742,7 +1742,7 @@ kap.onUpdate(() => {
     if (foxyKillTimer>=3000+((20-getAi("foxy"))*250) && !state.middledoor && !challenges.aggressive){
         jumpscare("Foxy");
     }
-    if (foxyKillTimer>=2000+((20-getAi("foxy"))*250) && !state.middledoor && !challenges.aggressive){
+    if (foxyKillTimer>=2000+((20-getAi("foxy"))*250) && !state.middledoor && challenges.aggressive){
         jumpscare("Foxy");
     }
     if (foxyTimer<0 && foxyKillTimer>=3000 && state.middledoor){
@@ -1863,7 +1863,7 @@ kap.onUpdate(() => {
         lolbit=true;
         lolbitWaitTimer=Math.floor(Math.random()*11)*1000+30000-(getAi("lolbit")*500);
     }
-    if (lolbitTimer>lolbitWaitTimer && !challenges.aggressive){
+    if (lolbitTimer>lolbitWaitTimer && challenges.aggressive){
         lolbitTimer=0;
         lolbit=true;
         lolbitWaitTimer=Math.floor(Math.random()*6)*1000+20000-(getAi("lolbit")*500);
@@ -2112,7 +2112,7 @@ document.addEventListener("keydown", (e) => {
         goldenfreddy=true; 
         goldenfreddySpawnTimer=0;
       }
-         if (goldenfreddySpawnTimer>=goldenfreddyWaitTimer && !goldenfreddy && !challenges.aggressive){
+         if (goldenfreddySpawnTimer>=goldenfreddyWaitTimer && !goldenfreddy && challenges.aggressive){
         goldenfreddyWaitTimer=Math.floor(Math.random()*4)*1000+7000-(getAi("goldenfreddy")*250);
         goldenfreddy=true; 
         goldenfreddySpawnTimer=0;
