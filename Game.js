@@ -1944,22 +1944,22 @@ kap.onUpdate(() => {
      }
       setPosition("funtimefoxy",31);
     }
-    if (funtimefoxyTimer>3000+(20-getAi("funtimefoxy")*250 && getPosition("funtimefoxy")===11 && !challenges.aggressive){
+    if (funtimefoxyTimer>3000+(20-getAi("funtimefoxy"))*250 && getPosition("funtimefoxy")===11 && !challenges.aggressive){
       jumpscare("Funtime Foxy");
     }
-    if (funtimefoxyTimer>2000+(20-getAi("funtimefoxy")*250 && getPosition("funtimefoxy")===11 && challenges.aggressive){
+    if (funtimefoxyTimer>2000+(20-getAi("funtimefoxy"))*250 && getPosition("funtimefoxy")===11 && challenges.aggressive){
       jumpscare("Funtime Foxy");
     }
-    if (funtimefoxyTimer>3000+(20-getAi("funtimefoxy")*250 && getPosition("funtimefoxy")===21 && !challenges.aggressive){
+    if (funtimefoxyTimer>3000+(20-getAi("funtimefoxy"))*250 && getPosition("funtimefoxy")===21 && !challenges.aggressive){
       jumpscare("Funtime Foxy");
     }
-    if (funtimefoxyTimer>2000+(20-getAi("funtimefoxy")*250 && getPosition("funtimefoxy")===21 && challenges.aggressive){
+    if (funtimefoxyTimer>2000+(20-getAi("funtimefoxy"))*250 && getPosition("funtimefoxy")===21 && challenges.aggressive){
       jumpscare("Funtime Foxy");
     }
-    if (funtimefoxyTimer>3000+(20-getAi("funtimefoxy")*250 && getPosition("funtimefoxy")===31 && !challenges.aggressive){
+    if (funtimefoxyTimer>3000+(20-getAi("funtimefoxy"))*250 && getPosition("funtimefoxy")===31 && !challenges.aggressive){
       jumpscare("Funtime Foxy");
     }
-    if (funtimefoxyTimer>2000+(20-getAi("funtimefoxy")*250 && getPosition("funtimefoxy")===31 && challenges.aggressive){
+    if (funtimefoxyTimer>2000+(20-getAi("funtimefoxy"))*250 && getPosition("funtimefoxy")===31 && challenges.aggressive){
       jumpscare("Funtime Foxy");
     }
     if (getPosition("funtimefoxy")===11 && state.leftdoor){
