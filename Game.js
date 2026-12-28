@@ -58,7 +58,7 @@ function renderSettings(){
     kap.fixed(),
     kap.anchor("right"),
     kap.area(),
-    kap.z(2),
+    kap.z(5),
     "settings",
     ]);
     const backtext= kap.add([
