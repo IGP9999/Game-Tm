@@ -1492,7 +1492,6 @@ kap.onUpdate(() => {
     if (!inSettings) return;
     kap.destroyAll("settings");
     renderSettings();
-    }
 });
 kap.onUpdate(() => { 
     if (!inGame) return;
