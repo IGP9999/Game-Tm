@@ -2560,6 +2560,9 @@ function getMechanic(str) {
 }
 function setKey(str,k) {
   for (let i = 0; i < keybinds.length; i++) {
+    if (keybinds[i].key === k) {
+    return;
+   }
    if (keybinds[i].mechanic === str) {
      keybinds[i].key=k;
     return;
