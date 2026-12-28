@@ -47,7 +47,7 @@ async function rendernightStart(){
         nightnumber++;
     } 
     if (!challenges.aggressive){
-        witheredfoxyWaitTimer=Math.floor(Math.random()*9)*1000+17000-(getAi("witheredfoxy")*500);
+        witheredfoxyWaitTimer=Math.floor(Math.random()*6)*1000+17000-(getAi("witheredfoxy")*500);
     }
     if (challenges.aggressive){
         witheredfoxyWaitTimer=Math.floor(Math.random()*3)*1000+15000-(getAi("witheredfoxy")*500);
@@ -103,7 +103,7 @@ async function rendernightStart(){
 }
 async function rendercustomnightStart(){
      if (!challenges.aggressive){
-        witheredfoxyWaitTimer=Math.floor(Math.random()*9)*1000+17000-(getAi("witheredfoxy")*500);
+        witheredfoxyWaitTimer=Math.floor(Math.random()*6)*1000+17000-(getAi("witheredfoxy")*500);
     }
     if (challenges.aggressive){
         witheredfoxyWaitTimer=Math.floor(Math.random()*3)*1000+15000-(getAi("witheredfoxy")*500);
@@ -1458,7 +1458,7 @@ kap.onUpdate(() => {
     wf.z=2;
     if (witheredfoxyTimer>witheredfoxyWaitTimer && !witheredfoxy) {
         if (!challenges.aggressive){
-        witheredfoxyWaitTimer=Math.floor(Math.random()*9)*1000+17000-(getAi("witheredfoxy")*500);
+        witheredfoxyWaitTimer=Math.floor(Math.random()*6)*1000+17000-(getAi("witheredfoxy")*500);
         }
      if (challenges.aggressive){
         witheredfoxyWaitTimer=Math.floor(Math.random()*3)*1000+15000-(getAi("witheredfoxy")*500);
