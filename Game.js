@@ -2203,7 +2203,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key=== getKey("lolbitkey1")){
     handleLolbit(e.key);
     }
-     if (e.key=== getKey("lolbitkey2"){
+     if (e.key=== getKey("lolbitkey2")){
     handleLolbit(e.key);
     }
 });
