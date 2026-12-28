@@ -52,7 +52,7 @@ document.addEventListener("keydown", (e) => {
 });
 function renderSettings(){
     const leftdoortext= kap.add([
-    kap.text(`Left Door:${getKey("leftdoor")}`, {size: 30, font: "VCR"F}),
+    kap.text(`Left Door:${getKey("leftdoor")}`, {size: 30, font: "VCR"}),
     kap.pos(1350, 100),
     kap.color(255,255,255),
     kap.fixed(),
