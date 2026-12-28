@@ -1052,6 +1052,8 @@ if (nightnumber>0){
 });
 
 custom.onClick(() => {
+    const sound= getAsset("assets/sfx/blip.wav");
+    kap.play(sound);
     inMenu = false;
     inCustomNight=true;
     kap.destroyAll("menu");
@@ -1060,6 +1062,8 @@ custom.onClick(() => {
     customnight.opacity=1;
 });
     settings.onClick(() => {
+    const sound= getAsset("assets/sfx/blip.wav");
+    kap.play(sound);
     inMenu = false;
     kap.destroyAll("menu");
     renderSettings();
@@ -2034,7 +2038,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if(inCustomNight){
           kap.destroyAll("customnight");
-          kap.destroyAll("customnightBackground");
+          customnight.opacity=0;
           inMenu=true;
           inCustomNight=false;
           renderMenu();
