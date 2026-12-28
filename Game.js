@@ -41,9 +41,9 @@ kap.onLoad(() => {
     inMenu = true;
     renderMenu();
 });
-function rebindKey(mechanic){
+function rebindKey(str){
     rebinding=true;
-    replacingmechanic=mechanic;
+    replacingmechanic=str;
 }
 document.addEventListener("keydown", (e) => {
     if (!rebinding) return;
@@ -52,7 +52,7 @@ document.addEventListener("keydown", (e) => {
 });
 function renderSettings(){
     const leftdoortext= kap.add([
-    kap.text(`Left Door:${getKey("leftdoor")}`, {size: 30, font: "VCR"}),
+    kap.text(`Left Door:${getKey("leftdoor")}`, {size: 30, font: "VCR"F}),
     kap.pos(1350, 100),
     kap.color(255,255,255),
     kap.fixed(),
@@ -2562,9 +2562,8 @@ function setKey(str,k) {
         return;
     }
    if (keybinds[i].mechanic === str) {
-     const x=i;
+     keybinds[i].key=k;
+        return;
    }
   }
-    keybinds[x].key=k;
-      return;
 }
