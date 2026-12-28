@@ -47,7 +47,7 @@ function rebindKey(str){
 }
 document.addEventListener("keydown", (e) => {
     if (!rebinding) return;
-    setKey(replacingmechanic,e.key)
+    setKey(replacingmechanic,e.key);
     rebinding = false;
 });
 function renderSettings(){
