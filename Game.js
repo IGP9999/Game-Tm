@@ -1552,7 +1552,12 @@ kap.onUpdate(() => {
     if (chicaTimer>chicaWaitTimer && getPosition("chica")===2) {
         chica.pos=kap.vec2(1100,490);
         chica.z=0.5;
+         if (!challenges.aggressive){
         chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+        }
+        if (challenges.aggressive){
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+10000-(getAi("chica")*250);
+        }
         const stage1 = getAsset("assets/placeholder1.png");
         chica.use(kap.sprite(stage1));
         setPosition("chica",3);   
@@ -1561,7 +1566,12 @@ kap.onUpdate(() => {
         jumpscare("Chica");
     }
     if (getPosition("chica")===3 && state.rightdoor){
-       chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+        if (!challenges.aggressive){
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+        }
+        if (challenges.aggressive){
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+10000-(getAi("chica")*250);
+        }
        const sound= getAsset("assets/sfx/bonk.wav");
        kap.play(sound);
        setPosition("chica",1);
