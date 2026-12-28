@@ -46,6 +46,42 @@ async function rendernightStart(){
     if (nightnumber===0){
         nightnumber++;
     } 
+    if (!challenges.aggressive){
+        witheredfoxyWaitTimer=Math.floor(Math.random()*9)*1000+17000-(getAi("witheredfoxy")*500);
+    }
+    if (challenges.aggressive){
+        witheredfoxyWaitTimer=Math.floor(Math.random()*3)*1000+15000-(getAi("witheredfoxy")*500);
+    }
+    if (!challenges.aggressive){
+        bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
+    }
+    if (challenges.aggressive){
+        bonnieWaitTimer=Math.floor(Math.random()*3)*1000+9000-(getAi("bonnie")*250);
+    }
+    if (!challenges.aggressive){
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+    }
+    if (challenges.aggressive){
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+10000-(getAi("chica")*250);
+    }
+    if (!challenges.aggressive){
+        goldenfreddyWaitTimer=Math.floor(Math.random()*6)*1000+10000-(getAi("goldenfreddy")*250);
+      }
+    if (challenges.aggressive){
+        goldenfreddyWaitTimer=Math.floor(Math.random()*4)*1000+7000-(getAi("goldenfreddy")*250);
+      }
+    if (!challenges.aggressive){
+        lolbitWaitTimer=Math.floor(Math.random()*11)*1000+30000-(getAi("lolbit")*500);
+    }
+    if (challenges.aggressive){
+        lolbitWaitTimer=Math.floor(Math.random()*6)*1000+20000-(getAi("lolbit")*500);
+    }
+    if (!challenges.aggressive){
+      funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+     }
+    if (challenges.aggressive){
+      funtimefoxyWaitTimer=Math.floor(Math.random()*3)*1000+6000-getAi("funtimefoxy")*100;
+     }
     const nightnumbertext= kap.add([
     kap.text(`Night:${nightnumber}`, {size: 60, font: "VCR"}),
     kap.pos(683, 200),
@@ -66,6 +102,42 @@ async function rendernightStart(){
     renderTime();
 }
 async function rendercustomnightStart(){
+     if (!challenges.aggressive){
+        witheredfoxyWaitTimer=Math.floor(Math.random()*9)*1000+17000-(getAi("witheredfoxy")*500);
+    }
+    if (challenges.aggressive){
+        witheredfoxyWaitTimer=Math.floor(Math.random()*3)*1000+15000-(getAi("witheredfoxy")*500);
+    }
+    if (!challenges.aggressive){
+        bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
+    }
+    if (challenges.aggressive){
+        bonnieWaitTimer=Math.floor(Math.random()*3)*1000+9000-(getAi("bonnie")*250);
+    }
+    if (!challenges.aggressive){
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+    }
+    if (challenges.aggressive){
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+10000-(getAi("chica")*250);
+    }
+    if (!challenges.aggressive){
+        goldenfreddyWaitTimer=Math.floor(Math.random()*6)*1000+10000-(getAi("goldenfreddy")*250);
+      }
+    if (challenges.aggressive){
+        goldenfreddyWaitTimer=Math.floor(Math.random()*4)*1000+7000-(getAi("goldenfreddy")*250);
+      }
+    if (!challenges.aggressive){
+        lolbitWaitTimer=Math.floor(Math.random()*11)*1000+30000-(getAi("lolbit")*500);
+    }
+    if (challenges.aggressive){
+        lolbitWaitTimer=Math.floor(Math.random()*6)*1000+20000-(getAi("lolbit")*500);
+    }
+    if (!challenges.aggressive){
+      funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+     }
+    if (challenges.aggressive){
+      funtimefoxyWaitTimer=Math.floor(Math.random()*3)*1000+6000-getAi("funtimefoxy")*100;
+     }
     const customnighttext= kap.add([
     kap.text(`Custom Night`, {size: 60, font: "VCR"}),
     kap.pos(683, 200),
@@ -1385,13 +1457,22 @@ kap.onUpdate(() => {
     
     wf.z=2;
     if (witheredfoxyTimer>witheredfoxyWaitTimer && !witheredfoxy) {
+        if (!challenges.aggressive){
         witheredfoxyWaitTimer=Math.floor(Math.random()*9)*1000+17000-(getAi("witheredfoxy")*500);
-        witheredfoxyTimer=0;
-        witheredfoxy=true;
-        const stage2 = getAsset("assets/placeholder2.png");
-        wf.use(kap.sprite(stage2)); 
+        }
+     if (challenges.aggressive){
+        witheredfoxyWaitTimer=Math.floor(Math.random()*3)*1000+15000-(getAi("witheredfoxy")*500);
     }
-    if (witheredfoxyTimer>3000 && witheredfoxy){
+    witheredfoxyTimer=0;
+    witheredfoxy=true;
+    const stage2 = getAsset("assets/placeholder2.png");
+    wf.use(kap.sprite(stage2)); 
+    }
+    if (witheredfoxyTimer>3000+(getAi("foxy")*100) && witheredfoxy && !challenges.aggressive){
+        witheredfoxy=false;
+        jumpscare("Withered Foxy");
+    }
+    if (witheredfoxyTimer>2500+(getAi("foxy")*100) && witheredfoxy && challenges.aggressive){
         witheredfoxy=false;
         jumpscare("Withered Foxy");
     }    
@@ -1406,7 +1487,12 @@ kap.onUpdate(() => {
      bonnie.z=5;   
     }
     if (bonnieTimer>bonnieWaitTimer && getPosition("bonnie")===1) {
+        if (!challenges.aggressive){
         bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
+        }
+        if (challenges.aggressive){
+        bonnieWaitTimer=Math.floor(Math.random()*3)*1000+9000-(getAi("bonnie")*250);
+        }
         bonnieTimer=0;
         bonnie.pos=kap.vec2(1100,490);
         const stage2 = getAsset("assets/placeholder2.png");
@@ -1414,7 +1500,12 @@ kap.onUpdate(() => {
         setPosition("bonnie",2);
     }
     if (bonnieTimer>bonnieWaitTimer && getPosition("bonnie")===2) {
+        if (!challenges.aggressive){
         bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
+        }
+        if (challenges.aggressive){
+        bonnieWaitTimer=Math.floor(Math.random()*3)*1000+9000-(getAi("bonnie")*250);
+        }
         bonnie.pos=kap.vec2(100,490);
         bonnieTimer=0;
         bonnie.z=0.5;
@@ -1422,7 +1513,10 @@ kap.onUpdate(() => {
         bonnie.use(kap.sprite(stage1));
         setPosition("bonnie",3);   
     }
-    if (bonnieTimer>3000+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3 && !state.leftdoor) {
+    if (bonnieTimer>3000+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3 && !state.leftdoor && !challenges.aggressive) {
+        jumpscare("Bonnie");
+    }
+    if (bonnieTimer>2500+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3 && !state.leftdoor && challenges.aggressive) {
         jumpscare("Bonnie");
     }  
     if (getPosition("bonnie")===3 && state.leftdoor){
@@ -1443,7 +1537,12 @@ kap.onUpdate(() => {
      chica.z=5;   
     }  
     if (chicaTimer>chicaWaitTimer && getPosition("chica")===1) {
+        if (!challenges.aggressive){
         chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+        }
+        if (challenges.aggressive){
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+10000-(getAi("chica")*250);
+        }
         chica.pos=kap.vec2(100,490);
         chicaTimer=0;
         const stage2 = getAsset("assets/placeholder2.png");
@@ -1568,7 +1667,11 @@ kap.onUpdate(() => {
         renderMusicBox();
     }
     
-    if (musicBoxTimer>=330-getAi("marionette")*10){
+    if ((musicBoxTimer>=330-getAi("marionette")*10) && !challenges.aggressive){
+        musicBox--; 
+        musicBoxTimer=0;
+    }
+    if ((musicBoxTimer>=280-getAi("marionette")*10) && challenges.aggressive){
         musicBox--; 
         musicBoxTimer=0;
     }
@@ -1614,7 +1717,7 @@ kap.onUpdate(() => {
         foxyTimer=10000;
     }
     if (state.cam===0 && foxyTimer>0){
-        foxyTimer-=1000/60;
+        foxyTimer-=1500/60;
     }
     if (state.cam===2 && foxyTimer>0){
         foxy.z=5;
@@ -1623,7 +1726,10 @@ kap.onUpdate(() => {
     if (foxyTimer<0){
         foxyKillTimer+=1000/60;
     }
-    if (foxyKillTimer>=3000 && !state.middledoor){
+    if (foxyKillTimer>=3000+(getAi("foxy")*250) && !state.middledoor && !challenges.aggressive){
+        jumpscare("Foxy");
+    }
+    if (foxyKillTimer>=2000+(getAi("foxy")*250) && !state.middledoor && !challenges.aggressive){
         jumpscare("Foxy");
     }
     if (foxyTimer<0 && foxyKillTimer>=3000 && state.middledoor){
@@ -1637,7 +1743,37 @@ kap.onUpdate(() => {
 kap.onUpdate(() => { 
     if (!inGame || getAi("freddy")===0) return;
     freddyTimer+=1000/60;
-    if (freddyTimer>20000-getAi("freddy")*500 && getPosition("freddy")===0)
+    if (freddyTimer>20000-getAi("freddy")*500 && getPosition("freddy")===0 && !challenges.aggressive)
+    {
+        if ((Math.floor(Math.random()*3))===2){
+         setPosition("freddy",-1);
+         const sound= getAsset("assets/sfx/freddylaughHigh.wav");
+         freddysound=kap.play(sound);
+         freddysound.onEnd(()=>{
+         freddyTimer=0;
+         setPosition("freddy",3);
+         });
+        }
+        else if ((Math.floor(Math.random()*3))===1){
+         setPosition("freddy",-1);
+         const sound= getAsset("assets/sfx/freddylaugh.wav");
+         freddysound=kap.play(sound);
+         freddysound.onEnd(()=>{
+         freddyTimer=0;
+         setPosition("freddy",2);
+         });
+        }
+        else {
+         setPosition("freddy",-1);
+         const sound= getAsset("assets/sfx/freddylaughLow.wav");
+         freddysound=kap.play(sound);
+         freddysound.onEnd(()=>{
+         freddyTimer=0;
+         setPosition("freddy",1);
+         });
+        }
+    }
+    if (freddyTimer>16000-getAi("freddy")*500 && getPosition("freddy")===0 && challenges.aggressive)
     {
         if ((Math.floor(Math.random()*3))===2){
          setPosition("freddy",-1);
@@ -1709,10 +1845,15 @@ kap.onUpdate(() => {
      lolbitsound=kap.play(sound, {loop: true},{volume:0.5});
      lolbitisPlaying=true;
     }
-    if (lolbitTimer>lolbitWaitTimer){
+    if (lolbitTimer>lolbitWaitTimer && !challenges.aggressive){
         lolbitTimer=0;
         lolbit=true;
         lolbitWaitTimer=Math.floor(Math.random()*11)*1000+30000-(getAi("lolbit")*500);
+    }
+    if (lolbitTimer>lolbitWaitTimer && !challenges.aggressive){
+        lolbitTimer=0;
+        lolbit=true;
+        lolbitWaitTimer=Math.floor(Math.random()*6)*1000+20000-(getAi("lolbit")*500);
     }
 });
 kap.onUpdate(() => { 
@@ -1724,17 +1865,32 @@ kap.onUpdate(() => {
     }  
     if (funtimefoxyTimer>funtimefoxyWaitTimer && getPosition("funtimefoxy")===1){
       funtimefoxyTimer=0;
+     if (!challenges.aggressive){
       funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+     }
+    if (challenges.aggressive){
+      funtimefoxyWaitTimer=Math.floor(Math.random()*3)*1000+6000-getAi("funtimefoxy")*100;
+     }
       setPosition("funtimefoxy",2);
     }
     if (funtimefoxyTimer>funtimefoxyWaitTimer && getPosition("funtimefoxy")===2){
       funtimefoxyTimer=0;
+    if (!challenges.aggressive){
       funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+     }
+    if (challenges.aggressive){
+      funtimefoxyWaitTimer=Math.floor(Math.random()*3)*1000+6000-getAi("funtimefoxy")*100;
+     }
       setPosition("funtimefoxy",3);
     }
     if (funtimefoxyTimer>funtimefoxyWaitTimer && getPosition("funtimefoxy")===3){
       funtimefoxyTimer=0;
+      if (!challenges.aggressive){
       funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+     }
+    if (challenges.aggressive){
+      funtimefoxyWaitTimer=Math.floor(Math.random()*3)*1000+6000-getAi("funtimefoxy")*100;
+     }
       if (Math.random()*3>2){
         setPosition("funtimefoxy",10);
       }
@@ -1747,26 +1903,50 @@ kap.onUpdate(() => {
     }
     if (funtimefoxyTimer>funtimefoxyWaitTimer && getPosition("funtimefoxy")===10){
       funtimefoxyTimer=0;
+      if (!challenges.aggressive){
       funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+     }
+    if (challenges.aggressive){
+      funtimefoxyWaitTimer=Math.floor(Math.random()*3)*1000+6000-getAi("funtimefoxy")*100;
+     }
       setPosition("funtimefoxy",11);
     }
     if (funtimefoxyTimer>funtimefoxyWaitTimer && getPosition("funtimefoxy")===20){
       funtimefoxyTimer=0;
+      if (!challenges.aggressive){
       funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+     }
+    if (challenges.aggressive){
+      funtimefoxyWaitTimer=Math.floor(Math.random()*3)*1000+6000-getAi("funtimefoxy")*100;
+     }
       setPosition("funtimefoxy",21);
     }
     if (funtimefoxyTimer>funtimefoxyWaitTimer && getPosition("funtimefoxy")===30){
       funtimefoxyTimer=0;
+      if (!challenges.aggressive){
       funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
+     }
+    if (challenges.aggressive){
+      funtimefoxyWaitTimer=Math.floor(Math.random()*3)*1000+6000-getAi("funtimefoxy")*100;
+     }
       setPosition("funtimefoxy",31);
     }
-    if (funtimefoxyTimer>3000 && getPosition("funtimefoxy")===11){
+    if (funtimefoxyTimer>3000+getAi("funtimefoxy") && getPosition("funtimefoxy")===11 && !challenges.aggressive){
       jumpscare("Funtime Foxy");
     }
-    if (funtimefoxyTimer>3000 && getPosition("funtimefoxy")===21){
+    if (funtimefoxyTimer>2000+getAi("funtimefoxy") && getPosition("funtimefoxy")===11 && challenges.aggressive){
       jumpscare("Funtime Foxy");
     }
-    if (funtimefoxyTimer>3000 && getPosition("funtimefoxy")===31){
+    if (funtimefoxyTimer>3000+getAi("funtimefoxy") && getPosition("funtimefoxy")===21 && !challenges.aggressive){
+      jumpscare("Funtime Foxy");
+    }
+    if (funtimefoxyTimer>2000+getAi("funtimefoxy") && getPosition("funtimefoxy")===21 && challenges.aggressive){
+      jumpscare("Funtime Foxy");
+    }
+    if (funtimefoxyTimer>3000+getAi("funtimefoxy") && getPosition("funtimefoxy")===31 && !challenges.aggressive){
+      jumpscare("Funtime Foxy");
+    }
+    if (funtimefoxyTimer>2000+getAi("funtimefoxy") && getPosition("funtimefoxy")===31 && challenges.aggressive){
       jumpscare("Funtime Foxy");
     }
     if (getPosition("funtimefoxy")===11 && state.leftdoor){
@@ -1914,11 +2094,16 @@ document.addEventListener("keydown", (e) => {
       kap.play(sound,{volume: 0.5});
       state.cam=0; 
       cam.z=0.5;
-      if (goldenfreddySpawnTimer>=goldenfreddyWaitTimer && !goldenfreddy){
+      if (goldenfreddySpawnTimer>=goldenfreddyWaitTimer && !goldenfreddy && !challenges.aggressive){
         goldenfreddyWaitTimer=Math.floor(Math.random()*6)*1000+10000-(getAi("goldenfreddy")*250);
         goldenfreddy=true; 
         goldenfreddySpawnTimer=0;
-     }
+      }
+         if (goldenfreddySpawnTimer>=goldenfreddyWaitTimer && !goldenfreddy && !challenges.aggressive){
+        goldenfreddyWaitTimer=Math.floor(Math.random()*4)*1000+7000-(getAi("goldenfreddy")*250);
+        goldenfreddy=true; 
+        goldenfreddySpawnTimer=0;
+      }
      }
     }
     if (e.key === "d") {
@@ -2033,7 +2218,7 @@ let foxy=null;
 let lb=null;
 let ftf=null;
 function renderGame() {
-    const doorL = getAsset("assets/leftdoorOpen.png"); // i dont know what u named the file
+    const doorL = getAsset("assets/leftdoorOpen.png");
     if (!leftdoor) {
         leftdoor = kap.add([
             kap.sprite(doorL),
