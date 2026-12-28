@@ -52,7 +52,7 @@ document.addEventListener("keydown", (e) => {
 });
 function renderSettings(){
     const keybindstext= kap.add([
-    kap.text(`Keybinds`, {size: 30, font: "VCR"}),
+    kap.text(`Keybinds:`, {size: 30, font: "VCR"}),
     kap.pos(1350, 50),
     kap.color(255,255,255),
     kap.fixed(),
