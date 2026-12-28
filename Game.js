@@ -24,7 +24,6 @@ async function addAssets() {
     })
   );
 }
-
 function getAsset(path) {
     for (let index = 0; index < assets.length; index++) {
         if (assets[index].src === path) {
@@ -41,6 +40,15 @@ let inMenu = false;
 kap.onLoad(() => {
     inMenu = true;
     renderMenu();
+});
+function rebindKey(mechanic){
+    rebinding=true;
+    replacingmechanic=mechanic;
+}
+document.addEventListener("keydown", (e) => {
+    if (!rebinding) return;
+    setKey(replacingmechanic,e.key)
+    rebinding = false;
 });
 function renderSettings(){
     const leftdoortext= kap.add([
@@ -64,10 +72,14 @@ function renderSettings(){
     ]);
     backtext.onClick(() => {
     inMenu=true
+    inSettings=false;
     kap.destroyAll("settings")
     renderMenu()
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
+    leftdoortext.onClick(() => {
+        rebindKey("leftdoor");
+     });
 });
 }
 async function rendernightStart(){
@@ -1065,6 +1077,7 @@ custom.onClick(() => {
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     inMenu = false;
+    inSettings=true;
     kap.destroyAll("menu");
     renderSettings();
 });
@@ -1400,6 +1413,7 @@ const challengelist = [
   "Challenge 7", 
   "Challenge 8",
 ];
+let replacingmechanic=null;
 let continuecolor="#323232";
 let nightnumber=0;
 let playnight=false;
@@ -1438,12 +1452,14 @@ let lolbitisPlaying=false
 let goldenfreddySpawnTimer=0;
 let goldenfreddyTimer=0;
 let omcTimer=0;
+let rebinding=false;
 let winding=false;
 let powerDrain = 0;
 let poweredout=false;
 let musicBoxDrain = 0;
 let inGame = false;
 let inCustomNight = false;
+let inSettings=false;
 let flashCounter=0;
 let fishPosition=1;
 const state = {
@@ -1470,6 +1486,14 @@ kap.onUpdate(() => {
     if (inCustomNight){
     kap.destroyAll("customnight")
     renderCustomNight();
+    }
+});
+kap.onUpdate(() => { 
+    if (!inSettings) return;
+    if (power<=0){
+      const sound= getAsset("assets/sfx/powerdown.wav");
+      kap.play(sound);
+      poweredout=true;
     }
 });
 kap.onUpdate(() => { 
@@ -2524,6 +2548,14 @@ function getKey(str) {
    if (keybinds[i].mechanic === str) {
     const key = keybinds[i].key;
     return key;
+   }
+  }   
+}
+function getMechanic(str) {
+  for (let i = 0; i < keybinds.length; i++) {
+   if (keybinds[i].key === str) {
+    const mechanic = keybinds[i].mechanic;
+    return mechanic;
    }
   }   
 }
