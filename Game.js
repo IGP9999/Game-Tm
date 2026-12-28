@@ -1246,7 +1246,7 @@ let killedCharacter=null;
 const keybinds = [
   { mechanic: "leftdoor", key: "a"},
   { mechanic: "middledoor", key: "w" },
-  { mechanic: "rightdoor":, key: "d"},
+  { mechanic: "rightdoor", key: "d"},
   { mechanic: "mask", key: "q" },
   { mechanic: "flashlight", key: "e" },
   { mechanic: "cams", key: "e" },
@@ -2262,7 +2262,11 @@ function setPosition(char,x) {
    }
   }   
 }
-// bonnie goes left chica goes right freddy should do the hor hor hor foxy should
-// office = 0 left = 1 middle = 2 right = 3
-
-  
+function getKey(str) {
+  for (let i = 0; i < keybinds.length; i++) {
+   if (keybinds[i].mechanic === str) {
+    const key = keybinds[i].key;
+    return key;
+   }
+  }   
+}
