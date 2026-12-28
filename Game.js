@@ -910,6 +910,24 @@ function renderMenu() {
         kap.area(),
         "menu",
         ]);
+    const settings = kap.add([
+        kap.text(`Settings`, {size: 40, font: "VCR"}),
+        kap.pos(70, 320),
+        kap.color("#ffffff"),
+        kap.fixed(),
+        kap.z(2),
+        kap.area(),
+        "menu",
+        ]);
+    const credits = kap.add([
+        kap.text(`Credits`, {size: 40, font: "VCR"}),
+        kap.pos(70, 380),
+        kap.color("#ffffff"),
+        kap.fixed(),
+        kap.z(2),
+        kap.area(),
+        "menu",
+        ]);
     addLines();
     play.onClick(() => {
     playnight=true;
