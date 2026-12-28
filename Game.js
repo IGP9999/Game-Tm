@@ -81,18 +81,8 @@ function renderCredits(){
     "credits",
     ]);
     const soundfxtext= kap.add([
-    kap.text(`Sound Effects: Fnaf1,UCN`, {size: 50, font: "VCR"}),
+    kap.text(`Sound Effects: FNAF1,UCN`, {size: 50, font: "VCR"}),
     kap.pos(683, 220),
-    kap.color(255,255,255),
-    kap.fixed(),
-    kap.anchor("center"),
-    kap.area(),
-    kap.z(2),
-    "credits",
-    ]);
-    const noaitext= kap.add([
-    kap.text(`Game Created Without The Use Of Any Ai`, {size: 50, font: "VCR"}),
-    kap.pos(683, 280),
     kap.color(255,255,255),
     kap.fixed(),
     kap.anchor("center"),
