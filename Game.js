@@ -91,7 +91,7 @@ function renderCredits(){
     "credits",
     ]);
     const noaitext= kap.add([
-    kap.text(`Game Created Without Any Ai`, {size: 50, font: "VCR"}),
+    kap.text(`Game Created Without The Use Of Any Ai`, {size: 50, font: "VCR"}),
     kap.pos(683, 280),
     kap.color(255,255,255),
     kap.fixed(),
