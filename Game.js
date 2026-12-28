@@ -1358,7 +1358,7 @@ const keybinds = [
   { mechanic: "rightdoor", key: "d"},
   { mechanic: "mask", key: "q" },
   { mechanic: "flashlight", key: "e" },
-  { mechanic: "cams", key: "e" },
+  { mechanic: "cams", key: "s" },
   { mechanic: "cam1", key: "1" },
   { mechanic: "cam2", key: "2" },
   { mechanic: "cam3", key: "3" },
