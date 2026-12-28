@@ -2564,7 +2564,7 @@ function setKey(str,k) {
     return;
    }
    if (keybinds[i].mechanic === str) {
-     const x=i
+     const x=i;
    }
   }
     keybinds[x].key=k;
