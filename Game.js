@@ -51,6 +51,16 @@ document.addEventListener("keydown", (e) => {
     rebinding = false;
 });
 function renderSettings(){
+    const keybindstext= kap.add([
+    kap.text(`Keybinds`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 50),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
     const leftdoortext= kap.add([
     kap.text(`Left Door:${getKey("leftdoor")}`, {size: 30, font: "VCR"}),
     kap.pos(1350, 100),
@@ -58,12 +68,133 @@ function renderSettings(){
     kap.fixed(),
     kap.anchor("right"),
     kap.area(),
-    kap.z(5),
+    kap.z(2),
     "settings",
     ]);
+    const middledoortext= kap.add([
+    kap.text(`Middle Door:${getKey("middledoor")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 140),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const rightdoortext= kap.add([
+    kap.text(`Right Door:${getKey("rightdoor")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 180),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const masktext= kap.add([
+    kap.text(`Mask:${getKey("mask")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 220),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const flashlighttext= kap.add([
+    kap.text(`Flashlight:${getKey("flashlight")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 260),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const camstext= kap.add([
+    kap.text(`Open/Close Camera:${getKey("cams")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 300),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const cam1text= kap.add([
+    kap.text(`Camera 1:${getKey("cam1")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 340),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const cam2text= kap.add([
+    kap.text(`Camera 2:${getKey("cam2")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 380),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const cam3text= kap.add([
+    kap.text(`Camera 3:${getKey("cam3")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 420),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const lolbitkey1text= kap.add([
+    kap.text(`Lolbit Key 1:${getKey("lolbitkey1")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 460),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const lolbitkey2text= kap.add([
+    kap.text(`Lolbit Key 2:${getKey("lolbitkey2")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 500),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const omctext= kap.add([
+    kap.text(`Catch Fish:${getKey("omc")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 540),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const windingtext= kap.add([
+    kap.text(`Wind Music Box:${getKey("winding")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 580),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    
     const backtext= kap.add([
     kap.text(`Back`, {size: 30, font: "VCR"}),
-    kap.pos(100, 100),
+    kap.pos(25, 25),
     kap.color(255,255,255),
     kap.fixed(),
     kap.area(),
@@ -82,6 +213,66 @@ function renderSettings(){
         const sound= getAsset("assets/sfx/blip.wav");
         kap.play(sound);
         rebindKey("leftdoor");
+     });
+    middledoortext.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        rebindKey("middledoor");
+     });
+    rightdoortext.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        rebindKey("rightdoor");
+     });
+    camstext.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        rebindKey("cams");
+     });
+    cam1text.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        rebindKey("cam1");
+     });
+    cam2text.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        rebindKey("cam2");
+     });
+    cam3text.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        rebindKey("cam3");
+     });
+    lolbitkey1text.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        rebindKey("lolbitkey1");
+     });
+    lolbitkey2text.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        rebindKey("lolbitkey2");
+     });
+    masktext.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        rebindKey("mask");
+     });
+    flashlighttext.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        rebindKey("flashlight");
+     });
+    omctext.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        rebindKey("omc");
+     });
+    windingtext.onClick(() => {
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        rebindKey("winding");
      });
 }
 async function rendernightStart(){
