@@ -1490,10 +1490,8 @@ kap.onUpdate(() => {
 });
 kap.onUpdate(() => { 
     if (!inSettings) return;
-    if (power<=0){
-      const sound= getAsset("assets/sfx/powerdown.wav");
-      kap.play(sound);
-      poweredout=true;
+    kap.destroyAll("settings");
+    renderSettings();
     }
 });
 kap.onUpdate(() => { 
