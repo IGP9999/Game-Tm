@@ -78,7 +78,9 @@ function renderSettings(){
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     leftdoortext.onClick(() => {
-        setKey("leftdoor","k");
+        const sound= getAsset("assets/sfx/blip.wav");
+        kap.play(sound);
+        setKey("leftdoor","t");
      });
 });
 }
@@ -2558,12 +2560,12 @@ function getMechanic(str) {
 }
 function setKey(str,k) {
   for (let i = 0; i < keybinds.length; i++) {
-    if (keybinds[i].key=k){
+    if (keybinds[i].key= k){
         return;
     }
    if (keybinds[i].mechanic === str) {
      keybinds[i].key=k;
-        return;
+    return;
    }
   }
 }
