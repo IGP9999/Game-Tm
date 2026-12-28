@@ -50,6 +50,65 @@ document.addEventListener("keydown", (e) => {
     setKey(replacingmechanic,e.key);
     rebinding = false;
 });
+function renderCredits(){
+    const backtext= kap.add([
+    kap.text(`Back`, {size: 30, font: "VCR"}),
+    kap.pos(25, 25),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.area(),
+    kap.z(2),
+    "credits",
+    ]);
+    const artisttext= kap.add([
+    kap.text(`Artist: Aloe`, {size: 50, font: "VCR"}),
+    kap.pos(683, 100),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("center"),
+    kap.area(),
+    kap.z(2),
+    "credits",
+    ]);
+    const designertext= kap.add([
+    kap.text(`Designer/Coder: IGP`, {size: 50, font: "VCR"}),
+    kap.pos(683, 160),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("center"),
+    kap.area(),
+    kap.z(2),
+    "credits",
+    ]);
+    const soundfxtext= kap.add([
+    kap.text(`Sound Effects: Fnaf1,UCN`, {size: 50, font: "VCR"}),
+    kap.pos(683, 220),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("center"),
+    kap.area(),
+    kap.z(2),
+    "credits",
+    ]);
+    const noaitext= kap.add([
+    kap.text(`Game Created Without Any Ai`, {size: 50, font: "VCR"}),
+    kap.pos(683, 280),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("center"),
+    kap.area(),
+    kap.z(2),
+    "credits",
+    ]);
+    backtext.onClick(() => {
+    inMenu=true
+    inSettings=false;
+    kap.destroyAll("credits")
+    renderMenu()
+    const sound= getAsset("assets/sfx/blip.wav");
+    kap.play(sound);
+    });
+}
 function renderSettings(){
     const keybindstext= kap.add([
     kap.text(`Keybinds:`, {size: 30, font: "VCR"}),
@@ -190,7 +249,7 @@ function renderSettings(){
     kap.z(2),
     "settings",
     ]);
-    const keybindstext= kap.add([
+    const keybindingtext= kap.add([
     kap.text(`Click and Press a Key To Rebind`, {size: 30, font: "VCR"}),
     kap.pos(1350, 620),
     kap.color(255,255,255),
@@ -1281,6 +1340,13 @@ custom.onClick(() => {
     inSettings=true;
     kap.destroyAll("menu");
     renderSettings();
+});
+    credits.onClick(() => {
+    const sound= getAsset("assets/sfx/blip.wav");
+    kap.play(sound);
+    inMenu = false;
+    kap.destroyAll("menu");
+    renderCredits();
 });
     
 }
