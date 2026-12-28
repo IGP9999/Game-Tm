@@ -2228,6 +2228,7 @@ function increaseAi(char, x){
   for (let i = 0; i < characters.length; i++) {  
     if (characters[i].id === char) {
       characters[i].ai+=x;
+      challengenumber=0;
       if(characters[i].ai>20){
           characters[i].ai=20;
       }
