@@ -2319,10 +2319,6 @@ kap.onUpdate(() => {
     }
 });
 document.addEventListener("keydown", (e) => {
-    if (power<=0 || !inGame) return;
-    if (e.key === getKey("winding")) {
-      winding=true;
-    }
     if (e.key === "Escape") {
       if(inCustomNight){
           kap.destroyAll("customnight");
@@ -2331,6 +2327,12 @@ document.addEventListener("keydown", (e) => {
           inCustomNight=false;
           renderMenu();
       }
+    }
+});
+document.addEventListener("keydown", (e) => {
+    if (power<=0 || !inGame) return;
+    if (e.key === getKey("winding")) {
+      winding=true;
     }
     if (e.key === "p") {
         if (playcustom){
