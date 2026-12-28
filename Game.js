@@ -1225,8 +1225,23 @@ let lolbit = false;
 let witheredfoxy=false;
 let goldenfreddy=false;
 let killedCharacter=null;
+const keybinds = [
+  { mechanic: "leftdoor", key: "a"},
+  { mechanic: "middledoor", key: "w" },
+  { mechanic: "rightdoor":, key: "d"},
+  { mechanic: "mask", key: "q" },
+  { mechanic: "flashlight", key: "e" },
+  { mechanic: "cams", key: "e" },
+  { mechanic: "cam1", key: "1" },
+  { mechanic: "cam2", key: "2" },
+  { mechanic: "cam3", key: "3" },
+  { mechanic: "lolbitkey1", key: "l" },
+  { mechanic: "lolbitkey2", key: "o" },
+  { mechanic: "omc", key: "c" },
+  { mechanic: "winding", key: "Enter" }
+];
 const positions = [
-  { id: "foxy", position: 1},
+  { id: "foxy", key: 1},
   { id: "bonnie", position: 1 },
   { id: "chica", position: 1 },
   { id: "freddy", position: 0 },
