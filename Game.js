@@ -61,7 +61,7 @@ function renderCredits(){
     "credits",
     ]);
     const artisttext= kap.add([
-    kap.text(`Artist: Aloe`, {size: 50, font: "VCR"}),
+    kap.text(`Artist & Minor Coding Help: Aloe`, {size: 50, font: "VCR"}),
     kap.pos(683, 100),
     kap.color(255,255,255),
     kap.fixed(),
