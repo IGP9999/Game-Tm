@@ -1716,7 +1716,10 @@ kap.onUpdate(() => {
         goldenfreddy=false;
         goldenfreddyTimer=0;
     }  
-    if (goldenfreddyTimer>=1000 && goldenfreddy){
+    if (goldenfreddyTimer>=1000+(20-getAi("goldenfreddy"))*50 && goldenfreddy && !challenges.aggressive){
+        jumpscare("Golden Freddy");
+    }
+    if (goldenfreddyTimer>=750+(20-getAi("goldenfreddy"))*25 && goldenfreddy && challenges.aggressive){
         jumpscare("Golden Freddy");
     }
 });
