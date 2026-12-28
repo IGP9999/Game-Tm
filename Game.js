@@ -77,13 +77,13 @@ function renderSettings(){
     renderMenu()
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
+    });
     leftdoortext.onClick(() => {
         const sound= getAsset("assets/sfx/blip.wav");
         kap.play(sound);
-        setKey("leftdoor","t");
+        rebindKey("leftdoor");
      });
 });
-}
 async function rendernightStart(){
     if (nightnumber===0){
         nightnumber++;
