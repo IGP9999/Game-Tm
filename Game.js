@@ -57,7 +57,6 @@ function renderSettings(){
     kap.color(255,255,255),
     kap.fixed(),
     kap.anchor("right"),
-    kap.area(),
     kap.z(2),
     "settings",
     ]);
@@ -188,6 +187,15 @@ function renderSettings(){
     kap.fixed(),
     kap.anchor("right"),
     kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const keybindstext= kap.add([
+    kap.text(`Click and Press a Key To Rebind`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 620),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
     kap.z(2),
     "settings",
     ]);
