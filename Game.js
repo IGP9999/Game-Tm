@@ -83,7 +83,7 @@ function renderSettings(){
         kap.play(sound);
         rebindKey("leftdoor");
      });
-});
+}
 async function rendernightStart(){
     if (nightnumber===0){
         nightnumber++;
