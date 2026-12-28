@@ -2028,7 +2028,7 @@ kap.onUpdate(() => {
 });
 document.addEventListener("keydown", (e) => {
     if (power<=0) return;
-    if (e.key === "Enter") {
+    if (e.key === getKey("winding")) {
       winding=true;
     }
     if (e.key === "p") {
@@ -2039,28 +2039,28 @@ document.addEventListener("keydown", (e) => {
          rendernightWin();
         }
     }
-    if (e.key === "1") {
+    if (e.key === getKey("cam1")) {
      if (state.cam>0 && state.cam!==1){
       changeCamera(1);
       const sound= getAsset("assets/sfx/blip.wav");
       kap.play(sound,{volume: 0.5});
      }
     }
-    if (e.key === "2") {
+    if (e.key === getKey("cam2")) {
       if (state.cam>0 && state.cam!==2){
       changeCamera(2);
       const sound= getAsset("assets/sfx/blip.wav");
       kap.play(sound,{volume: 0.5});
      }
     }
-    if (e.key === "3") {
+    if (e.key === getKey("cam3")) {
       if (state.cam>0 && state.cam!==3){
       changeCamera(3);
       const sound= getAsset("assets/sfx/blip.wav");
       kap.play(sound,{volume: 0.5});
      }
     }
-    if (e.key === "q" && state.cam===0) {
+    if (e.key === getKey("mask") && state.cam===0) {
       if (e.repeat) return;
       state.mask=!state.mask;
       if (state.mask){
@@ -2074,7 +2074,7 @@ document.addEventListener("keydown", (e) => {
         kap.play(sound,{volume: 0.3});
       }
     }
-    if (e.key === "e" && state.cam===0) {
+    if (e.key === getKey("flashlight") && state.cam===0) {
       if (witheredfoxy &&!state.flashlight){
         flashCounter+=1;
       }
@@ -2093,7 +2093,7 @@ document.addEventListener("keydown", (e) => {
         flashCounter=0;
       }
     }
-    if (e.key === "w") {
+    if (e.key === getKey("middledoor")) {
       if (e.repeat) return;
       state.middledoor=!state.middledoor;
       if (state.middledoor){
@@ -2112,7 +2112,7 @@ document.addEventListener("keydown", (e) => {
         doorsound=kap.play(sound,{volume: 0.3});
       } 
     }
-    if (e.key === "a") {
+    if (e.key === getKey("leftdoor")) {
       if (e.repeat) return;
       state.leftdoor=!state.leftdoor;
       if (state.leftdoor){
@@ -2131,7 +2131,7 @@ document.addEventListener("keydown", (e) => {
         doorsound=kap.play(sound,{volume: 0.3});;
       } 
     }
-    if (e.key === "s") {
+    if (e.key === getKey("cams")) {
      if (e.repeat) return;
      if (state.cam===0)
      {
@@ -2164,7 +2164,7 @@ document.addEventListener("keydown", (e) => {
       }
      }
     }
-    if (e.key === "d") {
+    if (e.key === getKey("rightdoor")) {
       if (e.repeat) return;
       state.rightdoor=!state.rightdoor;
       if (state.rightdoor){
@@ -2183,7 +2183,7 @@ document.addEventListener("keydown", (e) => {
         doorsound=kap.play(sound,{volume: 0.3});
       } 
     }
-    if (e.key === "c") {
+    if (e.key === getKey("omc")) {
       if (fishPosition===2){
         omc=false;
       }
@@ -2191,10 +2191,10 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "i") {
         kap.debug.inspect = true;
     }
-    if (e.key=== "l"){
+    if (e.key=== getKey("lolbitkey1")){
     handleLolbit(e.key);
     }
-     if (e.key=== "o"){
+     if (e.key=== getKey("lolbitkey2"){
     handleLolbit(e.key);
     }
 });
@@ -2203,7 +2203,7 @@ document.addEventListener("keyup", (e) => {
     if (e.key === "Enter") {
     winding = false;
 }
-    if (e.key === "e" && state.cam===0 && state.flashlight) {
+    if (e.key === getKey("flashlight") && state.cam===0 && state.flashlight) {
     state.flashlight = false;
     flashlight.z=0.5;
     powerDrain--;
@@ -2218,13 +2218,13 @@ const keysLOL = {
 
 function handleLolbit(key) {
   if (!lolbit) return;
-  if (key === "l" && !keysLOL.k1) {
+  if (key === getKey("lolbitkey1") && !keysLOL.k1) {
     keysLOL.k1 = true;
   }
-  if (key === "o" && !keysLOL.k2 && keysLOL.k1) {
+  if (key === getKey("lolbitkey2") && !keysLOL.k2 && keysLOL.k1) {
     keysLOL.k2 = true;
   }
-  if (key === "l" && !keysLOL.k3 && keysLOL.k1 && keysLOL.k2) {
+  if (key === getKey("lolbitkey1") && !keysLOL.k3 && keysLOL.k1 && keysLOL.k2) {
     keysLOL.k3 = true;
     lolbit = false;
     lolbitisPlaying=false;
