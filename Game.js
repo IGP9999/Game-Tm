@@ -42,6 +42,34 @@ kap.onLoad(() => {
     inMenu = true;
     renderMenu();
 });
+function renderSettings(){
+    const leftdoortext= kap.add([
+    kap.text(`Left Door:${getKey("leftdoor")}`, {size: 30, font: "VCR"}),
+    kap.pos(1350, 100),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.anchor("right"),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    const backtext= kap.add([
+    kap.text(`Back`, {size: 30, font: "VCR"}),
+    kap.pos(100, 100),
+    kap.color(255,255,255),
+    kap.fixed(),
+    kap.area(),
+    kap.z(2),
+    "settings",
+    ]);
+    backtext.onClick(() => {
+    inMenu=true
+    kap.destroyAll("settings")
+    renderMenu()
+    const sound= getAsset("assets/sfx/blip.wav");
+    kap.play(sound);
+});
+}
 async function rendernightStart(){
     if (nightnumber===0){
         nightnumber++;
@@ -1030,6 +1058,11 @@ custom.onClick(() => {
     renderCustomNight();
     renderCustomNightBackground();
     customnight.opacity=1;
+});
+    settings.onClick(() => {
+    inMenu = false;
+    kap.destroyAll("menu");
+    renderSettings();
 });
     
 }
@@ -2480,4 +2513,16 @@ function getKey(str) {
     return key;
    }
   }   
+}
+function setKey(str,k) {
+  for (let i = 0; i < keybinds.length; i++) {
+    if (keybinds[i].key=k){
+        return;
+    }
+   if (keybinds[i].mechanic === str) {
+     const x=i;
+   }
+  }
+    keybinds[x].key=k;
+      return;
 }
