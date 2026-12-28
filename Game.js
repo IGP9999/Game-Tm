@@ -1816,13 +1816,22 @@ kap.onUpdate(() => {
          });
         }
     }
-    if (freddyTimer>2000 && getPosition("freddy")===1 && !state.leftdoor){
+    if (freddyTimer>2000+(20-getAi("freddy"))*250 && getPosition("freddy")===1 && !state.leftdoor && !challenges.aggressive){
         jumpscare("Freddy");
     }
-    if (freddyTimer>2000 && getPosition("freddy")===2 && !state.middledoor){
+    if (freddyTimer>1000+(20-getAi("freddy"))*250 && getPosition("freddy")===1 && !state.leftdoor && challenges.aggressive){
         jumpscare("Freddy");
     }
-    if (freddyTimer>2000 && getPosition("freddy")===3 && !state.rightdoor){
+    if (freddyTimer>2000+(20-getAi("freddy"))*250 && getPosition("freddy")===2 && !state.middledoor && !challenges.aggressive){
+        jumpscare("Freddy");
+    }
+    if (freddyTimer>1000+(20-getAi("freddy"))*250 && getPosition("freddy")===2 && !state.middledoor && challenges.aggressive){
+        jumpscare("Freddy");
+    }
+    if (freddyTimer>2000+(20-getAi("freddy"))*250 && getPosition("freddy")===3 && !state.rightdoor &&!challenges.aggressive){
+        jumpscare("Freddy");
+    }
+    if (freddyTimer>1000+(20-getAi("freddy"))*250 && getPosition("freddy")===3 && !state.rightdoor &&challenges.aggressive){
         jumpscare("Freddy");
     }
     if (getPosition("freddy")===1 && state.leftdoor){
