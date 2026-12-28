@@ -78,7 +78,7 @@ function renderSettings(){
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     leftdoortext.onClick(() => {
-        rebindKey("leftdoor");
+        setKey("leftdoor","k");
      });
 });
 }
