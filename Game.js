@@ -1993,8 +1993,8 @@ kap.onUpdate(() => {
     }
 });
 kap.onUpdate(() => { 
-    if (!inCustomNight) return;
-    if (challengelist[challengenumber]==="4/20"){
+if (!inCustomNight) return;
+if (challengelist[challengenumber]==="4/20"){
         setAi("foxy",20);
         setAi("bonnie",20);
         setAi("freddy",20);
@@ -2006,7 +2006,7 @@ kap.onUpdate(() => {
         setAi("omc",0);
         setAi("goldenfreddy",0);
     }
-    if (challengelist[challengenumber]==="Top Shelf"){
+if (challengelist[challengenumber]==="Top Shelf"){
         setAi("foxy",20);
         setAi("bonnie",20);
         setAi("freddy",20);
@@ -2018,7 +2018,7 @@ kap.onUpdate(() => {
         setAi("omc",0);
         setAi("goldenfreddy",0);
     }
-    if (challengelist[challengenumber]==="Bottom Shelf"){
+if (challengelist[challengenumber]==="Bottom Shelf"){
         setAi("foxy",0);
         setAi("bonnie",0);
         setAi("freddy",0);
