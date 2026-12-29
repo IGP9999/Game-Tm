@@ -2034,7 +2034,7 @@ kap.onUpdate(() => {
 kap.onUpdate(() => { 
     if (!inGame || getAi("marionette")===0) return;
     const sound2 = getAsset("assets/sfx/musicbox.wav")
-    if (state.cam===0 && !marionettemuted){
+    if (state.cam!==getPosition("marionette") && !marionettemuted){
     marionettesound= kap.play(sound2,{loop:true}, {volume:0.0});
     marionettesound.stop();
     musicBoxTimer+=1000/60;
