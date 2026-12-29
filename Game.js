@@ -2034,7 +2034,7 @@ kap.onUpdate(() => {
 kap.onUpdate(() => { 
     if (!inGame || getAi("marionette")===0) return;
     const sound2 = getAsset("assets/sfx/musicbox.wav")
-    if (state.cam===0 && !marionettenmuted){
+    if (state.cam===0 && !marionettemuted){
     marionettesound= kap.play(sound2,{loop:true}, {volume:0.0});
     musicBoxTimer+=1000/60;
     marionettemuted=true;
@@ -2046,8 +2046,8 @@ kap.onUpdate(() => {
         if (!marionettenotmuted){
         const sound = getAsset("assets/sfx/musicbox.wav")
         marionettesound= kap.play(sound,{loop:true},{volume:0.5});
-        marionettenotmuted=true
-        marionettemuted=false
+        marionettenotmuted=true;
+        marionettemuted=false;
         }
         marionette.z=5;
         kap.destroyAll("marionette");
