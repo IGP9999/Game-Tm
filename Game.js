@@ -1988,6 +1988,12 @@ kap.onUpdate(() => {
         setAi("bonnie",20);
         setAi("freddy",20);
         setAi("chica",20);
+        setAi("funtimefoxy",0);
+        setAi("marionette",0);
+        setAi("witheredfoxy",0);
+        setAi("lolbit",0);
+        setAi("omc",0);
+        setAi("goldenfreddy",0);
     }
     if (challengelist[challengenumber]==="Top Shelf"){
         setAi("foxy",20);
@@ -1995,13 +2001,23 @@ kap.onUpdate(() => {
         setAi("freddy",20);
         setAi("chica",20);
         setAi("funtimefoxy",20);
+        setAi("marionette",0);
+        setAi("witheredfoxy",0);
+        setAi("lolbit",0);
+        setAi("omc",0);
+        setAi("goldenfreddy",0);
     }
     if (challengelist[challengenumber]==="Bottom Shelf"){
+        setAi("foxy",0);
+        setAi("bonnie",0);
+        setAi("freddy",0);
+        setAi("chica",0);
+        setAi("funtimefoxy",0);
         setAi("marionette",20);
         setAi("witheredfoxy",20);
         setAi("lolbit",20);
         setAi("omc",20);
-        setAi("goldenfreddyF",20);
+        setAi("goldenfreddy",20);
     }
 });
 kap.onUpdate(() => { 
