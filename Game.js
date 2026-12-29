@@ -1983,20 +1983,20 @@ kap.onUpdate(() => {
 });
 kap.onUpdate(() => { 
     if (!inCustomNight) return;
-    if (challenges[challengenumber]==="4/20"){
+    if (challengelist[challengenumber]==="4/20"){
         setAi("foxy",20);
         setAi("bonnie",20);
         setAi("freddy",20);
         setAi("chica",20);
     }
-    if (challenges[challengenumber]==="Top Shelf"){
+    if (challengelist[challengenumber]==="Top Shelf"){
         setAi("foxy",20);
         setAi("bonnie",20);
         setAi("freddy",20);
         setAi("chica",20);
         setAi("funtimefoxy",20);
     }
-    if (challenges[challengenumber]==="Bottom Shelf"){
+    if (challengelist[challengenumber]==="Bottom Shelf"){
         setAi("marionette",20);
         setAi("witheredfoxy",20);
         setAi("lolbit",20);
