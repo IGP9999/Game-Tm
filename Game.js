@@ -1688,7 +1688,8 @@ let winningisPlayed=false;
 let score=0;
 let maxscore=getAi("foxy")*50+getAi("bonnie")*50+getAi("freddy")*50+getAi("chica")*50+getAi("funtimefoxy")*50+getAi("marionette")*50+getAi("witheredfoxy")*50+getAi("lolbit")*50+getAi("goldenfreddy")*50+getAi("omc")*50;
 let nightsound=null;
-let marionettesound=null;
+const sound = getAsset("assets/sfx/musicbox.wav")
+let marionettesound= kap.play(sound,{loop:true},{volume:0.0});
 let marionettemuted=false;
 let marionettenotmuted=false;
 let freddysound=null;
@@ -2033,9 +2034,7 @@ kap.onUpdate(() => {
 });
 kap.onUpdate(() => { 
     if (!inGame || getAi("marionette")===0) return;
-    const sound2 = getAsset("assets/sfx/musicbox.wav")
     if (state.cam!==getPosition("marionette") && !marionettemuted){
-    marionettesound= kap.play(sound2,{loop:true}, {volume:0.0});
     marionettesound.stop();
     musicBoxTimer+=1000/60;
     marionettemuted=true;
@@ -2045,8 +2044,6 @@ kap.onUpdate(() => {
     kap.destroyAll("marionette");
     if (state.cam===getPosition("marionette")){
         if (!marionettenotmuted){
-        const sound3 = getAsset("assets/sfx/musicbox.wav")
-        marionettesound= kap.play(sound3,{loop:true},{volume:0.5});
         marionette.stop();
         const sound = getAsset("assets/sfx/musicbox.wav")
         marionettesound= kap.play(sound,{loop:true},{volume:0.5});
