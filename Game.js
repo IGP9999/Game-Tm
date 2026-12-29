@@ -1670,6 +1670,14 @@ const challengelist = [
   "Bottom Shelf", 
   "Challenge 8",
 ];
+let challenge1Win=false;
+let challenge2Win=false;
+let challenge3Win=false;
+let challenge4Win=false;
+let challenge5Win=false;
+let challenge6Win=false;
+let challenge7Win=false;
+let challenge8Win=false;
 let replacingmechanic=null;
 let continuecolor="#323232";
 let nightnumber=0;
