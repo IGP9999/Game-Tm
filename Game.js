@@ -2045,6 +2045,9 @@ kap.onUpdate(() => {
     kap.destroyAll("marionette");
     if (state.cam===getPosition("marionette")){
         if (!marionettenotmuted){
+        const sound3 = getAsset("assets/sfx/musicbox.wav")
+        marionettesound= kap.play(sound3,{loop:true},{volume:0.5});
+        marionette.stop();
         const sound = getAsset("assets/sfx/musicbox.wav")
         marionettesound= kap.play(sound,{loop:true},{volume:0.5});
         marionettenotmuted=true;
