@@ -1663,11 +1663,11 @@ const challengelist = [
   "Custom Night", 
   "Challenge 1", 
   "Challenge 2", 
-  "Challenge 3", 
+  "4/20", 
   "Challenge 4",
   "Challenge 5", 
-  "Challenge 6",
-  "Challenge 7", 
+  "Top Shelf",
+  "Bottom Shelf", 
   "Challenge 8",
 ];
 let replacingmechanic=null;
@@ -1979,6 +1979,29 @@ kap.onUpdate(() => {
     }
     if (powerDrain>4){
      powerDrain=4;
+    }
+});
+kap.onUpdate(() => { 
+    if (!inCustomNight) return;
+    if (challenges[challengenumber]==="4/20"){
+        setAi("foxy",20);
+        setAi("bonnie",20);
+        setAi("freddy",20);
+        setAi("chica",20);
+    }
+    if (challenges[challengenumber]==="Top Shelf"){
+        setAi("foxy",20);
+        setAi("bonnie",20);
+        setAi("freddy",20);
+        setAi("chica",20);
+        setAi("funtimefoxy",20);
+    }
+    if (challenges[challengenumber]==="Bottom Shelf"){
+        setAi("marionette",20);
+        setAi("witheredfoxy",20);
+        setAi("lolbit",20);
+        setAi("omc",20);
+        setAi("goldenfreddyF",20);
     }
 });
 kap.onUpdate(() => { 
