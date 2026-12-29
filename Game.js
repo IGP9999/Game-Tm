@@ -387,6 +387,8 @@ async function rendernightStart(){
     playnight=true;
     const sound= getAsset("assets/sfx/ambience.wav");
     ambience=kap.play(sound, {loop: true});
+    const sound2 = getAsset("assets/sfx/musicbox.wav");
+    marionettesound=kap.play(sound2,{loop:true});
     renderGame();
     renderPower();  
     renderTime();
@@ -443,6 +445,8 @@ async function rendercustomnightStart(){
     playcustom=true
     const sound= getAsset("assets/sfx/ambience.wav");
     ambience=kap.play(sound,{loop: true});
+    const sound2 = getAsset("assets/sfx/musicbox.wav");
+    marionettesound=kap.play(sound2,{loop:true});
     renderGame();
     renderPower();  
     renderTime();
@@ -1689,8 +1693,6 @@ let score=0;
 let maxscore=getAi("foxy")*50+getAi("bonnie")*50+getAi("freddy")*50+getAi("chica")*50+getAi("funtimefoxy")*50+getAi("marionette")*50+getAi("witheredfoxy")*50+getAi("lolbit")*50+getAi("goldenfreddy")*50+getAi("omc")*50;
 let nightsound=null;
 let marionettesound="";
-let marionettemuted=false;
-let marionettenotmuted=false;
 let freddysound=null;
 let lolbitsound=null;
 let doorsound=null;
@@ -2033,22 +2035,12 @@ if (challengelist[challengenumber]==="Bottom Shelf"){
 });
 kap.onUpdate(() => { 
     if (!inGame || getAi("marionette")===0) return;
-    if (state.cam!==getPosition("marionette") && !marionettemuted){
-    marionettesound.stop();
+    marionettesound.volume=0;
     musicBoxTimer+=1000/60;
-    marionettemuted=true;
-    marionettenotmuted=false;
-    }
     marionette.z=0.5;
     kap.destroyAll("marionette");
     if (state.cam===getPosition("marionette")){
-        if (!marionettenotmuted){
-        marionette.stop();
-        const sound = getAsset("assets/sfx/musicbox.wav")
-        marionettesound= kap.play(sound,{loop:true},{volume:0.5});
-        marionettenotmuted=true;
-        marionettemuted=false;
-        }
+        marionettesound.volume=0.5;
         marionette.z=5;
         kap.destroyAll("marionette");
         renderMusicBox();
