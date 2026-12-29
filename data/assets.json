@@ -81,6 +81,16 @@
   },
   { 
     "type": "sound",
+    "name": "fishmove",
+    "src": "assets/sfx/fishmove.wav"
+  },
+  { 
+    "type": "sound",
+    "name": "fishcollect",
+    "src": "assets/sfx/fishcollect.wav"
+  },
+  { 
+    "type": "sound",
     "name": "nightwinner",
     "src": "assets/sfx/nightwinner.wav"
   },
