@@ -1361,7 +1361,7 @@ function renderMenu() {
         ]);
     const play = kap.add([
         kap.text(`Play`, {size: 40, font: "VCR"}),
-        kap.pos(70, 190),
+        kap.pos(70, 170),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
@@ -1370,7 +1370,7 @@ function renderMenu() {
         ]);
     const continuee = kap.add([
         kap.text(`Continue`, {size: 40, font: "VCR"}),
-        kap.pos(70, 250),
+        kap.pos(70, 230),
         kap.color(`${continuecolor}`),
         kap.fixed(),
         kap.z(2),
@@ -1379,7 +1379,7 @@ function renderMenu() {
         ]);
     const custom = kap.add([
         kap.text(`Custom Night`, {size: 40, font: "VCR"}),
-        kap.pos(70, 310),
+        kap.pos(70, 290),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
@@ -1388,7 +1388,7 @@ function renderMenu() {
         ]);
     const settings = kap.add([
         kap.text(`Settings`, {size: 40, font: "VCR"}),
-        kap.pos(70, 370),
+        kap.pos(70, 350),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
@@ -1397,7 +1397,7 @@ function renderMenu() {
         ]);
     const credits = kap.add([
         kap.text(`Credits`, {size: 40, font: "VCR"}),
-        kap.pos(70, 430),
+        kap.pos(70, 410),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
@@ -1943,10 +1943,10 @@ kap.onUpdate(() => {
     if (numstars===2 && (challenge8Win || challenge8ACWin)){
     menustar3.pos=kap.vec2(120,80);
     }
-    if (numstars===3 && !challenge8HRAC){
+    if (numstars===3 && !challenge8HRACWin){
     menustar3.pos=kap.vec2(170,80);
     }
-    if (numstars===3 && challenge8HRAC){
+    if (numstars===3 && challenge8HRACWin){
     menustar3.pos=kap.vec2(120,80);
     }
     if (numstars===4){
