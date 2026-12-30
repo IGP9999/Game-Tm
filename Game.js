@@ -546,6 +546,7 @@ function renderCustomNightBackground(){
         kap.sprite(customstarsSrc),
         kap.pos(736,644),
         kap.fixed(),
+        kap.scale(1.5),
         kap.opacity(1),
         kap.z(3),
         "customnightBackground",
