@@ -1406,6 +1406,10 @@ function renderMenu() {
         ]);
     addLines();
     play.onClick(() => {
+    menustar1.opacity=0;
+    menustar2.opacity=0;
+    menustar3.opacity=0;
+    menustar4.opacity=0;
     playnight=true;
     nightnumber=1;
     continuecolor="#ffffff";
@@ -1418,6 +1422,10 @@ function renderMenu() {
 
 continuee.onClick(() => {
 if (nightnumber>0){
+    menustar1.opacity=0;
+    menustar2.opacity=0;
+    menustar3.opacity=0;
+    menustar4.opacity=0;
     playnight=true
     kap.destroyAll("menu");
     inMenu = false; 
@@ -1428,6 +1436,10 @@ if (nightnumber>0){
 });
 
 custom.onClick(() => {
+    menustar1.opacity=0;
+    menustar2.opacity=0;
+    menustar3.opacity=0;
+    menustar4.opacity=0;
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     inMenu = false;
@@ -1438,6 +1450,10 @@ custom.onClick(() => {
     customnight.opacity=1;
 });
     settings.onClick(() => {
+    menustar1.opacity=0;
+    menustar2.opacity=0;
+    menustar3.opacity=0;
+    menustar4.opacity=0;
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     inMenu = false;
@@ -1446,6 +1462,10 @@ custom.onClick(() => {
     renderSettings();
 });
     credits.onClick(() => {
+    menustar1.opacity=0;
+    menustar2.opacity=0;
+    menustar3.opacity=0;
+    menustar4.opacity=0;
     const sound= getAsset("assets/sfx/blip.wav");
     kap.play(sound);
     inMenu = false;
@@ -1903,12 +1923,6 @@ kap.onUpdate(() => {
  }
 });
 kap.onUpdate(() => {
-    if (!inMenu){
-    menustar1.opacity=0;
-    menustar2.opacity=0;
-    menustar3.opacity=0;
-    menustar4.opacity=0;
-    }
     if (inMenu){
         if(challenge8Win){
             menustar1.opacity=0.8;
