@@ -1185,8 +1185,33 @@ function customnightWin(){
     if (challengelist[challengenumber]==="Bottom Shelf"){
         challenge7Win=true;
     }
-    if (challengelist[challengenumber]==="Challenge 8"){
+    if (challengelist[challengenumber]==="Challenge 8" && !hardmode && !challenges.aggressive &&!challenges.longnights){
+        if !(challeng8Win){
         challenge8Win=true;
+        menustar1.opacity=0.8
+        numstars++;
+        }
+    }
+    if (challengelist[challengenumber]==="Challenge 8" && !hardmode && challenges.aggressive && challenges.longnights){
+        if !(challeng8ACWin){
+        challenge8ACWin=true;
+        menustar2.opacity=1;
+        numstars++;
+        }
+    }
+    if (challengelist[challengenumber]==="Challenge 8" && hardmode && !challenges.aggressive && !challenges.longnights){
+        if !(challeng8HRWin){
+        challenge8HRWin=true;
+        menustar3.opacity=1;
+        numstars++;
+        }
+    }
+    if (challengelist[challengenumber]==="Challenge 8" && hardmode && challenges.aggressive && challenges.longnights){
+        if !(challeng8HRACWin){
+        challenge8HRACWin=true;
+        menustar4.opacity=1;
+        numstars++;
+        }
     }
     inGame=false;
     ambience.stop();
@@ -1286,6 +1311,54 @@ let menustar2=null;
 let menustar3=null;
 let menustar4=null;
 function renderMenu() {
+    const menustar1Src = getAsset("assets/challengeWin.png");
+    if (!menustar1) {
+        menustar1 = kap.add([
+        kap.sprite(menustar1Src),
+        kap.pos(70,70),
+        kap.fixed(),
+        kap.scale(1.5),
+        kap.opacity(0),
+        kap.z(3),
+        "customnightBackground",
+        ]);
+    }
+    const menustar2Src = getAsset("assets/challeng8AC.png");
+    if (!menustar2) {
+        menustar2 = kap.add([
+        kap.sprite(menustar2Src),
+        kap.pos(70,70),
+        kap.fixed(),
+        kap.scale(2),
+        kap.opacity(0),
+        kap.z(3),
+        "menu",
+        ]);
+    }
+    const menustar3Src = getAsset("assets/challenge8HR.png");
+    if (!menustar3) {
+        menustar3 = kap.add([
+        kap.sprite(menustar3Src),
+        kap.pos(70,70),
+        kap.fixed(),
+        kap.scale(2),
+        kap.opacity(0),
+        kap.z(3),
+        "menu",
+        ]);
+    }
+    const menustar4Src = getAsset("assets/challenge8HRAC.png");
+    if (!menustar4) {
+        menustar4 = kap.add([
+        kap.sprite(menustar4Src),
+        kap.pos(70,70),
+        kap.fixed(),
+        kap.scale(2),
+        kap.opacity(0),
+        kap.z(3),
+        "menu",
+        ]);
+    }
     const name = kap.add([
         kap.text(`FNAF CUSTOM NIGHT`, {size: 70, font: "VCR"}),
         kap.pos(30, 30),
@@ -1727,6 +1800,10 @@ let challenge5Win=false;
 let challenge6Win=false;
 let challenge7Win=false;
 let challenge8Win=false;
+let challenge8HRWin=false;
+let challenge8ACWin=false;
+let challenge8HRACWin=false;
+let numstars=0;
 let replacingmechanic=null;
 let continuecolor="#323232";
 let nightnumber=0;
@@ -1832,6 +1909,32 @@ kap.onUpdate(() => {
         customstars.opacity=0.8;
     }
  }
+});
+kap.onUpdate(() => { 
+    if (numstars>==2 && challenge8Win){
+    menustar2.pos=kap.vec2(70,120);
+    }
+    if (numstars===2 && (challenge8Win || challenge8ACWin)){
+    menustar3.pos=kap.vec2(70,120);
+    }
+    if (numstars===3 && !challenge8HRAC){
+    menustar3.pos=kap.vec2(70,170);
+    }
+    if (numstars===3 && challenge8HRAC){
+    menustar3.pos=kap.vec2(70,120);
+    }
+    if (numstars===4){
+    menustar3.pos=kap.vec2(70,170);
+    }
+    if (numstars===2){
+    menustar4.pos=kap.vec2(70,120);
+    }
+    if (numstars===3){
+    menustar4.pos=kap.vec2(70,170);
+    }
+    if (numstars===4){
+    menustar4.pos=kap.vec2(70,220);
+    }
 });
 kap.onUpdate(() => { 
     if (!inSettings) return;
