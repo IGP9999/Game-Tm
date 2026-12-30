@@ -1938,28 +1938,28 @@ kap.onUpdate(() => {
         }
     }
     if (numstars>=2 && challenge8Win){
-    menustar2.pos=kap.vec2(120,90);
+    menustar2.pos=kap.vec2(140,90);
     }
     if (numstars===2 && (challenge8Win || challenge8ACWin)){
-    menustar3.pos=kap.vec2(120,90);
+    menustar3.pos=kap.vec2(140,90);
     }
     if (numstars===3 && !challenge8HRACWin){
-    menustar3.pos=kap.vec2(170,90);
+    menustar3.pos=kap.vec2(210,90);
     }
     if (numstars===3 && challenge8HRACWin){
-    menustar3.pos=kap.vec2(120,90);
+    menustar3.pos=kap.vec2(140,90);
     }
     if (numstars===4){
-    menustar3.pos=kap.vec2(170,90);
+    menustar3.pos=kap.vec2(210,90);
     }
     if (numstars===2){
-    menustar4.pos=kap.vec2(120,90);
+    menustar4.pos=kap.vec2(140,90);
     }
     if (numstars===3){
-    menustar4.pos=kap.vec2(170,90);
+    menustar4.pos=kap.vec2(210,90);
     }
     if (numstars===4){
-    menustar4.pos=kap.vec2(220,90);
+    menustar4.pos=kap.vec2(280,90);
     }
 });
 kap.onUpdate(() => { 
