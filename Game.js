@@ -1281,6 +1281,10 @@ function renderTime(){
         "game",
         ]);
 }
+let menustar1=null;
+let menustar2=null;
+let menustar3=null;
+let menustar4=null;
 function renderMenu() {
     const name = kap.add([
         kap.text(`FNAF CUSTOM NIGHT`, {size: 70, font: "VCR"}),
@@ -1292,7 +1296,7 @@ function renderMenu() {
         ]);
     const play = kap.add([
         kap.text(`Play`, {size: 40, font: "VCR"}),
-        kap.pos(70, 140),
+        kap.pos(70, 190),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(5),
@@ -1301,7 +1305,7 @@ function renderMenu() {
         ]);
     const continuee = kap.add([
         kap.text(`Continue`, {size: 40, font: "VCR"}),
-        kap.pos(70, 200),
+        kap.pos(70, 250),
         kap.color(`${continuecolor}`),
         kap.fixed(),
         kap.z(2),
@@ -1310,7 +1314,7 @@ function renderMenu() {
         ]);
     const custom = kap.add([
         kap.text(`Custom Night`, {size: 40, font: "VCR"}),
-        kap.pos(70, 260),
+        kap.pos(70, 310),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
@@ -1319,7 +1323,7 @@ function renderMenu() {
         ]);
     const settings = kap.add([
         kap.text(`Settings`, {size: 40, font: "VCR"}),
-        kap.pos(70, 320),
+        kap.pos(70, 370),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
@@ -1328,7 +1332,7 @@ function renderMenu() {
         ]);
     const credits = kap.add([
         kap.text(`Credits`, {size: 40, font: "VCR"}),
-        kap.pos(70, 380),
+        kap.pos(70, 430),
         kap.color("#ffffff"),
         kap.fixed(),
         kap.z(2),
