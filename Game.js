@@ -1188,28 +1188,24 @@ function customnightWin(){
     if (challengelist[challengenumber]==="Challenge 8" && !hardmode && !challenges.aggressive &&!challenges.longnights){
         if (!challenge8Win){
         challenge8Win=true;
-        menustar1.opacity=0.8
         numstars++;
         }
     }
     if (challengelist[challengenumber]==="Challenge 8" && !hardmode && challenges.aggressive && challenges.longnights){
         if (!challenge8ACWin){
         challenge8ACWin=true;
-        menustar2.opacity=1;
         numstars++;
         }
     }
     if (challengelist[challengenumber]==="Challenge 8" && hardmode && !challenges.aggressive && !challenges.longnights){
         if (!challenge8HRWin){
         challenge8HRWin=true;
-        menustar3.opacity=1;
         numstars++;
         }
     }
     if (challengelist[challengenumber]==="Challenge 8" && hardmode && challenges.aggressive && challenges.longnights){
         if (!challenge8HRACWin){
         challenge8HRACWin=true;
-        menustar4.opacity=1;
         numstars++;
         }
     }
@@ -1320,7 +1316,6 @@ function renderMenu() {
         kap.scale(1.5),
         kap.opacity(0),
         kap.z(3),
-        "menu",
         ]);
     }
     const menustar2Src = getAsset("assets/challenge8AC.png");
@@ -1332,7 +1327,6 @@ function renderMenu() {
         kap.scale(2),
         kap.opacity(0),
         kap.z(3),
-        "menu",
         ]);
     }
     const menustar3Src = getAsset("assets/challenge8HR.png");
@@ -1344,7 +1338,6 @@ function renderMenu() {
         kap.scale(2),
         kap.opacity(0),
         kap.z(3),
-        "menu",
         ]);
     }
     const menustar4Src = getAsset("assets/challenge8HRAC.png");
@@ -1356,7 +1349,6 @@ function renderMenu() {
         kap.scale(2),
         kap.opacity(0),
         kap.z(3),
-        "menu",
         ]);
     }
     const name = kap.add([
@@ -1910,7 +1902,25 @@ kap.onUpdate(() => {
     }
  }
 });
-kap.onUpdate(() => { 
+kap.onUpdate(() => {
+    menustar1.opacity=0;
+    menustar2.opacity=0;
+    menustar3.opacity=0;
+    menustar4.opacity=0;
+    if (inMenu){
+        if(challenge8Win){
+            menustar1.opacity=0.8;
+        }
+        if(challenge8ACWin){
+            menustar2.opacity=1;
+        }
+        if(challenge8HRWin){
+            menustar3.opacity=1;
+        }
+        if(challenge8HRACWin){
+            menustar4.opacity=1;
+        }
+    }
     if (numstars>=2 && challenge8Win){
     menustar2.pos=kap.vec2(70,120);
     }
