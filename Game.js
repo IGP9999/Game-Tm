@@ -2451,11 +2451,7 @@ document.addEventListener("keydown", (e) => {
       winding=true;
     }
     if (e.key === "p") {
-        if (playcustom){
-        customnightWin();
-        }
-        if (playnight){
-         rendernightWin();
+        minutes++;
         }
     }
     if (e.key === getKey("cam1")) {
