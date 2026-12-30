@@ -556,7 +556,7 @@ function renderCustomNight(){
         kap.sprite(customstarsSrc),
         kap.pos(736,644),
         kap.fixed(),
-        kap.z(0.5),
+        kap.z(3),
         "customnight",
         ]);
     }
@@ -1796,7 +1796,7 @@ kap.onUpdate(() => {
 });
 kap.onUpdate(() => { 
     if (!inCustomNight) return;
-    customstars.z=0.5
+    customstars.z=3
     if (challengelist[challengenumber] === "Challenge 1" && challenge1Win){
         customstars.z=3;
     }
