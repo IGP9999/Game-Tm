@@ -1311,7 +1311,7 @@ function renderMenu() {
     if (!menustar1) {
         menustar1 = kap.add([
         kap.sprite(menustar1Src),
-        kap.pos(70,70),
+        kap.pos(70,90),
         kap.fixed(),
         kap.scale(2),
         kap.opacity(0),
@@ -1322,7 +1322,7 @@ function renderMenu() {
     if (!menustar2) {
         menustar2 = kap.add([
         kap.sprite(menustar2Src),
-        kap.pos(70,70),
+        kap.pos(70,90),
         kap.fixed(),
         kap.scale(2),
         kap.opacity(0),
@@ -1333,7 +1333,7 @@ function renderMenu() {
     if (!menustar3) {
         menustar3 = kap.add([
         kap.sprite(menustar3Src),
-        kap.pos(70,70),
+        kap.pos(70,90),
         kap.fixed(),
         kap.scale(2),
         kap.opacity(0),
@@ -1344,7 +1344,7 @@ function renderMenu() {
     if (!menustar4) {
         menustar4 = kap.add([
         kap.sprite(menustar4Src),
-        kap.pos(70,70),
+        kap.pos(70,90),
         kap.fixed(),
         kap.scale(2),
         kap.opacity(0),
@@ -1938,28 +1938,28 @@ kap.onUpdate(() => {
         }
     }
     if (numstars>=2 && challenge8Win){
-    menustar2.pos=kap.vec2(120,80);
+    menustar2.pos=kap.vec2(120,90);
     }
     if (numstars===2 && (challenge8Win || challenge8ACWin)){
-    menustar3.pos=kap.vec2(120,80);
+    menustar3.pos=kap.vec2(120,90);
     }
     if (numstars===3 && !challenge8HRACWin){
-    menustar3.pos=kap.vec2(170,80);
+    menustar3.pos=kap.vec2(170,90);
     }
     if (numstars===3 && challenge8HRACWin){
-    menustar3.pos=kap.vec2(120,80);
+    menustar3.pos=kap.vec2(120,90);
     }
     if (numstars===4){
-    menustar3.pos=kap.vec2(170,80);
+    menustar3.pos=kap.vec2(170,90);
     }
     if (numstars===2){
-    menustar4.pos=kap.vec2(120,80);
+    menustar4.pos=kap.vec2(120,90);
     }
     if (numstars===3){
-    menustar4.pos=kap.vec2(170,80);
+    menustar4.pos=kap.vec2(170,90);
     }
     if (numstars===4){
-    menustar4.pos=kap.vec2(220,80);
+    menustar4.pos=kap.vec2(220,90);
     }
 });
 kap.onUpdate(() => { 
