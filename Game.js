@@ -1147,6 +1147,30 @@ function rendercustomnightWin(){
 }
 function customnightWin(){
     kap.destroyAll("game");
+    if (challengelist[challengenumber] === "Challenge 1"){
+        challenge1Win=true;
+    }
+    if (challengelist[challengenumber] ==="Challenge 2"){
+        challenge2Win=true;
+    }
+    if (challengelist[challengenumber] === "4/20"){
+        challenge3Win=true;
+    }
+    if (challengelist[challengenumber] === "Challenge 4"){
+        challenge4Win=true;
+    }
+    if (challengelist[challengenumber] === "Challenge 5"){
+        challenge5Win=true;
+    }
+    if (challengelist[challengenumber] === "Top Shelf"){
+        challenge6Win=true;
+    }
+    if (challengelist[challengenumber] === "Bottom Shelf"){
+        challenge7Win=true;
+    }
+    if (challengelist[challengenumber] === "Challenge 8"){
+        challenge8Win=true;
+    }
     inGame=false;
     ambience.stop();
     winning=true;
