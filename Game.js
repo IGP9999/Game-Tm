@@ -1323,7 +1323,7 @@ function renderMenu() {
         "customnightBackground",
         ]);
     }
-    const menustar2Src = getAsset("assets/challeng8AC.png");
+    const menustar2Src = getAsset("assets/challenge8AC.png");
     if (!menustar2) {
         menustar2 = kap.add([
         kap.sprite(menustar2Src),
