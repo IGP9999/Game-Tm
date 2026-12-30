@@ -2104,7 +2104,7 @@ kap.onUpdate(() => {
     marionette.z=0.5;
     kap.destroyAll("marionette");
     if (state.cam===getPosition("marionette")){
-        marionettesound.volume=0.5;
+        marionettesound.volume=0.2;
         marionette.z=5;
         kap.destroyAll("marionette");
         renderMusicBox();
