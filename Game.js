@@ -1320,7 +1320,7 @@ function renderMenu() {
         kap.scale(1.5),
         kap.opacity(0),
         kap.z(3),
-        "customnightBackground",
+        "menu",
         ]);
     }
     const menustar2Src = getAsset("assets/challenge8AC.png");
