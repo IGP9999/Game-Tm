@@ -540,6 +540,7 @@ function renderCustomNightBackground(){
         ]);
    }
 }
+let customstars=null;
 function renderCustomNight(){
     const setall0= kap.add([
     kap.text("Set All 0", {size: 32, font: "VCR"}),
@@ -2686,7 +2687,6 @@ let gf=null;
 let foxy=null;
 let lb=null;
 let ftf=null;
-let customstars=null;
 function renderGame() {
     const doorL = getAsset("assets/leftdoorOpen.png");
     if (!leftdoor) {
