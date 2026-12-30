@@ -1903,10 +1903,12 @@ kap.onUpdate(() => {
  }
 });
 kap.onUpdate(() => {
+    if (!inMenu){
     menustar1.opacity=0;
     menustar2.opacity=0;
     menustar3.opacity=0;
     menustar4.opacity=0;
+    }
     if (inMenu){
         if(challenge8Win){
             menustar1.opacity=0.8;
