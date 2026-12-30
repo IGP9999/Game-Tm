@@ -546,7 +546,8 @@ function renderCustomNightBackground(){
         kap.sprite(customstarsSrc),
         kap.pos(736,644),
         kap.fixed(),
-        kap.z(0.5),
+        kap.opacity(1),
+        kap.z(3),
         "customnightBackground",
         ]);
     }
@@ -1112,6 +1113,7 @@ const customnightStartText= kap.add([
     kap.play(sound);
     });
     customnightStart.onClick(() => {
+    customstars.opacity=0;
     inCustomNight=false;  
     kap.destroyAll("customnight");
     customnight.opacity=0;
@@ -1796,34 +1798,32 @@ kap.onUpdate(() => {
     }
 });
 kap.onUpdate(() => { 
-    if (!inCustomNight){
-    customstars.z=0.5
-    }
+    if (!inCustomNight) return;
     if (inCustomNight){
-    customstars.z=0.5
+    customstars.opacity=0
     if (challengelist[challengenumber]==="Challenge 1" && challenge1Win){
-        customstars.z=3;
+        customstars.opacity=1;
     }
     if (challengelist[challengenumber]==="Challenge 2" && challenge2Win){
-        customstars.z=3;
+        customstars.opacity=1;
     }
     if (challengelist[challengenumber]==="4/20" && challenge3Win){
-        customstars.z=3;
+        customstars.opacity=1;
     }
     if (challengelist[challengenumber]==="Challenge 4" && challenge4Win){
-        customstars.z=3;
+        customstars.opacity=1;
     }
     if (challengelist[challengenumber]==="Challenge 5"&& challenge5Win){
-        customstars.z=3;
+        customstars.opacity=1;
     }
     if (challengelist[challengenumber]==="Top Shelf" && challenge6Win){
-        customstars.z=3;
+        customstars.opacity=1;
     }
     if (challengelist[challengenumber]==="Bottom Shelf" && challenge7Win){
-        customstars.z=3;
+        customstars.opacity=1;
     }
     if (challengelist[challengenumber]==="Challenge 8" && challenge8Win){
-        customstars.z=3;
+        customstars.opacity=1;
     }
  }
 });
@@ -2436,6 +2436,7 @@ document.addEventListener("keydown", (e) => {
       if(inCustomNight){
           kap.destroyAll("customnight");
           customnight.opacity=0;
+          customstars.opacity=0;
           inMenu=true;
           inCustomNight=false;
           renderMenu();
