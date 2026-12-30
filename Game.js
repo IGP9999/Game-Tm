@@ -1186,28 +1186,28 @@ function customnightWin(){
         challenge7Win=true;
     }
     if (challengelist[challengenumber]==="Challenge 8" && !hardmode && !challenges.aggressive &&!challenges.longnights){
-        if (!challeng8Win){
+        if (!challenge8Win){
         challenge8Win=true;
         menustar1.opacity=0.8
         numstars++;
         }
     }
     if (challengelist[challengenumber]==="Challenge 8" && !hardmode && challenges.aggressive && challenges.longnights){
-        if (!challeng8ACWin){
+        if (!challenge8ACWin){
         challenge8ACWin=true;
         menustar2.opacity=1;
         numstars++;
         }
     }
     if (challengelist[challengenumber]==="Challenge 8" && hardmode && !challenges.aggressive && !challenges.longnights){
-        if (!challeng8HRWin){
+        if (!challenge8HRWin){
         challenge8HRWin=true;
         menustar3.opacity=1;
         numstars++;
         }
     }
     if (challengelist[challengenumber]==="Challenge 8" && hardmode && challenges.aggressive && challenges.longnights){
-        if (!challeng8HRACWin){
+        if (!challenge8HRACWin){
         challenge8HRACWin=true;
         menustar4.opacity=1;
         numstars++;
