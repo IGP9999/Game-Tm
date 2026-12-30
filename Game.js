@@ -388,7 +388,8 @@ async function rendernightStart(){
     const sound= getAsset("assets/sfx/ambience.wav");
     ambience=kap.play(sound, {loop: true});
     const sound2 = getAsset("assets/sfx/musicbox.wav");
-    marionettesound=kap.play(sound2,{loop:true},{volume:0});
+    marionettesound=kap.play(sound2,{loop:true},{volume:0.0});
+    marionettesound.volume=0;
     renderGame();
     renderPower();  
     renderTime();
@@ -447,6 +448,7 @@ async function rendercustomnightStart(){
     ambience=kap.play(sound,{loop: true});
     const sound2 = getAsset("assets/sfx/musicbox.wav");
     marionettesound=kap.play(sound2,{loop:true},{volume:0});
+    marionettesound.volume=0;
     renderGame();
     renderPower();  
     renderTime();
