@@ -191,6 +191,26 @@
   },
   { 
     "type": "sprite",
+    "name": "challengeWin",
+    "src": "assets/challengeWin.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "challenge8AC",
+    "src": "assets/challenge8AC.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "challenge8HR",
+    "src": "assets/challenge8HR.png"
+  },
+  { 
+    "type": "sprite",
+    "name": "challenge8HRAC",
+    "src": "assets/challenge8HRAC.png"
+  },
+  { 
+    "type": "sprite",
     "name": "flashlight",
     "src": "assets/flashlight.png"
   }
