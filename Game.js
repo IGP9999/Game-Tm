@@ -548,6 +548,16 @@ function renderCustomNight(){
     kap.area(),
     "customnight",
     ]); 
+    const customstarsSrc = getAsset("assets/challengeWin.png");
+    if (!customstars) {
+        customstars = kap.add([
+        kap.sprite(customstarsSrc),
+        kap.pos(736,644),
+        kap.fixed(),
+        kap.z(0.5),
+        "customnight",
+        ]);
+    }
     const setall20= kap.add([
     kap.text("Set All 20", {size: 30, font: "VCR"}),
     kap.pos(1140, 130),
@@ -1783,6 +1793,34 @@ kap.onUpdate(() => {
     }
 });
 kap.onUpdate(() => { 
+    if (!inCustomNight) return;
+    customstars.z=0.5
+    if (challengelist[challengenumber] === "Challenge 1" && challenge1Win){
+        customstars.z=3;
+    }
+    if (challengelist[challengenumber] ==="Challenge 2" && challenge2Win){
+        customstars.z=3;
+    }
+    if (challengelist[challengenumber] === "4/20" && challenge3Win){
+        customstars.z=3;
+    }
+    if (challengelist[challengenumber] === "Challenge 4" && challenge4Win){
+        customstars.z=3;
+    }
+    if (challengelist[challengenumber] === "Challenge 5"&& challenge5Win){
+        customstars.z=3;
+    }
+    if (challengelist[challengenumber] === "Top Shelf" && challenge6Win){
+        customstars.z=3;
+    }
+    if (challengelist[challengenumber] === "Bottom Shelf" && challenge7Win){
+        customstars.z=3;
+    }
+    if (challengelist[challengenumber] === "Challenge 8" && challenge8Win){
+        customstars.z=3;
+    }
+});
+kap.onUpdate(() => { 
     if (!inSettings) return;
     kap.destroyAll("settings");
     renderSettings();
@@ -2646,6 +2684,7 @@ let gf=null;
 let foxy=null;
 let lb=null;
 let ftf=null;
+let customstars=null;
 function renderGame() {
     const doorL = getAsset("assets/leftdoorOpen.png");
     if (!leftdoor) {
