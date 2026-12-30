@@ -2452,7 +2452,6 @@ document.addEventListener("keydown", (e) => {
     }
     if (e.key === "p") {
         minutes++;
-        }
     }
     if (e.key === getKey("cam1")) {
      if (state.cam>0 && state.cam!==1){
