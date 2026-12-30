@@ -2236,6 +2236,18 @@ if (challengelist[challengenumber]==="Bottom Shelf"){
         setAi("omc",20);
         setAi("goldenfreddy",20);
     }
+if (challengelist[challengenumber]==="Challenge 8"){
+        setAi("foxy",20);
+        setAi("bonnie",20);
+        setAi("freddy",20);
+        setAi("chica",20);
+        setAi("funtimefoxy",20);
+        setAi("marionette",20);
+        setAi("witheredfoxy",20);
+        setAi("lolbit",20);
+        setAi("omc",20);
+        setAi("goldenfreddy",20);
+    }
 });
 kap.onUpdate(() => { 
     if (!inGame || getAi("marionette")===0) return;
