@@ -1117,6 +1117,7 @@ const customnightStartText= kap.add([
     inCustomNight=false;  
     kap.destroyAll("customnight");
     customnight.opacity=0;
+    customstars.opacity=0;
     rendercustomnightStart();
     });
 }
