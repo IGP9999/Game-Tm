@@ -1186,28 +1186,28 @@ function customnightWin(){
         challenge7Win=true;
     }
     if (challengelist[challengenumber]==="Challenge 8" && !hardmode && !challenges.aggressive &&!challenges.longnights){
-        if !(challeng8Win){
+        if (!challeng8Win){
         challenge8Win=true;
         menustar1.opacity=0.8
         numstars++;
         }
     }
     if (challengelist[challengenumber]==="Challenge 8" && !hardmode && challenges.aggressive && challenges.longnights){
-        if !(challeng8ACWin){
+        if (!challeng8ACWin){
         challenge8ACWin=true;
         menustar2.opacity=1;
         numstars++;
         }
     }
     if (challengelist[challengenumber]==="Challenge 8" && hardmode && !challenges.aggressive && !challenges.longnights){
-        if !(challeng8HRWin){
+        if (!challeng8HRWin){
         challenge8HRWin=true;
         menustar3.opacity=1;
         numstars++;
         }
     }
     if (challengelist[challengenumber]==="Challenge 8" && hardmode && challenges.aggressive && challenges.longnights){
-        if !(challeng8HRACWin){
+        if (!challeng8HRACWin){
         challenge8HRACWin=true;
         menustar4.opacity=1;
         numstars++;
@@ -1911,7 +1911,7 @@ kap.onUpdate(() => {
  }
 });
 kap.onUpdate(() => { 
-    if (numstars>==2 && challenge8Win){
+    if (numstars>=2 && challenge8Win){
     menustar2.pos=kap.vec2(70,120);
     }
     if (numstars===2 && (challenge8Win || challenge8ACWin)){
