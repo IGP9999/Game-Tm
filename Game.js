@@ -544,10 +544,10 @@ function renderCustomNightBackground(){
     if (!customstars) {
         customstars = kap.add([
         kap.sprite(customstarsSrc),
-        kap.pos(736,644),
+        kap.pos(736,643),
         kap.fixed(),
         kap.scale(1.5),
-        kap.opacity(1),
+        kap.opacity(0.8),
         kap.z(3),
         "customnightBackground",
         ]);
@@ -1804,28 +1804,28 @@ kap.onUpdate(() => {
     if (inCustomNight){
     customstars.opacity=0
     if (challengelist[challengenumber]==="Challenge 1" && challenge1Win){
-        customstars.opacity=1;
+        customstars.opacity=0.8;
     }
     if (challengelist[challengenumber]==="Challenge 2" && challenge2Win){
-        customstars.opacity=1;
+        customstars.opacity=0.8;
     }
     if (challengelist[challengenumber]==="4/20" && challenge3Win){
-        customstars.opacity=1;
+        customstars.opacity=0.8;
     }
     if (challengelist[challengenumber]==="Challenge 4" && challenge4Win){
-        customstars.opacity=1;
+        customstars.opacity=0.8;
     }
     if (challengelist[challengenumber]==="Challenge 5"&& challenge5Win){
-        customstars.opacity=1;
+        customstars.opacity=0.8;
     }
     if (challengelist[challengenumber]==="Top Shelf" && challenge6Win){
-        customstars.opacity=1;
+        customstars.opacity=0.8;
     }
     if (challengelist[challengenumber]==="Bottom Shelf" && challenge7Win){
-        customstars.opacity=1;
+        customstars.opacity=0.8;
     }
     if (challengelist[challengenumber]==="Challenge 8" && challenge8Win){
-        customstars.opacity=1;
+        customstars.opacity=0.8;
     }
  }
 });
