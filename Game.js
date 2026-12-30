@@ -546,7 +546,7 @@ function renderCustomNightBackground(){
         kap.sprite(customstarsSrc),
         kap.pos(736,644),
         kap.fixed(),
-        kap.z(3),
+        kap.z(0.5),
         "customnightBackground",
         ]);
     }
@@ -1796,8 +1796,11 @@ kap.onUpdate(() => {
     }
 });
 kap.onUpdate(() => { 
-    if (!inCustomNight) return;
-    customstars.z=3
+    if (!inCustomNight){
+    customstars.z=0.5
+    }
+    if (inCustomNight){
+    customstars.z=0.5
     if (challengelist[challengenumber]==="Challenge 1" && challenge1Win){
         customstars.z=3;
     }
@@ -1822,6 +1825,7 @@ kap.onUpdate(() => {
     if (challengelist[challengenumber]==="Challenge 8" && challenge8Win){
         customstars.z=3;
     }
+ }
 });
 kap.onUpdate(() => { 
     if (!inSettings) return;
