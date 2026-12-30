@@ -1283,7 +1283,7 @@ function renderTime(){
     const time = [12, 1, 2, 3, 4, 5, 6,7,8,9,10,11,12];
     const amText = kap.add([
         kap.text(`${time[minutes]}AM`, {size: 45, font: "VCR"}),
-        kap.pos(1315, 25),
+        kap.pos(1305, 25),
         kap.color(150,150,150),
         kap.anchor("center"),
         kap.fixed(),
@@ -1294,7 +1294,7 @@ function renderTime(){
     const paddedseconds= String(Math.floor(seconds)).padStart(2,"0");
     const gametimeText = kap.add([
         kap.text(`${minutes}:${paddedseconds}`, {size: 30, font: "VCR"}),
-        kap.pos(1290, 40),
+        kap.pos(1270, 40),
         kap.color(150,150,150),
         kap.fixed(),
         kap.z(6),
@@ -1313,7 +1313,7 @@ function renderMenu() {
         kap.sprite(menustar1Src),
         kap.pos(70,70),
         kap.fixed(),
-        kap.scale(1.5),
+        kap.scale(2),
         kap.opacity(0),
         kap.z(3),
         ]);
@@ -1938,28 +1938,28 @@ kap.onUpdate(() => {
         }
     }
     if (numstars>=2 && challenge8Win){
-    menustar2.pos=kap.vec2(70,120);
+    menustar2.pos=kap.vec2(120,80);
     }
     if (numstars===2 && (challenge8Win || challenge8ACWin)){
-    menustar3.pos=kap.vec2(70,120);
+    menustar3.pos=kap.vec2(120,80);
     }
     if (numstars===3 && !challenge8HRAC){
-    menustar3.pos=kap.vec2(70,170);
+    menustar3.pos=kap.vec2(170,80);
     }
     if (numstars===3 && challenge8HRAC){
-    menustar3.pos=kap.vec2(70,120);
+    menustar3.pos=kap.vec2(120,80);
     }
     if (numstars===4){
-    menustar3.pos=kap.vec2(70,170);
+    menustar3.pos=kap.vec2(170,80);
     }
     if (numstars===2){
-    menustar4.pos=kap.vec2(70,120);
+    menustar4.pos=kap.vec2(120,80);
     }
     if (numstars===3){
-    menustar4.pos=kap.vec2(70,170);
+    menustar4.pos=kap.vec2(170,80);
     }
     if (numstars===4){
-    menustar4.pos=kap.vec2(70,220);
+    menustar4.pos=kap.vec2(220,80);
     }
 });
 kap.onUpdate(() => { 
