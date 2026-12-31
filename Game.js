@@ -484,7 +484,6 @@ function rendernightWin(){
         kap.z(6),
         "win",
         ]);
-    if (nightnumber<5){
     nightnumber++;
     }
     const sound= getAsset("assets/sfx/nightwinner.wav")
@@ -525,7 +524,7 @@ function rendernightWin(){
          setPosition("freddy",0);
          setPosition("funtimefoxy",1);
         kap.destroyAll("win");
-        if (nightnumber<5){
+        if (nightnumber<6){
         rendernightStart();
         }
     });
