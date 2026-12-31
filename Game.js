@@ -485,7 +485,6 @@ function rendernightWin(){
         "win",
         ]);
     nightnumber++;
-    }
     const sound= getAsset("assets/sfx/nightwinner.wav")
     nightsound=kap.play(sound);
     nightsound.onEnd(()=>{
@@ -528,6 +527,7 @@ function rendernightWin(){
         rendernightStart();
         }
     });
+}
 let customnight=null;
 let customstars=null;
 function renderCustomNightBackground(){
