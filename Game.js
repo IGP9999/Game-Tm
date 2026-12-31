@@ -528,7 +528,6 @@ function rendernightWin(){
         rendernightStart();
         }
     });
-}
 let customnight=null;
 let customstars=null;
 function renderCustomNightBackground(){
@@ -2057,10 +2056,10 @@ kap.onUpdate(() => {
         bonnie.use(kap.sprite(stage1));
         setPosition("bonnie",3);   
     }
-    if (bonnieTimer>3000+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3 && !state.leftdoor && !challenges.aggressive) {
+    if (bonnieTimer>4000+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3 && !state.leftdoor && !challenges.aggressive) {
         jumpscare("Bonnie");
     }
-    if (bonnieTimer>2500+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3 && !state.leftdoor && challenges.aggressive) {
+    if (bonnieTimer>3000+(20-getAi("bonnie"))*250 && getPosition("bonnie")===3 && !state.leftdoor && challenges.aggressive) {
         jumpscare("Bonnie");
     }  
     if (getPosition("bonnie")===3 && state.leftdoor){
@@ -2104,7 +2103,10 @@ kap.onUpdate(() => {
         chica.use(kap.sprite(stage1));
         setPosition("chica",3);   
     }
-    if (chicaTimer>2500+((20-getAi("chica"))*250) && getPosition("chica")===3 && !state.rightdoor) {
+    if (chicaTimer>3500+((20-getAi("chica"))*250) && getPosition("chica")===3 && !state.rightdoor && !state.aggressive) {
+        jumpscare("Chica");
+    }
+    if (chicaTimer>2500+((20-getAi("chica"))*250) && getPosition("chica")===3 && !state.rightdoor && state.aggressive) {
         jumpscare("Chica");
     }
     if (getPosition("chica")===3 && state.rightdoor){
