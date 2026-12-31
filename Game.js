@@ -2169,8 +2169,13 @@ kap.onUpdate(() => {
     const rightopen = getAsset("assets/rightdoorOpen.png");
     rightdoor.use(kap.sprite(rightopen));
     }
-    if (powerDrain>=0){
+    if (powerDrain>=0 && !challenges.longnights){
     power-=powerDrain/120;
+    kap.destroyAll("power");
+    renderPower();
+    }
+    if (powerDrain>=0 && challenges.longnights){
+    power-=powerDrain/240;
     kap.destroyAll("power");
     renderPower();
     }
@@ -2669,7 +2674,12 @@ document.addEventListener("keydown", (e) => {
       state.middledoor=!state.middledoor;
       if (state.middledoor){
         powerDrain++;
+        if (!challenges.longnights){
         power-=0.5;
+        }
+        if (challenges.longnights){
+        power-=0.25;
+        }
         const closed = getAsset("assets/middledoorClosed.png");
         middledoor.use(kap.sprite(closed));
         const sound= getAsset("assets/sfx/door.wav");
@@ -2688,7 +2698,12 @@ document.addEventListener("keydown", (e) => {
       state.leftdoor=!state.leftdoor;
       if (state.leftdoor){
         powerDrain++;
+        if (!challenges.longnights){
         power-=0.5;
+        }
+        if (challenges.longnights){
+        power-=0.25;
+        }
         const closed = getAsset("assets/leftdoorClosed.png");
         leftdoor.use(kap.sprite(closed));  
         const sound= getAsset("assets/sfx/door.wav");
@@ -2740,7 +2755,12 @@ document.addEventListener("keydown", (e) => {
       state.rightdoor=!state.rightdoor;
       if (state.rightdoor){
         powerDrain++;
+        if (!challenges.longnights){
         power-=0.5;
+        }
+        if (challenges.longnights){
+        power-=0.25;
+        }
         const closed = getAsset("assets/rightdoorClosed.png");
         rightdoor.use(kap.sprite(closed));
         const sound= getAsset("assets/sfx/door.wav");
