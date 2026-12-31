@@ -2278,7 +2278,7 @@ kap.onUpdate(() => {
         musicBox--; 
         musicBoxTimer=0;
     }
-    if ((musicBoxTimer>=280-getAi("marionette")*10) && challenges.aggressive){
+    if ((musicBoxTimer>=300-getAi("marionette")*10) && challenges.aggressive){
         musicBox--; 
         musicBoxTimer=0;
     }
