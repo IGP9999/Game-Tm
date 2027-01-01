@@ -349,7 +349,7 @@ async function rendernightStart(){
         bonnieWaitTimer=Math.floor(Math.random()*3)*1000+9000-(getAi("bonnie")*250);
     }
     if (!challenges.aggressive){
-        chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+12000-(getAi("chica")*250);
     }
     if (challenges.aggressive){
         chicaWaitTimer=Math.floor(Math.random()*3)*1000+10000-(getAi("chica")*250);
@@ -408,7 +408,7 @@ async function rendercustomnightStart(){
         bonnieWaitTimer=Math.floor(Math.random()*3)*1000+9000-(getAi("bonnie")*250);
     }
     if (!challenges.aggressive){
-        chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+12000-(getAi("chica")*250);
     }
     if (challenges.aggressive){
         chicaWaitTimer=Math.floor(Math.random()*3)*1000+10000-(getAi("chica")*250);
@@ -1859,7 +1859,7 @@ let witheredfoxyTimer=0;
 let funtimefoxyWaitTimer=Math.floor(Math.random()*4)*1000+7000-getAi("funtimefoxy")*100;
 let witheredfoxyWaitTimer=Math.floor(Math.random()*9)*1000+17000-(getAi("witheredfoxy")*500);
 let bonnieWaitTimer=Math.floor(Math.random()*3)*1000+11000-(getAi("bonnie")*250);
-let chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+let chicaWaitTimer=Math.floor(Math.random()*3)*1000+12000-(getAi("chica")*250);
 let goldenfreddyWaitTimer=Math.floor(Math.random()*6)*1000+10000-(getAi("goldenfreddy")*250);
 let lolbitTimer=0;
 let lolbitWaitTimer=Math.floor(Math.random()*11)*1000+30000-(getAi("lolbit")*500);
@@ -2081,7 +2081,7 @@ kap.onUpdate(() => {
     }
     if (chicaTimer>chicaWaitTimer && getPosition("chica")===1) {
         if (!challenges.aggressive){
-        chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+12000-(getAi("chica")*250);
         }
         if (challenges.aggressive){
         chicaWaitTimer=Math.floor(Math.random()*3)*1000+10000-(getAi("chica")*250);
@@ -2096,7 +2096,7 @@ kap.onUpdate(() => {
         chica.pos=kap.vec2(1100,490);
         chica.z=0.5;
          if (!challenges.aggressive){
-        chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+12000-(getAi("chica")*250);
         }
         if (challenges.aggressive){
         chicaWaitTimer=Math.floor(Math.random()*3)*1000+10000-(getAi("chica")*250);
@@ -2113,7 +2113,7 @@ kap.onUpdate(() => {
     }
     if (getPosition("chica")===3 && state.rightdoor){
         if (!challenges.aggressive){
-        chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
+        chicaWaitTimer=Math.floor(Math.random()*3)*1000+12000-(getAi("chica")*250);
         }
         if (challenges.aggressive){
         chicaWaitTimer=Math.floor(Math.random()*3)*1000+10000-(getAi("chica")*250);
