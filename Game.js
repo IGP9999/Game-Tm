@@ -2101,6 +2101,7 @@ kap.onUpdate(() => {
         if (challenges.aggressive){
         chicaWaitTimer=Math.floor(Math.random()*3)*1000+10000-(getAi("chica")*250);
         }
+        chicaTimer=0;
         const stage1 = getAsset("assets/placeholder1.png");
         chica.use(kap.sprite(stage1));
         setPosition("chica",3);   
