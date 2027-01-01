@@ -2076,7 +2076,7 @@ kap.onUpdate(() => {
     if(state.cam!==3 || getPosition("chica")===3){
      chica.z=0.5;   
     }
-    if (state.cam===3 && getPosition("chica")<3){
+    if (state.cam===3 && getPosition("chica")!==3){
     chica.z=5;   
     }
     if (chicaTimer>chicaWaitTimer && getPosition("chica")===1) {
