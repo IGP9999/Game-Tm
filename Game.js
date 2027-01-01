@@ -2073,10 +2073,12 @@ kap.onUpdate(() => {
 kap.onUpdate(() => { 
     if (!inGame || getAi("chica")===0 ) return;
     chicaTimer+=1000/60;
-    chica.z=0.5;
-    if (state.cam===3 && getPosition("chica")<=2){
-     chica.z=5;   
-    }  
+    if(state.cam!==3 || getPosition("chica")===3){
+     chica.z=0.5;   
+    }
+    if (state.cam===3 && getPosition("chica")<3){
+    chica.z=5;   
+    }
     if (chicaTimer>chicaWaitTimer && getPosition("chica")===1) {
         if (!challenges.aggressive){
         chicaWaitTimer=Math.floor(Math.random()*3)*1000+13000-(getAi("chica")*250);
