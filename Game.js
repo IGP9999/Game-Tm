@@ -2300,7 +2300,10 @@ kap.onUpdate(() => {
         if (windingTimer> 1000){
             windingTimer=0;
             if (hardmode){
-            musicBox+=33;
+            musicBox+=40;
+            if (musicBox>100){
+                musicBox=100;
+              }
             }
             if (!hardmode){
             musicBox=100;
