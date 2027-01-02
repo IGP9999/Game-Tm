@@ -2361,7 +2361,7 @@ kap.onUpdate(() => {
     }
     if (state.cam===2 && foxyTimer>0){
         foxy.z=5;
-        foxyTimer+=(3000-getAi("foxy")*100)/60;
+        foxyTimer+=(4000-getAi("foxy")*100)/60;
     }
     if (foxyTimer<0){
         foxyKillTimer+=1000/60;
