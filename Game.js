@@ -250,7 +250,7 @@ function renderSettings(){
     ]);
     
     const backtext= kap.add([
-    kap.text(`Back`, {size: 30, font: "VCR"}),
+    kap.text(`Back`, {size: 60, font: "VCR"}),
     kap.pos(25, 25),
     kap.color(255,255,255),
     kap.fixed(),
