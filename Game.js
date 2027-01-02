@@ -1599,7 +1599,7 @@ function renderMusicBox(){
     "game",
     ]);
     const windingrect= kap.add([
-    kap.rect(210*(windingTimer/1500),5),
+    kap.rect(210*(windingTimer/1000),5),
     kap.pos(5, 90),
     kap.color(94,92,92),
     kap.fixed(),
