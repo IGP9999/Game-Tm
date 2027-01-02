@@ -1869,6 +1869,7 @@ let goldenfreddyWaitTimer=Math.floor(Math.random()*6)*1000+10000-(getAi("goldenf
 let lolbitTimer=0;
 let lolbitWaitTimer=Math.floor(Math.random()*11)*1000+30000-(getAi("lolbit")*500);
 let lolbitisPlaying=false
+let camTimer=0;
 let goldenfreddySpawnTimer=0;
 let goldenfreddyTimer=0;
 let omcTimer=0;
@@ -2483,6 +2484,15 @@ kap.onUpdate(() => {
 kap.onUpdate(() => { 
     if (!inGame || getAi("lolbit")===0) return;
     lb.z=0.5;
+    if (hardmode){
+        camTimer+=1000/60;
+        (if state.cam===0){
+        camTimer=0;
+        }
+        if (camTimer>2000){
+        jumpscare("LolBit")
+        }
+    }
     if (!lolbit){
     lolbitTimer+=1000/60;
     }
