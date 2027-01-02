@@ -2964,7 +2964,7 @@ function renderGame() {
     if (!wf) {
         wf = kap.add([
             kap.sprite(wfSrc),
-            kap.pos(1100,500),
+            kap.pos(900,350),
             kap.fixed(),
             kap.z(0.5),
             "game",
