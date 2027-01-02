@@ -52,7 +52,7 @@ document.addEventListener("keydown", (e) => {
 });
 function renderCredits(){
     const backtext= kap.add([
-    kap.text(`Back`, {size: 30, font: "VCR"}),
+    kap.text(`Back`, {size: 60, font: "VCR"}),
     kap.pos(25, 25),
     kap.color(255,255,255),
     kap.fixed(),
@@ -1688,7 +1688,9 @@ retry.onClick(() => {
     setPosition("chica",1);
     setPosition("marionette",2);
     setPosition("freddy",0);
-    setPosition("funtimefoxy",1)
+    setPosition("funtimefoxy",1);
+    setPosition("witheredfoxy",0 );
+    setPosition("goldenfreddy",0); 
     renderPower();
     renderGame();
     renderTime();
@@ -1732,7 +1734,9 @@ mainMenu.onClick(() => {
     setPosition("chica",1);
     setPosition("marionette",2);
     setPosition("freddy",0);
-    setPosition("funtimefoxy",1)
+    setPosition("funtimefoxy",1);
+    setPosition("witheredfoxy",0 );
+    setPosition("goldenfreddy",0); 
     renderMenu();
 });
 }
@@ -1789,7 +1793,8 @@ const positions = [
   { id: "freddy", position: 0 },
   { id: "funtimefoxy", position: 1 },
   { id: "marionette", position: 2 },
-  { id: "witheredfoxy", position: 0 }
+  { id: "witheredfoxy", position: 0 },
+  { id: "goldenfreddy", position: 0 }
 ];
 
 const characters = [
