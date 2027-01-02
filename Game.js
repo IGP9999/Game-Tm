@@ -2486,10 +2486,10 @@ kap.onUpdate(() => {
     lb.z=0.5;
     if (hardmode){
         camTimer+=1000/60;
-        (if state.cam===0){
+        if (state.cam===0){
         camTimer=0;
         }
-        if (camTimer>2000){
+        if (camTimer>2500){
         jumpscare("LolBit")
         }
     }
