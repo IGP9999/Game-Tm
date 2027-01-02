@@ -2347,10 +2347,16 @@ kap.onUpdate(() => {
     if (foxyTimer>10000){
         foxyTimer=10000;
     }
-    if (state.cam===0 && foxyTimer>0 && !challenges.aggressive){
+    if (state.cam===0 && foxyTimer>0 && !challenges.aggressive && !hardmode){
         foxyTimer-=1000/60;
     }
-    if (state.cam===0 && foxyTimer>0 && challenges.aggressive){
+    if (state.cam===0 && foxyTimer>0 && challenges.aggressive && !hardmode){
+        foxyTimer-=1500/60;
+    }
+    if (state.cam!==2 && foxyTimer>0 && !challenges.aggressive && hardmode){
+        foxyTimer-=1000/60;
+    }
+    if (state.cam!==2 && foxyTimer>0 && challenges.aggressive && hardmode){
         foxyTimer-=1500/60;
     }
     if (state.cam===2 && foxyTimer>0){
