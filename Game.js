@@ -2363,7 +2363,7 @@ kap.onUpdate(() => {
         foxy.z=5;
         foxyTimer+=(4000-getAi("foxy")*50)/60;
     }
-    if (foxyTimer<0){
+    if (foxyTimer<=0){
         foxyKillTimer+=1000/60;
     }
     if (foxyKillTimer>=3000+((20-getAi("foxy"))*250) && !state.middledoor && !challenges.aggressive){
