@@ -2299,7 +2299,12 @@ kap.onUpdate(() => {
         windingTimer+=1000/60;
         if (windingTimer> 1000){
             windingTimer=0;
+            if (hardmode){
+            musicBox+=33;
+            }
+            if (!hardmode){
             musicBox=100;
+            }
             changeMarionetteCam(getPosition("marionette"));
         }
     }
