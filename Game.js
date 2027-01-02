@@ -2489,7 +2489,7 @@ kap.onUpdate(() => {
         if (state.cam===0){
         camTimer=0;
         }
-        if (camTimer>2500){
+        if (camTimer>=2500){
         jumpscare("LolBit")
         }
     }
